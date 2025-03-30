@@ -1,0 +1,22 @@
+.la-exercise-data {
+  align-items: center;
+  background-color: var(--ion-color-dark-tertiary);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+}
+
+.la-exercise-data .la-exercise-data-label {
+  color: var(--ion-color-primary);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.la-exercise-data .la-exercise-data-fields {
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+}

@@ -4,7 +4,7 @@ import PropTypes from "prop-types";
 import BackButton from "components/BackButton";
 
 const PageWithHeader = props => {
-  const { children, className, headerChildren } = props;
+  const { children, className = "", headerChildren } = props;
 
   return (
     <IonPage className={`la-page ${className}`}>

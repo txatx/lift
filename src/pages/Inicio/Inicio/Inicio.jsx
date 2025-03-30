@@ -1,21 +1,39 @@
-import { IonContent, IonIcon } from "@ionic/react";
+import { Directory, Encoding, Filesystem } from "@capacitor/filesystem";
+import { IonButton, IonContent, IonIcon } from "@ionic/react";
 import PropTypes from "prop-types";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
-import { ROUTER } from "app_constants";
+import { FILESYSTEM, ROUTER } from "app_constants";
 import ExerciseOverviewBox from "components/Boxes/ExerciseOverviewBox";
 import PageWithHeader from "components/PageWithHeader";
 import { getPageUrl } from "utils/router";
 
 const Inicio = props => {
   const { setCurrentPageId } = props;
+  // const [exerciseData, setExerciseData] = useState([]);
 
   useEffect(() => {
     setCurrentPageId(ROUTER.PAGES_IDS.INICIO);
   }, []);
 
+  // useEffect(() => {
+  //   retrieveExerciseData();
+  // }, []);
+
+  // function retrieveExerciseData() {
+  //   Filesystem.readFile({
+  //     path: FILESYSTEM.EXERCISE_DATA_PATH,
+  //     directory: Directory.Documents,
+  //     encoding: Encoding.UTF8
+  //   }).then(data => {
+  //     console.log("data: ", data);
+  //     setExerciseData(JSON.parse(data.data));
+  //   });
+  // }
+
   const exerciseData = [
     {
+      id: 1,
       name: "Pecho máquina",
       icon: "./Icono-chest-machine.png",
       data: [
@@ -34,6 +52,7 @@ const Inicio = props => {
       ]
     },
     {
+      id: 2,
       name: "Tríceps máquina",
       icon: "/Icono-triceps-machine.png",
       data: [
@@ -52,6 +71,7 @@ const Inicio = props => {
       ]
     },
     {
+      id: 3,
       name: "Bíceps barra",
       icon: "./Icono-biceps-barra.png",
       data: [
@@ -70,6 +90,7 @@ const Inicio = props => {
       ]
     },
     {
+      id: 4,
       name: "Cuadriceps máquina",
       icon: "./Icono-cuadra-machine.png",
       data: [
@@ -89,12 +110,35 @@ const Inicio = props => {
     }
   ];
 
+  async function handleClick() {
+    Filesystem.mkdir({
+      path: FILESYSTEM.ROOT_DIRECTORY,
+      directory: Directory.Documents,
+      recursive: true
+    }).then(() => {
+      Filesystem.writeFile({
+        path: FILESYSTEM.EXERCISE_DATA_PATH,
+        data: JSON.stringify(exerciseData),
+        directory: Directory.Documents,
+        encoding: Encoding.UTF8
+      });
+    });
+  }
+
   return (
     <PageWithHeader>
       <IonContent className="la-inicio ion-padding">
         {exerciseData.map((exercise, index) => (
           <ExerciseOverviewBox key={index} data={exercise.data} icon={exercise.icon} name={exercise.name} />
         ))}
+        {/* <IonButton onClick={handleClick}>Guardar</IonButton> */}
+        <IonButton
+          className="la-btn"
+          color="primary"
+          routerLink={getPageUrl(ROUTER.TABS.INICIO, ROUTER.PAGES_IDS.NUEVO_EJERCICIO)}
+        >
+          Nuevo ejercicio
+        </IonButton>
       </IonContent>
     </PageWithHeader>
   );

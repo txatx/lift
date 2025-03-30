@@ -3,7 +3,6 @@ import { IonButton, IonIcon, IonLabel, isPlatform, useIonToast } from "@ionic/re
 import { arrowBack, chevronBackOutline } from "ionicons/icons";
 import PropTypes from "prop-types";
 import { useEffect, useRef } from "react";
-import { useTranslation } from "react-i18next";
 
 import { ROUTER } from "app_constants";
 import { getTabUrl } from "utils/router";
@@ -11,7 +10,6 @@ import { getTabUrl } from "utils/router";
 const BackButton = props => {
   const { history } = props;
   const lastPressedTimestamp = useRef();
-  const { t } = useTranslation();
   const [presentIonToast] = useIonToast();
 
   useEffect(() => {
@@ -51,7 +49,7 @@ const BackButton = props => {
         lastPressedTimestamp.current = now;
         presentIonToast({
           cssClass: "la-toast la-toast-white",
-          message: t("Pulsa el botón atrás otra vez para cerrar la aplicación."),
+          message: "Pulsa el botón atrás otra vez para cerrar la aplicación.",
           duration: DURATION,
           position: "bottom"
         });

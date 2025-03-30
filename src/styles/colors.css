@@ -31,6 +31,14 @@
   --ion-color-dark-secondary-shade: #212842;
   --ion-color-dark-secondary-tint: #3c425d;
 
+  /* Dark-tertiary */
+  --ion-color-dark-tertiary: #353c5a;
+  --ion-color-dark-tertiary-rgb: 53, 60, 90;
+  --ion-color-dark-tertiary-contrast: #ffffff;
+  --ion-color-dark-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-tertiary-shade: #2f354f;
+  --ion-color-dark-tertiary-tint: #49506b;
+
   /* Success */
   --ion-color-success: #00db99;
   --ion-color-success-rgb: 0 219 153;
@@ -144,6 +152,15 @@
   --ion-color-contrast-rgb: var(--ion-color-dark-secondary-contrast-rgb);
   --ion-color-shade: var(--ion-color-dark-secondary-shade);
   --ion-color-tint: var(--ion-color-dark-secondary-tint);
+}
+
+.ion-color-dark-tertiary {
+  --ion-color-base: var(--ion-color-dark-tertiary);
+  --ion-color-base-rgb: var(--ion-color-dark-tertiary-rgb);
+  --ion-color-contrast: var(--ion-color-dark-tertiary-contrast);
+  --ion-color-contrast-rgb: var(--ion-color-dark-tertiary-contrast-rgb);
+  --ion-color-shade: var(--ion-color-dark-tertiary-shade);
+  --ion-color-tint: var(--ion-color-dark-tertiary-tint);
 }
 
 .ion-color-black {

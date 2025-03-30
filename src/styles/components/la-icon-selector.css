@@ -1,0 +1,41 @@
+.la-icon-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.la-icon-selector .la-icon-selector-options {
+  --option-size: 60px;
+
+  background-color: var(--ion-color-dark-tertiary);
+  border-radius: 10px;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(var(--option-size), 1fr));
+  max-height: 200px;
+  overflow: auto;
+  padding: 10px;
+}
+
+.la-icon-selector .la-icon-selector-options .la-icon-selector-option {
+  background-color: var(--ion-color-dark-secondary);
+  border-color: transparent;
+  border-radius: 10px;
+  border-style: solid;
+  border-width: 1px;
+  display: flex;
+  height: var(--option-size);
+  justify-content: center;
+}
+
+.la-icon-selector .la-icon-selector-options .la-icon-selector-option::part(native) {
+  padding: 10px;
+}
+
+.la-icon-selector .la-icon-selector-options .la-icon-selector-option.selected {
+  border-color: var(--ion-color-primary);
+}
+
+.la-icon-selector .la-icon-selector-options .la-icon-selector-option img {
+  max-height: 100%;
+}

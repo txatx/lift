@@ -5,6 +5,7 @@
 }
 
 .la-form .la-form-label {
+  color: var(--ion-color-primary);
   display: block;
   font-size: var(--font-size-9);
   font-weight: 700;
@@ -18,11 +19,11 @@
 }
 
 .la-form ion-input.input-fill-outline {
-  --background: var(--ion-color-white);
-  --border-color: var(--ion-color-secondary);
+  --background: var(--ion-color-dark-secondary);
+  --border-color: var(--ion-color-primary);
   --border-radius: 10px;
-  --color: var(--ion-color-secondary);
-  --highlight-color-focused: var(--ion-color-secondary);
+  --color: var(--ion-color-white);
+  --highlight-color-focused: var(--ion-color-primary);
 }
 
 .la-form ion-input.input-fill-outline .input-outline-notch {
@@ -30,11 +31,19 @@
 }
 
 .la-form ion-input.input-fill-outline.input-disabled {
-  --background: var(--ion-color-white);
+  --background: var(--ion-color-dark-primary);
   --border-color: var(--ion-color-gray-300);
   --border-radius: 10px;
   --color: var(--ion-color-gray-300);
   --highlight-color-focused: var(--ion-color-gray-300);
 
   opacity: 1;
+}
+
+.la-form ion-input[type="number"] {
+  text-align: end;
+}
+
+.la-form ion-input .la-units {
+  margin-inline-start: 8px;
 }

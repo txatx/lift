@@ -41,7 +41,7 @@ ExerciseOverviewBox.propTypes = {
       rest: PropTypes.string.isRequired
     })
   ).isRequired,
-  icon: PropTypes.object.isRequired,
+  icon: PropTypes.string.isRequired,
   name: PropTypes.string.isRequired
 };
 
