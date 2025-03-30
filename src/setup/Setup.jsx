@@ -33,6 +33,7 @@ import "styles/components/la-btn.css";
 import "styles/components/la-cta-box.css";
 import "styles/components/la-custom-icon.css";
 import "styles/components/la-divider.css";
+import "styles/components/la-exercise-overview-box.css";
 import "styles/components/la-fieldlist.css";
 import "styles/components/la-footer.css";
 import "styles/components/la-form.css";
@@ -56,11 +57,7 @@ import "styles/components/la-typeahead.css";
 import "styles/components/la-with-backdrop.css";
 import "styles/components/la-with-google-maps.css";
 
-import "styles/pages/contacto.css";
-import "styles/pages/cuadro-medico-resultados.css";
-import "styles/pages/iniciar-sesion.css";
 import "styles/pages/inicio.css";
-import "styles/pages/landing.css";
 
 import "styles/utilities.css";
 

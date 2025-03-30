@@ -1,5 +1,5 @@
 .la-header ion-toolbar {
-  --background: var(--ion-color-gray-050);
+  --background: var(--ion-color-dark-primary);
   --min-height: 65px;
 }
 

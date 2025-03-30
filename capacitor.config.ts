@@ -1,8 +1,8 @@
 import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'LagunAro',
+  appId: 'com.txatx.lift',
+  appName: 'Lift',
   webDir: 'dist',
   server: {
     androidScheme: 'https'

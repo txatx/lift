@@ -1,10 +1,7 @@
-import { IonButton, IonButtons, IonHeader, IonIcon, IonImg, IonPage, IonTitle, IonToolbar } from "@ionic/react";
-import { callOutline } from "ionicons/icons";
+import { IonButtons, IonHeader, IonImg, IonPage, IonTitle, IonToolbar } from "@ionic/react";
 import PropTypes from "prop-types";
 
-import { ROUTER } from "app_constants";
 import BackButton from "components/BackButton";
-import { getPageUrl } from "utils/router";
 
 const PageWithHeader = props => {
   const { children, className, headerChildren } = props;
@@ -17,13 +14,8 @@ const PageWithHeader = props => {
             <BackButton />
           </IonButtons>
           <IonTitle>
-            <IonImg src="./logo.png" />
+            <IonImg src="./Lift-logo-complete-transparent.png" />
           </IonTitle>
-          <IonButtons slot="end">
-            <IonButton className="mr-1" routerLink={getPageUrl(ROUTER.TABS.PROFILE, ROUTER.PAGES_IDS.CONTACTO)}>
-              <IonIcon icon={callOutline} slot="icon-only" />
-            </IonButton>
-          </IonButtons>
         </IonToolbar>
         {headerChildren}
       </IonHeader>
