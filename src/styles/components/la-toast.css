@@ -1,0 +1,23 @@
+.la-toast {
+  --ion-safe-area-bottom: 100px;
+}
+
+.la-toast.la-toast-primary {
+  --background: var(--ion-color-primary);
+  --color: var(--ion-color-white);
+}
+
+.la-toast.la-toast-secondary {
+  --background: var(--ion-color-secondary);
+  --color: var(--ion-color-white);
+}
+
+.la-toast.la-toast-quaternary {
+  --background: var(--ion-color-quaternary);
+  --color: var(--ion-color-gray-700);
+}
+
+.la-toast.la-toast-white {
+  --background: var(--ion-color-white);
+  --color: var(--ion-color-black);
+}

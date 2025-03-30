@@ -1,0 +1,81 @@
+import { IonApp, setupIonicReact } from "@ionic/react";
+import { Provider } from "react-redux";
+
+import store from "ducks";
+import Router from "router";
+
+/* Core CSS required for Ionic components to work properly */
+import "@ionic/react/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+import "@ionic/react/css/normalize.css";
+import "@ionic/react/css/structure.css";
+import "@ionic/react/css/typography.css";
+
+/* Optional CSS utils that can be commented out */
+import "@ionic/react/css/padding.css";
+import "@ionic/react/css/float-elements.css";
+import "@ionic/react/css/text-alignment.css";
+import "@ionic/react/css/text-transformation.css";
+import "@ionic/react/css/flex-utils.css";
+import "@ionic/react/css/display.css";
+
+/* Swiper styles */
+import "swiper/css";
+
+/* LagunAro Styles */
+import "styles/fonts.css";
+import "styles/colors.css";
+import "styles/root.css";
+import "styles/texts.css";
+
+import "styles/components/la-btn.css";
+import "styles/components/la-cta-box.css";
+import "styles/components/la-custom-icon.css";
+import "styles/components/la-divider.css";
+import "styles/components/la-fieldlist.css";
+import "styles/components/la-footer.css";
+import "styles/components/la-form.css";
+import "styles/components/la-global-loading.css";
+import "styles/components/la-header.css";
+import "styles/components/la-info-box.css";
+import "styles/components/la-item.css";
+import "styles/components/la-link.css";
+import "styles/components/la-month-year-picker.css";
+import "styles/components/la-navigation-box.css";
+import "styles/components/la-navigation-list.css";
+import "styles/components/la-page.css";
+import "styles/components/la-profile.css";
+import "styles/components/la-segment.css";
+import "styles/components/la-skeleton-loading.css";
+import "styles/components/la-swiper.css";
+import "styles/components/la-table.css";
+import "styles/components/la-tabs.css";
+import "styles/components/la-toast.css";
+import "styles/components/la-typeahead.css";
+import "styles/components/la-with-backdrop.css";
+import "styles/components/la-with-google-maps.css";
+
+import "styles/pages/contacto.css";
+import "styles/pages/cuadro-medico-resultados.css";
+import "styles/pages/iniciar-sesion.css";
+import "styles/pages/inicio.css";
+import "styles/pages/landing.css";
+
+import "styles/utilities.css";
+
+setupIonicReact({
+  swipeBackEnabled: false
+});
+
+const Setup = () => {
+  return (
+    <IonApp>
+      <Provider store={store}>
+        <Router />
+      </Provider>
+    </IonApp>
+  );
+};
+
+export default Setup;

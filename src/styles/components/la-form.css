@@ -1,0 +1,40 @@
+.la-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.la-form .la-form-label {
+  display: block;
+  font-size: var(--font-size-9);
+  font-weight: 700;
+  margin-bottom: 8px;
+  margin-left: 12px;
+  text-transform: uppercase;
+}
+
+.la-form .la-form-label.la-disabled {
+  color: var(--ion-color-gray-300);
+}
+
+.la-form ion-input.input-fill-outline {
+  --background: var(--ion-color-white);
+  --border-color: var(--ion-color-secondary);
+  --border-radius: 10px;
+  --color: var(--ion-color-secondary);
+  --highlight-color-focused: var(--ion-color-secondary);
+}
+
+.la-form ion-input.input-fill-outline .input-outline-notch {
+  display: none;
+}
+
+.la-form ion-input.input-fill-outline.input-disabled {
+  --background: var(--ion-color-white);
+  --border-color: var(--ion-color-gray-300);
+  --border-radius: 10px;
+  --color: var(--ion-color-gray-300);
+  --highlight-color-focused: var(--ion-color-gray-300);
+
+  opacity: 1;
+}

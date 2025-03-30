@@ -1,0 +1,21 @@
+.la-month-year-picker-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.la-month-year-picker-wrapper .la-month-year-picker-button {
+  min-width: 160px;
+}
+
+.la-month-year-picker-wrapper ion-button ion-icon {
+  margin: 0;
+}
+
+.la-month-year-picker.md .picker-toolbar {
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.la-month-year-picker .picker-toolbar-cancel .picker-button {
+  color: var(--ion-color-gray-700);
+}

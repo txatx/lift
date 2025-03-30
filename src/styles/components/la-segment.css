@@ -1,0 +1,7 @@
+.la-segment.md {
+  --background: var(--ion-color-white);
+}
+
+.la-segment.ios {
+  padding: 10px;
+}

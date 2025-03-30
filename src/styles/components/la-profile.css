@@ -1,0 +1,67 @@
+.la-profile ion-header {
+  padding: 30px 16px 10px;
+}
+
+.la-profile ion-toolbar {
+  --background: transparent;
+  --min-height: 0px;
+}
+
+.la-profile .la-toolbar-content {
+  align-items: center;
+  display: flex;
+}
+
+.la-profile .la-avatar {
+  aspect-ratio: 1;
+  clip-path: circle(50%);
+  display: inline-block;
+  height: 36px;
+}
+
+.la-profile ion-content {
+  --ion-padding: 32px;
+}
+
+.la-profile ion-item-divider {
+  --inner-border-width: 0px;
+  --inner-padding-end: 0px;
+  --padding-start: 0px;
+
+  background-color: transparent;
+  border-bottom: none;
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-regular);
+  margin-bottom: 12px;
+  min-height: 0;
+}
+
+.la-profile .la-item-divider-label {
+  --color: var(--ion-color-gray-700);
+
+  margin-bottom: 0;
+  margin-top: 0;
+}
+
+.la-profile ion-item {
+  --ion-margin: 12px;
+  --ion-text-color: var(--ion-color-black);
+  --min-height: 0px;
+  --inner-padding-top: 6px;
+  --inner-padding-bottom: 6px;
+
+  font-weight: var(--font-weight-medium);
+}
+
+.la-profile ion-item ion-icon {
+  color: var(--ion-color-black);
+}
+
+/* IOS */
+.ios .la-profile .header-ios ion-toolbar:last-of-type {
+  --border-width: 0px;
+}
+
+.ios .la-profile ion-content::part(scroll) {
+  padding-top: 10px;
+}

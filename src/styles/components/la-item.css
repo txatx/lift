@@ -1,0 +1,16 @@
+ion-item {
+  --padding-start: 0px;
+}
+
+ion-item::part(native) {
+  --inner-border-width: 0px;
+  --inner-padding-end: 0px;
+
+  background-color: transparent;
+}
+
+ion-item .la-item-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}

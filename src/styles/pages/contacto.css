@@ -1,0 +1,25 @@
+.la-contacto .la-direccion {
+  align-items: center;
+  color: var(--ion-color-secondary);
+  display: flex;
+  margin-top: 8px;
+}
+
+.la-contacto .la-direccion ion-icon {
+  font-size: var(--font-size-24);
+  margin-right: 8px;
+}
+
+.la-contacto .la-direccion .la-texto-multilinea {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-semibold);
+}
+
+.la-contacto .la-map {
+  border-radius: 10px;
+  display: inline-block;
+  height: 250px;
+  width: 100%;
+}

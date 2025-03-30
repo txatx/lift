@@ -1,0 +1,16 @@
+.la-link {
+  font-size: var(--font-size-14);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.la-link .la-link-content {
+  align-items: center;
+  display: flex;
+}
+
+.la-link .la-link-content ion-icon {
+  height: 24px;
+  margin-right: 8px;
+  width: 24px;
+}

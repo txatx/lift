@@ -1,0 +1,21 @@
+.la-global-loading {
+  --background: transparent;
+  --height: 100%;
+  --width: 100%;
+
+  backdrop-filter: blur(4px);
+}
+
+.la-global-loading .ion-page {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  padding: 32px;
+}
+
+.la-global-loading ion-spinner {
+  --color: var(--ion-color-primary);
+
+  height: 80px;
+  width: 80px;
+}

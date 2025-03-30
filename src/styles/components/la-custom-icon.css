@@ -1,0 +1,7 @@
+ion-icon.la-custom-icon {
+  --ionicon-stroke-width: 0.75;
+}
+
+ion-icon.la-custom-icon.la-no-stroke {
+  --ionicon-stroke-width: 0;
+}

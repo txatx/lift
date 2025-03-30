@@ -1,0 +1,32 @@
+.la-fieldlist {
+  background-color: var(--ion-color-gray-050);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.la-fieldlist ion-item {
+  --ion-padding: 0px;
+  --padding-top: 8px;
+  --padding-bottom: 8px;
+  --padding-start: 0px;
+  --padding-end: 0px;
+
+  border-bottom: 1px solid var(--ion-color-white);
+}
+
+.la-fieldlist ion-item:first-of-type {
+  --padding-top: 0px;
+}
+
+.la-fieldlist.la-fieldlist ion-label {
+  color: var(--ion-color-black);
+  font-size: var(--font-size-9);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.la-fieldlist ion-text {
+  color: var(--ion-color-gray-700);
+  font-size: var(--font-size-16);
+}

@@ -1,0 +1,38 @@
+:root {
+  --ion-font-family: "Inter", "Roboto", "Helvetica Neue", sans-serif;
+
+  /* Font sizes */
+  --base: 16;
+  --font-size-9: calc((9 / var(--base) * 1rem));
+  --font-size-10: calc((10 / var(--base) * 1rem));
+  --font-size-12: calc((12 / var(--base) * 1rem));
+  --font-size-13: calc((13 / var(--base) * 1rem));
+  --font-size-14: calc((14 / var(--base) * 1rem));
+  --font-size-16: calc((16 / var(--base) * 1rem));
+  --font-size-18: calc((18 / var(--base) * 1rem));
+  --font-size-20: calc((20 / var(--base) * 1rem));
+  --font-size-22: calc((22 / var(--base) * 1rem));
+  --font-size-24: calc((24 / var(--base) * 1rem));
+  --font-size-26: calc((26 / var(--base) * 1rem));
+  --font-size-34: calc((34 / var(--base) * 1rem));
+  --font-size-40: calc((40 / var(--base) * 1rem));
+
+  /* Font weights */
+  --font-weight-bold: 700;
+  --font-weight-semibold: 600;
+  --font-weight-medium: 500;
+  --font-weight-regular: 400;
+
+  /* Texts */
+  --font-size-h1: var(--font-size-26);
+  --font-size-h2: var(--font-size-24);
+  --font-size-h3: var(--font-size-22);
+  --font-size-h4: var(--font-size-20);
+  --font-size-h5: var(--font-size-18);
+  --font-size-h6: var(--font-size-16);
+  --font-size-default: var(--font-size-16);
+  --font-size-small: var(--font-size-14);
+  --font-size-button-default: var(--font-size-13);
+  --font-size-button-large: var(--font-size-14);
+  --font-size-button-small: var(--font-size-12);
+}

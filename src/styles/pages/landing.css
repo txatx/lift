@@ -1,0 +1,58 @@
+.la-landing-page {
+  background: linear-gradient(90deg, var(--ion-color-primary) 16.64%, var(--ion-color-secondary) 90.92%);
+}
+
+.la-landing::part(background) {
+  background-color: transparent;
+}
+
+.la-landing::part(scroll) {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.la-landing .la-page-content {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  height: 50vh;
+  justify-content: space-evenly;
+}
+
+.la-landing .la-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.la-landing .la-lagunaro-icon-container {
+  color: var(--ion-color-white);
+  text-align: center;
+  width: 100%;
+}
+
+.la-landing .la-lagunaro-icon {
+  font-size: 80px;
+  width: 2.375em;
+
+  --ionicon-stroke-width: 0;
+}
+
+.la-landing .la-lagunaro-icon-container ion-text {
+  font-size: var(--font-size-10);
+  font-weight: var(--font-weight-medium);
+}
+
+.la-landing .la-description {
+  color: var(--ion-color-white);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-regular);
+  padding: 0 32px;
+}
+
+.la-landing .la-btn.button-solid.ios,
+.la-landing .la-btn.button-outline.ios {
+  --box-shadow: 0 3px 1px -2px rgba(var(--ion-color-black-rgb) / 20%), 0 2px 2px 0 rgb(var(--ion-color-black-rgb) / 14%),
+    0 1px 5px 0 rgb(var(--ion-color-black-rgb) / 12%);
+}

@@ -1,0 +1,60 @@
+.la-header ion-toolbar {
+  --background: var(--ion-color-gray-050);
+  --min-height: 65px;
+}
+
+.la-header ion-back-button {
+  --color: var(--ion-color-primary);
+}
+
+.la-header ion-title.md ion-img::part(image) {
+  height: 43px;
+  width: auto;
+}
+
+.la-header ion-title.ios ion-img::part(image) {
+  height: 43px;
+}
+
+.la-header .la-back-btn {
+  --padding-top: 0px;
+  --padding-bottom: 0px;
+  --padding-start: 0px;
+  --padding-end: 0px;
+
+  border: none;
+  height: 48px;
+  width: auto;
+}
+
+.la-header .la-back-btn.md {
+  --border-radius: 50%;
+  --padding-start: 12px;
+  --padding-end: 12px;
+}
+
+.la-header .la-back-btn ion-icon {
+  font-size: var(--font-size-24);
+}
+
+.la-header ion-button,
+.la-header .sc-ion-buttons-md-s ion-button.button-has-icon-only.button-clear {
+  --color: var(--ion-color-primary);
+  --padding-top: 3px;
+  --padding-bottom: 3px;
+  --padding-start: 3px;
+  --padding-end: 3px;
+
+  border-color: var(--ion-color-primary);
+  border-radius: 50%;
+  border-style: solid;
+  border-width: 1px;
+  height: 41px;
+  width: 41px;
+}
+
+.la-header .la-avatar {
+  aspect-ratio: 1;
+  clip-path: circle(50%);
+  display: inline-block;
+}

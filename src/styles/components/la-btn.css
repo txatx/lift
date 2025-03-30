@@ -1,0 +1,63 @@
+.la-btn {
+  --border-radius: 4px;
+  --border-width: 1px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --padding-top: 8px;
+  --padding-bottom: 8px;
+
+  font-size: var(--font-size-button-default);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-wrap: nowrap;
+}
+
+ion-input .la-btn {
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+}
+
+.la-btn ion-icon {
+  height: 18px;
+  margin-right: 8px;
+  width: 18px;
+}
+
+ion-input .la-btn ion-icon {
+  margin-right: 0;
+}
+
+.la-btn.button-large {
+  --padding-bottom: 12px;
+  --padding-end: 16px;
+  --padding-start: 16px;
+  --padding-top: 12px;
+
+  font-size: var(--font-size-button-large);
+}
+
+.la-btn.button-small {
+  --padding-bottom: 4px;
+  --padding-end: 8px;
+  --padding-start: 8px;
+  --padding-top: 4px;
+
+  font-size: var(--font-size-button-small);
+}
+
+.la-btn.button-small ion-icon {
+  margin-right: 4px;
+}
+
+.la-btn ion-spinner {
+  height: 20px;
+  width: 20px;
+}
+
+.la-btn.button-outline.md {
+  --box-shadow: 0 3px 1px -2px rgba(var(--ion-color-black-rgb) / 20%),
+    0 2px 2px 0 rgb(var(--ion-color-black-rgb) / 14%), 0 1px 5px 0 rgb(var(--ion-color-black-rgb) / 12%);
+}

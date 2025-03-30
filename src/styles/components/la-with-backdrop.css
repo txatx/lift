@@ -1,0 +1,7 @@
+.la-with-backdrop::before {
+  background-color: rgba(var(--ion-color-black-rgb) / 40%);
+  content: " ";
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
