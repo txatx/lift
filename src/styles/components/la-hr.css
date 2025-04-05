@@ -1,0 +1,5 @@
+.la-hr {
+  background-color: var(--ion-color-gray-300);
+  height: 1px;
+  width: 100%;
+}

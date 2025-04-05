@@ -29,6 +29,8 @@ import "styles/colors.css";
 import "styles/root.css";
 import "styles/texts.css";
 
+import "styles/components/la-accordion.css";
+import "styles/components/la-biselect.css";
 import "styles/components/la-btn.css";
 import "styles/components/la-cta-box.css";
 import "styles/components/la-custom-icon.css";
@@ -40,6 +42,7 @@ import "styles/components/la-footer.css";
 import "styles/components/la-form.css";
 import "styles/components/la-global-loading.css";
 import "styles/components/la-header.css";
+import "styles/components/la-hr.css";
 import "styles/components/la-icon-selector.css";
 import "styles/components/la-info-box.css";
 import "styles/components/la-item.css";

@@ -1,10 +1,11 @@
 import { Directory, Encoding, Filesystem } from "@capacitor/filesystem";
-import { IonButton, IonContent } from "@ionic/react";
+import { IonAccordion, IonAccordionGroup, IonButton, IonContent, IonItem, IonLabel } from "@ionic/react";
 import PropTypes from "prop-types";
 import { useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 
 import { EXERCISES, FILESYSTEM } from "app_constants";
+import Biselect from "components/Biselect";
 import FormInput, { INPUT_TYPES } from "components/FormInput";
 import IconSelector from "components/IconSelector";
 import PageWithHeader from "components/PageWithHeader";
@@ -23,12 +24,10 @@ const NuevoEjercicio = props => {
   }));
 
   function handleIconChange(option) {
-    console.log("option: ", option);
     setIconSelected(option.id);
   }
 
   function handleNameChange(ev) {
-    console.log("ev.target.value: ", ev.target.value);
     setName(ev.target.value);
   }
 
@@ -45,6 +44,25 @@ const NuevoEjercicio = props => {
       }
       return data;
     });
+    setExerciseData(newExerciseData);
+    console.log("newExerciseData: ", newExerciseData);
+  }
+
+  function handleLateralityChange(field, value) {
+    const fieldName = field.split(".")[1];
+    const fieldType = field.split(".")[0];
+    const newExerciseData = exerciseData.map(data => {
+      if (data.mode === fieldType) {
+        return {
+          ...data,
+          [fieldName]: value
+        };
+      }
+      return data;
+    });
+
+    console.log("field: ", field);
+    console.log("value: ", value);
     setExerciseData(newExerciseData);
     console.log("newExerciseData: ", newExerciseData);
   }
@@ -102,29 +120,74 @@ const NuevoEjercicio = props => {
             <div className="la-exercise-data-fields">
               <FormInput
                 inputType={INPUT_TYPES.TEXT}
-                label="Peso"
-                onIonInput={ev => handleDataFieldChange(ev, EXERCISES.EXERCISE_MODES.HIPERTROFIA + ".weight")}
+                label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
+                onIonInput={ev =>
+                  handleDataFieldChange(
+                    ev,
+                    `${EXERCISES.EXERCISE_MODES.HIPERTROFIA}.${EXERCISES.EXERCISE_FIELDS.WEIGHT}`
+                  )
+                }
                 type="number"
-                units="kg"
-                value={hipertrofiaData?.weight}
+                units={EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
+                value={hipertrofiaData?.[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
               />
-              <FormInput
-                inputType={INPUT_TYPES.TEXT}
-                label="Repeticiones"
-                onIonInput={ev => handleDataFieldChange(ev, EXERCISES.EXERCISE_MODES.HIPERTROFIA + ".repetitions")}
-                type="number"
-                units="reps"
-                value={hipertrofiaData?.repetitions}
-              />
-              <FormInput
-                inputType={INPUT_TYPES.TEXT}
-                label="Descanso"
-                onIonInput={ev => handleDataFieldChange(ev, EXERCISES.EXERCISE_MODES.HIPERTROFIA + ".rest")}
-                type="number"
-                units="s"
-                value={hipertrofiaData?.rest}
+              <Biselect
+                label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.LATERALIRY]}
+                onChange={v =>
+                  handleLateralityChange(
+                    `${EXERCISES.EXERCISE_MODES.HIPERTROFIA}.${EXERCISES.EXERCISE_FIELDS.LATERALIRY}`,
+                    v
+                  )
+                }
+                options={[
+                  {
+                    value: EXERCISES.EXERCISE_LATERALITY.UNILATERAL,
+                    label: EXERCISES.EXERCISE_LATERALITY_LABELS[EXERCISES.EXERCISE_LATERALITY.UNILATERAL]
+                  },
+                  {
+                    value: EXERCISES.EXERCISE_LATERALITY.BILATERAL,
+                    label: EXERCISES.EXERCISE_LATERALITY_LABELS[EXERCISES.EXERCISE_LATERALITY.BILATERAL]
+                  }
+                ]}
+                value={hipertrofiaData?.[EXERCISES.EXERCISE_FIELDS.LATERALIRY]}
               />
             </div>
+            <hr className="la-hr mt-2" />
+            <IonAccordionGroup className="la-accordion">
+              <IonAccordion>
+                <IonItem color="light" slot="header">
+                  <IonLabel>Configuración avanzada</IonLabel>
+                </IonItem>
+                <div className="mt-1 la-grid-auto" slot="content">
+                  <FormInput
+                    inputType={INPUT_TYPES.TEXT}
+                    label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.REPETITIONS]}
+                    onIonInput={ev =>
+                      handleDataFieldChange(
+                        ev,
+                        `${EXERCISES.EXERCISE_MODES.HIPERTROFIA}.${EXERCISES.EXERCISE_FIELDS.REPETITIONS}`
+                      )
+                    }
+                    type="number"
+                    units={EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.REPETITIONS]}
+                    value={hipertrofiaData?.[EXERCISES.EXERCISE_FIELDS.REPETITIONS]}
+                  />
+                  <FormInput
+                    inputType={INPUT_TYPES.TEXT}
+                    label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.REST]}
+                    onIonInput={ev =>
+                      handleDataFieldChange(
+                        ev,
+                        `${EXERCISES.EXERCISE_MODES.HIPERTROFIA}.${EXERCISES.EXERCISE_FIELDS.REST}`
+                      )
+                    }
+                    type="number"
+                    units={EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.REST]}
+                    value={hipertrofiaData?.[EXERCISES.EXERCISE_FIELDS.REST]}
+                  />
+                </div>
+              </IonAccordion>
+            </IonAccordionGroup>
           </div>
           <div className="la-exercise-data">
             <div className="la-exercise-data-label">
@@ -133,29 +196,74 @@ const NuevoEjercicio = props => {
             <div className="la-exercise-data-fields">
               <FormInput
                 inputType={INPUT_TYPES.TEXT}
-                label="Peso"
-                onIonInput={ev => handleDataFieldChange(ev, EXERCISES.EXERCISE_MODES.TONIFICACION + ".weight")}
+                label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
+                onIonInput={ev =>
+                  handleDataFieldChange(
+                    ev,
+                    `${EXERCISES.EXERCISE_MODES.TONIFICACION}.${EXERCISES.EXERCISE_FIELDS.WEIGHT}`
+                  )
+                }
                 type="number"
-                units="kg"
-                value={tonificacionData?.weight}
+                units={EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
+                value={tonificacionData?.[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
               />
-              <FormInput
-                inputType={INPUT_TYPES.TEXT}
-                label="Repeticiones"
-                onIonInput={ev => handleDataFieldChange(ev, EXERCISES.EXERCISE_MODES.TONIFICACION + ".repetitions")}
-                type="number"
-                units="reps"
-                value={tonificacionData?.repetitions}
-              />
-              <FormInput
-                inputType={INPUT_TYPES.TEXT}
-                label="Descanso"
-                onIonInput={ev => handleDataFieldChange(ev, EXERCISES.EXERCISE_MODES.TONIFICACION + ".rest")}
-                type="number"
-                units="s"
-                value={tonificacionData?.rest}
+              <Biselect
+                label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.LATERALIRY]}
+                onChange={v =>
+                  handleLateralityChange(
+                    `${EXERCISES.EXERCISE_MODES.TONIFICACION}.${EXERCISES.EXERCISE_FIELDS.LATERALIRY}`,
+                    v
+                  )
+                }
+                options={[
+                  {
+                    value: EXERCISES.EXERCISE_LATERALITY.UNILATERAL,
+                    label: EXERCISES.EXERCISE_LATERALITY_LABELS[EXERCISES.EXERCISE_LATERALITY.UNILATERAL]
+                  },
+                  {
+                    value: EXERCISES.EXERCISE_LATERALITY.BILATERAL,
+                    label: EXERCISES.EXERCISE_LATERALITY_LABELS[EXERCISES.EXERCISE_LATERALITY.BILATERAL]
+                  }
+                ]}
+                value={tonificacionData?.[EXERCISES.EXERCISE_FIELDS.LATERALIRY]}
               />
             </div>
+            <hr className="la-hr mt-2" />
+            <IonAccordionGroup className="la-accordion">
+              <IonAccordion>
+                <IonItem color="light" slot="header">
+                  <IonLabel>Configuración avanzada</IonLabel>
+                </IonItem>
+                <div className="mt-1 la-grid-auto" slot="content">
+                  <FormInput
+                    inputType={INPUT_TYPES.TEXT}
+                    label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.REPETITIONS]}
+                    onIonInput={ev =>
+                      handleDataFieldChange(
+                        ev,
+                        `${EXERCISES.EXERCISE_MODES.TONIFICACION}.${EXERCISES.EXERCISE_FIELDS.REPETITIONS}`
+                      )
+                    }
+                    type="number"
+                    units={EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.REPETITIONS]}
+                    value={tonificacionData?.[EXERCISES.EXERCISE_FIELDS.REPETITIONS]}
+                  />
+                  <FormInput
+                    inputType={INPUT_TYPES.TEXT}
+                    label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.REST]}
+                    onIonInput={ev =>
+                      handleDataFieldChange(
+                        ev,
+                        `${EXERCISES.EXERCISE_MODES.TONIFICACION}.${EXERCISES.EXERCISE_FIELDS.REST}`
+                      )
+                    }
+                    type="number"
+                    units={EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.REST]}
+                    value={tonificacionData?.[EXERCISES.EXERCISE_FIELDS.REST]}
+                  />
+                </div>
+              </IonAccordion>
+            </IonAccordionGroup>
           </div>
         </div>
         <IonButton className="la-button la-button-primary w-100 mt-2" onClick={handleSaveClick}>

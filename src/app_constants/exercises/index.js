@@ -8,15 +8,47 @@ export const EXERCISE_MODES_LABELS = {
   [EXERCISE_MODES.TONIFICACION]: "Tonificación"
 };
 
+export const EXERCISE_FIELDS = {
+  WEIGHT: "WEIGHT",
+  LATERALIRY: "LATERALITY",
+  REPETITIONS: "REPETITIONS",
+  REST: "REST"
+};
+
+export const EXERCISE_FIELDS_LABELS = {
+  [EXERCISE_FIELDS.WEIGHT]: "Peso",
+  [EXERCISE_FIELDS.LATERALIRY]: "Lateralidad",
+  [EXERCISE_FIELDS.REPETITIONS]: "Repeticiones",
+  [EXERCISE_FIELDS.REST]: "Descanso"
+};
+export const EXERCISE_FIELDS_UNITS = {
+  [EXERCISE_FIELDS.WEIGHT]: "kg",
+  [EXERCISE_FIELDS.LATERALIRY]: "",
+  [EXERCISE_FIELDS.REPETITIONS]: "reps",
+  [EXERCISE_FIELDS.REST]: "s"
+};
+
+export const EXERCISE_LATERALITY = {
+  UNILATERAL: "UNILATERAL",
+  BILATERAL: "BILATERAL"
+};
+
+export const EXERCISE_LATERALITY_LABELS = {
+  [EXERCISE_LATERALITY.UNILATERAL]: "Unilateral",
+  [EXERCISE_LATERALITY.BILATERAL]: "Bilateral"
+};
+
 export const EXERCISE_DATA_DEFAULT_VALUES = [
   {
     mode: EXERCISE_MODES.HIPERTROFIA,
+    laterality: EXERCISE_LATERALITY.BILATERAL,
     weight: 0,
     repetitions: 7,
     rest: 120
   },
   {
     mode: EXERCISE_MODES.TONIFICACION,
+    laterality: EXERCISE_LATERALITY.BILATERAL,
     weight: 0,
     repetitions: 15,
     rest: 90

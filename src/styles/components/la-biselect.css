@@ -1,0 +1,33 @@
+.la-biselect {
+  display: flex;
+  flex-direction: column;
+}
+
+.la-biselect .la-biselect-label {
+  color: var(--ion-color-primary);
+  display: block;
+  font-size: var(--font-size-9);
+  font-weight: 700;
+  margin-bottom: 8px;
+  margin-left: 12px;
+  text-transform: uppercase;
+}
+
+.la-biselect .la-biselect-option-container {
+  border: 1px solid var(--ion-color-primary);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: row;
+  min-height: 56px;
+  overflow: hidden;
+}
+
+.la-biselect .la-biselect-option {
+  --box-shadow: none;
+  --border-radius: 0;
+
+  color: var(--ion-color-white);
+  font-size: var(--font-size-14);
+  margin: 0;
+  text-transform: none;
+}

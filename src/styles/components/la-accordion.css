@@ -1,0 +1,17 @@
+.la-accordion {
+  width: 100%;
+}
+
+.la-accordion ion-accordion {
+  --ion-background-color: transparent;
+}
+
+.la-accordion .item ion-label {
+  --color: var(--ion-color-white);
+
+  font-size: var(--font-size-14);
+}
+
+.la-accordion ion-icon {
+  color: var(--ion-color-white);
+}
