@@ -1,23 +1,36 @@
-import { IonAccordion, IonAccordionGroup, IonButton, IonContent, IonItem, IonLabel, useIonRouter } from "@ionic/react";
+import {
+  IonAccordion,
+  IonAccordionGroup,
+  IonButton,
+  IonContent,
+  IonItem,
+  IonLabel,
+  useIonRouter,
+  useIonViewWillEnter
+} from "@ionic/react";
 import PropTypes from "prop-types";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 
 import { EXERCISES, ROUTER } from "app_constants";
+import { DYNAMIC_PARAMETERS } from "app_constants/router";
 import Biselect from "components/Biselect";
 import FormInput, { INPUT_TYPES } from "components/FormInput";
 import IconSelector from "components/IconSelector";
 import PageWithHeader from "components/PageWithHeader";
-import { getExercisesData, writeExercisesData } from "utils/filesystem";
-import { getPageUrl, getTabUrl } from "utils/router";
+import { addNewExerciseData, getExercisesData, updateExerciseData } from "utils/filesystem";
+import { getPageUrl } from "utils/router";
 import { useToast } from "utils/toasts";
 
 const NuevoEjercicio = props => {
+  const { match } = props;
   const ionRouter = useIonRouter();
   const { showErrorToast, showSuccessToast } = useToast();
   const [name, setName] = useState(null);
   const [muscleGroup, setMuscleGroup] = useState(null);
   const [exerciseData, setExerciseData] = useState(EXERCISES.EXERCISE_DATA_DEFAULT_VALUES);
+
+  const idExercise = match.params[DYNAMIC_PARAMETERS.ID_EJERCICIO];
 
   const hipertrofiaData = exerciseData.find(data => data.mode === EXERCISES.EXERCISE_MODES.HIPERTROFIA);
   const tonificacionData = exerciseData.find(data => data.mode === EXERCISES.EXERCISE_MODES.TONIFICACION);
@@ -27,14 +40,14 @@ const NuevoEjercicio = props => {
     icon: EXERCISES.MUSCLE_GROUPS_ICON_PATHS[EXERCISES.MUSCLE_GROUPS[key]]
   }));
 
-  useEffect(() => {
+  useIonViewWillEnter(() => {
     fetchExerciseData();
-  }, []);
+  });
 
   function fetchExerciseData() {
     getExercisesData()
       .then(exercisesData => {
-        const selectedExerciseData = exercisesData.find(exercise => exercise.id === "new");
+        const selectedExerciseData = exercisesData.find(exercise => exercise.id === idExercise);
         if (selectedExerciseData) {
           setName(selectedExerciseData.name);
           setMuscleGroup(selectedExerciseData.muscleGroup);
@@ -93,7 +106,7 @@ const NuevoEjercicio = props => {
   }
 
   async function handleSaveClick() {
-    const newExercise = {
+    const newExerciseData = {
       id: uuidv4(),
       name,
       muscleGroup,
@@ -115,20 +128,27 @@ const NuevoEjercicio = props => {
       ]
     };
 
-    const newExerciseData = [...exerciseData, newExercise];
-
-    writeExercisesData(newExerciseData)
-      .then(() => {
-        showSuccessToast("Ejercicio guardado correctamente");
-        ionRouter.push({
-          pathname: getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS),
-          routerDirection: "back"
+    if (idExercise !== "new") {
+      updateExerciseData(idExercise, newExerciseData)
+        .then(() => {
+          showSuccessToast("Ejercicio guardado correctamente");
+          ionRouter.push(getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS));
+        })
+        .catch(err => {
+          console.error("Error writing exercise data: ", err);
+          showErrorToast("Error writing exercise data");
         });
-      })
-      .catch(err => {
-        console.error("Error writing exercise data: ", err);
-        showErrorToast("Error writing exercise data");
-      });
+    } else {
+      addNewExerciseData(newExerciseData)
+        .then(() => {
+          showSuccessToast("Ejercicio guardado correctamente");
+          ionRouter.push(getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS));
+        })
+        .catch(err => {
+          console.error("Error writing exercise data: ", err);
+          showErrorToast("Error writing exercise data");
+        });
+    }
   }
 
   return (
@@ -305,6 +325,8 @@ const NuevoEjercicio = props => {
   );
 };
 
-NuevoEjercicio.propTypes = {};
+NuevoEjercicio.propTypes = {
+  match: PropTypes.object
+};
 
 export default NuevoEjercicio;

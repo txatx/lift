@@ -1,15 +1,12 @@
 import { IonButton, IonIcon, IonLabel } from "@ionic/react";
-import { folderOpenOutline, homeOutline } from "ionicons/icons";
+import { barbellSharp, calendarNumberSharp } from "ionicons/icons";
 import PropTypes from "prop-types";
-import { useTranslation } from "react-i18next";
 
 import { ROUTER } from "app_constants";
-import { lagunaroSmallIcon } from "components/Icons";
-import { getTabUrl } from "utils/router";
+import { getPageUrl } from "utils/router";
 
 const Tabs = props => {
   const { location } = props;
-  const { t } = useTranslation();
 
   const currentPath = location.pathname;
 
@@ -18,46 +15,24 @@ const Tabs = props => {
       <div className="la-tabs-button-container">
         <IonButton
           className="la-tabs-button"
-          color={currentPath === getTabUrl(ROUTER.TABS.INICIO) ? "secondary" : "white"}
+          color={currentPath === getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS) ? "primary" : "white"}
           fill="clear"
-          routerLink={getTabUrl(ROUTER.TABS.INICIO)}
+          routerLink={getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS)}
         >
           <div className="la-tabs-button-content">
-            <IonIcon icon={homeOutline} />
-            <IonLabel>{t("Inicio")}</IonLabel>
+            <IonIcon icon={barbellSharp} />
+            <IonLabel>Ejercicios</IonLabel>
           </div>
         </IonButton>
         <IonButton
           className="la-tabs-button"
-          color={currentPath === getTabUrl(ROUTER.TABS.MI_CARPETA) ? "secondary" : "white"}
+          color={currentPath === getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS) ? "primary" : "white"}
           fill="clear"
-          routerLink={getTabUrl(ROUTER.TABS.MI_CARPETA)}
+          routerLink={getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS)}
         >
           <div className="la-tabs-button-content">
-            <IonIcon icon={folderOpenOutline} />
-            <IonLabel>{t("Mi carpeta")}</IonLabel>
-          </div>
-        </IonButton>
-        <IonButton
-          className="la-tabs-button"
-          color={currentPath === getTabUrl(ROUTER.TABS.LAGUNARO) ? "secondary" : "white"}
-          fill="clear"
-          routerLink={getTabUrl(ROUTER.TABS.LAGUNARO)}
-        >
-          <div className="la-tabs-button-content">
-            <IonIcon className="la-custom-icon la-no-stroke" icon={lagunaroSmallIcon} />
-            <IonLabel>{t("LagunAro")}</IonLabel>
-          </div>
-        </IonButton>
-        <IonButton
-          className="la-tabs-button"
-          color={currentPath === getTabUrl(ROUTER.TABS.AROGESTION) ? "secondary" : "white"}
-          fill="clear"
-          routerLink={getTabUrl(ROUTER.TABS.AROGESTION)}
-        >
-          <div className="la-tabs-button-content">
-            <IonIcon className="la-custom-icon la-no-stroke" icon={lagunaroSmallIcon} />
-            <IonLabel>{t("Arogestión")}</IonLabel>
+            <IonIcon icon={calendarNumberSharp} />
+            <IonLabel>Entrenamientos</IonLabel>
           </div>
         </IonButton>
       </div>

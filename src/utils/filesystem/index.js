@@ -21,6 +21,25 @@ export function getExercisesData() {
     });
 }
 
+export function addNewExerciseData(newExerciseData) {
+  return getExercisesData().then(exercisesData => {
+    const updatedExercisesData = [...exercisesData, newExerciseData];
+    return writeExercisesData(updatedExercisesData);
+  });
+}
+
+export function updateExerciseData(idExercise, updatedExerciseData) {
+  return getExercisesData().then(exercisesData => {
+    const updatedExercisesData = exercisesData.map(exercise => {
+      if (exercise.id === idExercise) {
+        return { ...exercise, ...updatedExerciseData };
+      }
+      return exercise;
+    });
+    return writeExercisesData(updatedExercisesData);
+  });
+}
+
 export function writeExercisesData(data) {
   return Filesystem.writeFile({
     path: FILESYSTEM.EXERCISE_DATA_PATH,
