@@ -1,16 +1,20 @@
-import { Directory, Encoding, Filesystem } from "@capacitor/filesystem";
-import { IonAccordion, IonAccordionGroup, IonButton, IonContent, IonItem, IonLabel } from "@ionic/react";
+import { IonAccordion, IonAccordionGroup, IonButton, IonContent, IonItem, IonLabel, useIonRouter } from "@ionic/react";
 import PropTypes from "prop-types";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 
-import { EXERCISES, FILESYSTEM } from "app_constants";
+import { EXERCISES, ROUTER } from "app_constants";
 import Biselect from "components/Biselect";
 import FormInput, { INPUT_TYPES } from "components/FormInput";
 import IconSelector from "components/IconSelector";
 import PageWithHeader from "components/PageWithHeader";
+import { getExercisesData, writeExercisesData } from "utils/filesystem";
+import { getTabUrl } from "utils/router";
+import { useToast } from "utils/toasts";
 
 const NuevoEjercicio = props => {
+  const ionRouter = useIonRouter();
+  const { showErrorToast, showSuccessToast } = useToast();
   const [name, setName] = useState(null);
   const [muscleGroup, setMuscleGroup] = useState(null);
   const [exerciseData, setExerciseData] = useState(EXERCISES.EXERCISE_DATA_DEFAULT_VALUES);
@@ -22,6 +26,30 @@ const NuevoEjercicio = props => {
     id: EXERCISES.MUSCLE_GROUPS[key],
     icon: EXERCISES.MUSCLE_GROUPS_ICON_PATHS[EXERCISES.MUSCLE_GROUPS[key]]
   }));
+
+  useEffect(() => {
+    fetchExerciseData();
+  }, []);
+
+  function fetchExerciseData() {
+    getExercisesData()
+      .then(exercisesData => {
+        const selectedExerciseData = exercisesData.find(exercise => exercise.id === "new");
+        if (selectedExerciseData) {
+          setName(selectedExerciseData.name);
+          setMuscleGroup(selectedExerciseData.muscleGroup);
+          setExerciseData(selectedExerciseData.data);
+        } else {
+          setName(null);
+          setMuscleGroup(null);
+          setExerciseData(EXERCISES.EXERCISE_DATA_DEFAULT_VALUES);
+        }
+      })
+      .catch(error => {
+        console.error("Error fetching exercise data: ", error);
+        showErrorToast("Error fetching exercise data");
+      });
+  }
 
   function handleMuscleGroupChange(option) {
     setMuscleGroup(option.id);
@@ -44,8 +72,8 @@ const NuevoEjercicio = props => {
       }
       return data;
     });
+
     setExerciseData(newExerciseData);
-    console.log("newExerciseData: ", newExerciseData);
   }
 
   function handleLateralityChange(field, value) {
@@ -61,10 +89,7 @@ const NuevoEjercicio = props => {
       return data;
     });
 
-    console.log("field: ", field);
-    console.log("value: ", value);
     setExerciseData(newExerciseData);
-    console.log("newExerciseData: ", newExerciseData);
   }
 
   async function handleSaveClick() {
@@ -90,21 +115,20 @@ const NuevoEjercicio = props => {
       ]
     };
 
-    const exercisesData = await Filesystem.readFile({
-      path: FILESYSTEM.EXERCISE_DATA_PATH,
-      directory: Directory.Documents,
-      encoding: Encoding.UTF8
-    });
+    const newExerciseData = [...exerciseData, newExercise];
 
-    const newExerciseData = JSON.parse(exercisesData.data);
-    newExerciseData.push(newExercise);
-
-    Filesystem.writeFile({
-      path: FILESYSTEM.EXERCISE_DATA_PATH,
-      data: JSON.stringify(newExerciseData),
-      directory: Directory.Documents,
-      encoding: Encoding.UTF8
-    });
+    writeExercisesData(newExerciseData)
+      .then(() => {
+        showSuccessToast("Ejercicio guardado correctamente");
+        ionRouter.push({
+          pathname: getTabUrl(ROUTER.TABS.INICIO),
+          routerDirection: "back"
+        });
+      })
+      .catch(err => {
+        console.error("Error writing exercise data: ", err);
+        showErrorToast("Error writing exercise data");
+      });
   }
 
   return (

@@ -21,3 +21,18 @@
   --background: var(--ion-color-white);
   --color: var(--ion-color-black);
 }
+
+.la-toast.la-toast-danger {
+  --background: var(--ion-color-danger);
+  --color: var(--ion-color-white);
+}
+
+.la-toast.la-toast-success {
+  --background: var(--ion-color-success);
+  --color: var(--ion-color-white);
+}
+
+.la-toast.la-toast-warning {
+  --background: var(--ion-color-warning);
+  --color: var(--ion-color-white);
+}
