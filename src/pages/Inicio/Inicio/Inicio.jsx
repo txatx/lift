@@ -92,7 +92,7 @@ const Inicio = props => {
     {
       id: 4,
       name: "Cuadriceps máquina",
-      icon: "./Icono-cuadra-machine.png",
+      icon: "./Front.png",
       data: [
         {
           mode: "Hipertrofia",

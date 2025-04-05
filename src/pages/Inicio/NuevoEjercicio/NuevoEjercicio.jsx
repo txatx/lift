@@ -17,24 +17,10 @@ const NuevoEjercicio = props => {
   const hipertrofiaData = exerciseData.find(data => data.mode === EXERCISES.EXERCISE_MODES.HIPERTROFIA);
   const tonificacionData = exerciseData.find(data => data.mode === EXERCISES.EXERCISE_MODES.TONIFICACION);
 
-  const iconOptions = [
-    {
-      id: "chest",
-      icon: "./Icono-chest-machine.png"
-    },
-    {
-      id: "triceps",
-      icon: "./Icono-triceps-machine.png"
-    },
-    {
-      id: "cuadra",
-      icon: "./Icono-cuadra-machine.png"
-    },
-    {
-      id: "biceps",
-      icon: "./Icono-biceps-barra.png"
-    }
-  ];
+  const iconOptions = Object.keys(EXERCISES.MUSCLE_GROUPS).map(key => ({
+    id: EXERCISES.MUSCLE_GROUPS[key],
+    icon: EXERCISES.MUSCLE_GROUPS_ICON_PATHS[EXERCISES.MUSCLE_GROUPS[key]]
+  }));
 
   function handleIconChange(option) {
     console.log("option: ", option);
@@ -106,8 +92,8 @@ const NuevoEjercicio = props => {
       <IonContent className="ion-padding">
         <h1>Nuevo ejercicio</h1>
         <div className="la-form">
-          <IconSelector label="Icono" onChange={handleIconChange} options={iconOptions} value={iconSelected} />
           <FormInput inputType={INPUT_TYPES.TEXT} label="Nombre" onIonInput={handleNameChange} value={name} />
+          <IconSelector label="Grupo muscular" onChange={handleIconChange} options={iconOptions} value={iconSelected} />
 
           <div className="la-exercise-data">
             <div className="la-exercise-data-label">

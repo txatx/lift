@@ -1,7 +1,6 @@
 .la-icon-selector {
   display: flex;
   flex-direction: column;
-  gap: 15px;
 }
 
 .la-icon-selector .la-icon-selector-options {
@@ -29,7 +28,7 @@
 }
 
 .la-icon-selector .la-icon-selector-options .la-icon-selector-option::part(native) {
-  padding: 10px;
+  padding: 5px;
 }
 
 .la-icon-selector .la-icon-selector-options .la-icon-selector-option.selected {
