@@ -11,20 +11,20 @@ import IconSelector from "components/IconSelector";
 import PageWithHeader from "components/PageWithHeader";
 
 const NuevoEjercicio = props => {
-  const [iconSelected, setIconSelected] = useState(null);
   const [name, setName] = useState(null);
+  const [muscleGroup, setMuscleGroup] = useState(null);
   const [exerciseData, setExerciseData] = useState(EXERCISES.EXERCISE_DATA_DEFAULT_VALUES);
 
   const hipertrofiaData = exerciseData.find(data => data.mode === EXERCISES.EXERCISE_MODES.HIPERTROFIA);
   const tonificacionData = exerciseData.find(data => data.mode === EXERCISES.EXERCISE_MODES.TONIFICACION);
 
-  const iconOptions = Object.keys(EXERCISES.MUSCLE_GROUPS).map(key => ({
+  const muscleGroupOptions = Object.keys(EXERCISES.MUSCLE_GROUPS).map(key => ({
     id: EXERCISES.MUSCLE_GROUPS[key],
     icon: EXERCISES.MUSCLE_GROUPS_ICON_PATHS[EXERCISES.MUSCLE_GROUPS[key]]
   }));
 
-  function handleIconChange(option) {
-    setIconSelected(option.id);
+  function handleMuscleGroupChange(option) {
+    setMuscleGroup(option.id);
   }
 
   function handleNameChange(ev) {
@@ -71,19 +71,21 @@ const NuevoEjercicio = props => {
     const newExercise = {
       id: uuidv4(),
       name,
-      icon: iconSelected,
+      muscleGroup,
       data: [
         {
           mode: EXERCISES.EXERCISE_MODES.HIPERTROFIA,
-          weight: hipertrofiaData.weight,
-          repetitions: hipertrofiaData.repetitions,
-          rest: hipertrofiaData.rest
+          [EXERCISES.EXERCISE_FIELDS.LATERALIRY]: hipertrofiaData?.[EXERCISES.EXERCISE_FIELDS.LATERALIRY],
+          [EXERCISES.EXERCISE_FIELDS.WEIGHT]: hipertrofiaData?.[EXERCISES.EXERCISE_FIELDS.WEIGHT],
+          [EXERCISES.EXERCISE_FIELDS.REPETITIONS]: hipertrofiaData?.[EXERCISES.EXERCISE_FIELDS.REPETITIONS],
+          [EXERCISES.EXERCISE_FIELDS.REST]: hipertrofiaData?.[EXERCISES.EXERCISE_FIELDS.REST]
         },
         {
           mode: EXERCISES.EXERCISE_MODES.TONIFICACION,
-          weight: tonificacionData.weight,
-          repetitions: tonificacionData.repetitions,
-          rest: tonificacionData.rest
+          [EXERCISES.EXERCISE_FIELDS.LATERALIRY]: tonificacionData?.[EXERCISES.EXERCISE_FIELDS.LATERALIRY],
+          [EXERCISES.EXERCISE_FIELDS.WEIGHT]: tonificacionData?.[EXERCISES.EXERCISE_FIELDS.WEIGHT],
+          [EXERCISES.EXERCISE_FIELDS.REPETITIONS]: tonificacionData?.[EXERCISES.EXERCISE_FIELDS.REPETITIONS],
+          [EXERCISES.EXERCISE_FIELDS.REST]: tonificacionData?.[EXERCISES.EXERCISE_FIELDS.REST]
         }
       ]
     };
@@ -111,7 +113,12 @@ const NuevoEjercicio = props => {
         <h1>Nuevo ejercicio</h1>
         <div className="la-form">
           <FormInput inputType={INPUT_TYPES.TEXT} label="Nombre" onIonInput={handleNameChange} value={name} />
-          <IconSelector label="Grupo muscular" onChange={handleIconChange} options={iconOptions} value={iconSelected} />
+          <IconSelector
+            label="Grupo muscular"
+            onChange={handleMuscleGroupChange}
+            options={muscleGroupOptions}
+            value={muscleGroup}
+          />
 
           <div className="la-exercise-data">
             <div className="la-exercise-data-label">
