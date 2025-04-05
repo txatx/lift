@@ -9,7 +9,7 @@ import FormInput, { INPUT_TYPES } from "components/FormInput";
 import IconSelector from "components/IconSelector";
 import PageWithHeader from "components/PageWithHeader";
 import { getExercisesData, writeExercisesData } from "utils/filesystem";
-import { getTabUrl } from "utils/router";
+import { getPageUrl, getTabUrl } from "utils/router";
 import { useToast } from "utils/toasts";
 
 const NuevoEjercicio = props => {
@@ -121,7 +121,7 @@ const NuevoEjercicio = props => {
       .then(() => {
         showSuccessToast("Ejercicio guardado correctamente");
         ionRouter.push({
-          pathname: getTabUrl(ROUTER.TABS.INICIO),
+          pathname: getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS),
           routerDirection: "back"
         });
       })

@@ -2,7 +2,7 @@ import { connect } from "react-redux";
 
 import { actions } from "ducks";
 
-import Inicio from "./Inicio";
+import EjerciciosLista from "./EjerciciosLista";
 
 const mapDispatchToProps = dispatch => {
   return {
@@ -10,4 +10,4 @@ const mapDispatchToProps = dispatch => {
   };
 };
 
-export default connect(null, mapDispatchToProps)(Inicio);
+export default connect(null, mapDispatchToProps)(EjerciciosLista);

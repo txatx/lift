@@ -4,9 +4,9 @@ import React from "react";
 import { Redirect, Route } from "react-router";
 
 import { ROUTER } from "app_constants";
-import { getTabUrl } from "utils/router";
+import { getPageUrl, getTabUrl } from "utils/router";
 
-import InicioRoutes from "./routes/InicioRoutes";
+import EjerciciosRoutes from "./routes/EjerciciosRoutes";
 
 const Router = props => {
   return (
@@ -14,8 +14,13 @@ const Router = props => {
       <IonRouterOutlet>
         {true
           ? [
-            ...InicioRoutes(),
-            <Route key="redirect" exact path="/" render={() => <Redirect to={getTabUrl(ROUTER.TABS.INICIO)} />} />
+            ...EjerciciosRoutes(),
+            <Route
+              key="redirect"
+              exact
+              path="/"
+              render={() => <Redirect to={getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS)} />}
+            />
           ]
           : null}
       </IonRouterOutlet>

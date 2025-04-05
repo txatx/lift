@@ -1,17 +1,17 @@
 export const TABS = {
-  INICIO: "INICIO"
+  EJERCICIOS: "EJERCICIOS"
 };
 
 export const TABS_URLS = {
-  [TABS.INICIO]: "/inicio"
+  [TABS.EJERCICIOS]: "/ejercicios"
 };
 
 export const PAGES_IDS = {
-  INICIO: "INICIO",
-  NUEVO_EJERCICIO: "NUEVO_EJERCICIO"
+  EJERCICIOS: "EJERCICIOS",
+  EDITAR_EJERCICIO: "EDITAR_EJERCICIO"
 };
 
 export const PAGES_URLS = {
-  [PAGES_IDS.INICIO]: "/inicio",
-  [PAGES_IDS.NUEVO_EJERCICIO]: "/nuevo-ejercicio"
+  [PAGES_IDS.EJERCICIOS]: "",
+  [PAGES_IDS.EDITAR_EJERCICIO]: "/editar-ejercicio"
 };

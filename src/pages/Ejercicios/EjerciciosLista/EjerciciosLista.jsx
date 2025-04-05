@@ -8,12 +8,12 @@ import ExerciseOverviewBox from "components/Boxes/ExerciseOverviewBox";
 import PageWithHeader from "components/PageWithHeader";
 import { getPageUrl } from "utils/router";
 
-const Inicio = props => {
+const EjerciciosLista = props => {
   const { setCurrentPageId } = props;
   // const [exerciseData, setExerciseData] = useState([]);
 
   useEffect(() => {
-    setCurrentPageId(ROUTER.PAGES_IDS.INICIO);
+    setCurrentPageId(ROUTER.PAGES_IDS.EJERCICIOS);
   }, []);
 
   // useEffect(() => {
@@ -135,7 +135,7 @@ const Inicio = props => {
         <IonButton
           className="la-btn"
           color="primary"
-          routerLink={getPageUrl(ROUTER.TABS.INICIO, ROUTER.PAGES_IDS.NUEVO_EJERCICIO)}
+          routerLink={getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EDITAR_EJERCICIO)}
         >
           Nuevo ejercicio
         </IonButton>
@@ -144,8 +144,8 @@ const Inicio = props => {
   );
 };
 
-Inicio.propTypes = {
+EjerciciosLista.propTypes = {
   setCurrentPageId: PropTypes.func.isRequired
 };
 
-export default Inicio;
+export default EjerciciosLista;

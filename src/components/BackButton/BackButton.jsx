@@ -5,7 +5,7 @@ import PropTypes from "prop-types";
 import { useEffect, useRef } from "react";
 
 import { ROUTER } from "app_constants";
-import { getTabUrl } from "utils/router";
+import { getPageUrl, getTabUrl } from "utils/router";
 
 const BackButton = props => {
   const { history } = props;
@@ -32,7 +32,7 @@ const BackButton = props => {
 
   function getIsInicioPage() {
     const currentPath = history.location.pathname;
-    return currentPath === getTabUrl(ROUTER.TABS.INICIO);
+    return currentPath === getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS);
   }
 
   function handleClick() {
@@ -55,7 +55,7 @@ const BackButton = props => {
         });
       }
     } else if (isTabInitialPage) {
-      history.push(getTabUrl(ROUTER.TABS.INICIO));
+      history.push(getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS));
     } else {
       history.goBack();
     }
