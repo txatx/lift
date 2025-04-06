@@ -7,22 +7,24 @@ import { ROUTER } from "app_constants";
 import { getPageUrl, getTabUrl } from "utils/router";
 
 import EjerciciosRoutes from "./routes/EjerciciosRoutes";
+import EntrenamientosRoutes from "./routes/EntrenamientosRoutes";
+import NatacionRoutes from "./routes/NatacionRoutes";
 
 const Router = props => {
   return (
     <IonReactRouter>
       <IonRouterOutlet>
-        {true
-          ? [
-            ...EjerciciosRoutes(),
-            <Route
-              key="redirect"
-              exact
-              path="/"
-              render={() => <Redirect to={getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS)} />}
-            />
-          ]
-          : null}
+        {[
+          ...EjerciciosRoutes(),
+          ...EntrenamientosRoutes(),
+          ...NatacionRoutes(),
+          <Route
+            key="redirect"
+            exact
+            path="/"
+            render={() => <Redirect to={getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS)} />}
+          />
+        ]}
       </IonRouterOutlet>
     </IonReactRouter>
   );

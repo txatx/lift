@@ -6,7 +6,7 @@ import EjercicioDetalle from "pages/Ejercicios/EjercicioDetalle";
 import Ejercicios from "pages/Ejercicios/Ejercicios";
 import { getPageUrl } from "utils/router";
 
-const InicioRoutes = () => {
+const EjerciciosRoutes = () => {
   return [
     <Route
       key={ROUTER.PAGES_IDS.EJERCICIOS}
@@ -29,4 +29,4 @@ const InicioRoutes = () => {
   ];
 };
 
-export default InicioRoutes;
+export default EjerciciosRoutes;
