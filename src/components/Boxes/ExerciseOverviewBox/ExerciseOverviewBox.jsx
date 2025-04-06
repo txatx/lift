@@ -11,8 +11,6 @@ const ExerciseOverviewBox = props => {
 
   const iconPath = EXERCISES.MUSCLE_GROUPS_ICON_PATHS[muscleGroup];
 
-  console.log("id: ", id);
-
   return (
     <Link
       className="la-exercise-overview-box ion-activatable"
@@ -22,7 +20,7 @@ const ExerciseOverviewBox = props => {
     >
       <IonRippleEffect style={{ color: "var(--ripple-color)" }} />
       <div className="la-exercise-overview-box-content">
-        <div className="la-exercise-overview-box-icon">
+        <div className="la-exercise-overview-box-icon mr-1">
           <IonImg src={iconPath} />
         </div>
         <div className="la-exercise-overview-box-name">{name}</div>
