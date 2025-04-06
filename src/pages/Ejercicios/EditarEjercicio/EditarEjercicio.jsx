@@ -24,19 +24,18 @@ import { addNewExerciseData, deleteExerciseData, getExercisesData, updateExercis
 import { getPageUrl } from "utils/router";
 import { useToast } from "utils/toasts";
 
-const NuevoEjercicio = props => {
+const EditarEjercicio = props => {
   const { match } = props;
   const ionRouter = useIonRouter();
   const { showErrorToast, showSuccessToast } = useToast();
-  const [name, setName] = useState(null);
-  const [muscleGroup, setMuscleGroup] = useState(null);
-  const [exerciseData, setExerciseData] = useState(EXERCISES.EXERCISE_DATA_DEFAULT_VALUES);
+  const [exerciseData, setExerciseData] = useState({ data: EXERCISES.EXERCISE_DATA_DEFAULT_VALUES });
   const confirmationModalRef = useRef(null);
 
   const idExercise = match.params[DYNAMIC_PARAMETERS.ID_EJERCICIO];
+  const isNewExercise = idExercise === "new";
 
-  const hipertrofiaData = exerciseData.find(data => data.mode === EXERCISES.EXERCISE_MODES.HIPERTROFIA);
-  const tonificacionData = exerciseData.find(data => data.mode === EXERCISES.EXERCISE_MODES.TONIFICACION);
+  const hipertrofiaData = exerciseData.data.find(data => data.mode === EXERCISES.EXERCISE_MODES.HIPERTROFIA);
+  const tonificacionData = exerciseData.data.find(data => data.mode === EXERCISES.EXERCISE_MODES.TONIFICACION);
 
   const muscleGroupOptions = Object.keys(EXERCISES.MUSCLE_GROUPS).map(key => ({
     id: EXERCISES.MUSCLE_GROUPS[key],
@@ -52,13 +51,9 @@ const NuevoEjercicio = props => {
       .then(exercisesData => {
         const selectedExerciseData = exercisesData.find(exercise => exercise.id === idExercise);
         if (selectedExerciseData) {
-          setName(selectedExerciseData.name);
-          setMuscleGroup(selectedExerciseData.muscleGroup);
-          setExerciseData(selectedExerciseData.data);
+          setExerciseData(selectedExerciseData);
         } else {
-          setName(null);
-          setMuscleGroup(null);
-          setExerciseData(EXERCISES.EXERCISE_DATA_DEFAULT_VALUES);
+          setExerciseData({ data: EXERCISES.EXERCISE_DATA_DEFAULT_VALUES });
         }
       })
       .catch(error => {
@@ -68,18 +63,25 @@ const NuevoEjercicio = props => {
   }
 
   function handleMuscleGroupChange(option) {
-    setMuscleGroup(option.id);
+    setExerciseData(prevData => ({
+      ...prevData,
+      muscleGroup: option.id
+    }));
   }
 
   function handleNameChange(ev) {
-    setName(ev.target.value);
+    const value = ev.target.value;
+    setExerciseData(prevData => ({
+      ...prevData,
+      name: value
+    }));
   }
 
   function handleDataFieldChange(ev, field) {
     const value = Number(ev.target.value);
     const fieldName = field.split(".")[1];
     const fieldType = field.split(".")[0];
-    const newExerciseData = exerciseData.map(data => {
+    const newExerciseData = exerciseData.data.map(data => {
       if (data.mode === fieldType) {
         return {
           ...data,
@@ -89,13 +91,16 @@ const NuevoEjercicio = props => {
       return data;
     });
 
-    setExerciseData(newExerciseData);
+    setExerciseData(prevData => ({
+      ...prevData,
+      data: newExerciseData
+    }));
   }
 
   function handleLateralityChange(field, value) {
     const fieldName = field.split(".")[1];
     const fieldType = field.split(".")[0];
-    const newExerciseData = exerciseData.map(data => {
+    const newExerciseData = exerciseData.data.map(data => {
       if (data.mode === fieldType) {
         return {
           ...data,
@@ -105,14 +110,19 @@ const NuevoEjercicio = props => {
       return data;
     });
 
-    setExerciseData(newExerciseData);
+    setExerciseData(prevData => ({
+      ...prevData,
+      data: newExerciseData
+    }));
   }
 
   function handleSaveClick() {
     const newExerciseData = {
-      id: uuidv4(),
-      name,
-      muscleGroup,
+      id: isNewExercise ? uuidv4() : idExercise,
+      createdDate: isNewExercise ? new Date().toISOString() : exerciseData.createdDate,
+      modifiedDate: new Date().toISOString(),
+      name: exerciseData.name,
+      muscleGroup: exerciseData.muscleGroup,
       data: [
         {
           mode: EXERCISES.EXERCISE_MODES.HIPERTROFIA,
@@ -131,8 +141,8 @@ const NuevoEjercicio = props => {
       ]
     };
 
-    if (idExercise !== "new") {
-      updateExerciseData(idExercise, newExerciseData)
+    if (isNewExercise) {
+      addNewExerciseData(newExerciseData)
         .then(() => {
           showSuccessToast("Ejercicio guardado correctamente");
           ionRouter.push(getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS));
@@ -142,7 +152,7 @@ const NuevoEjercicio = props => {
           showErrorToast("Error writing exercise data");
         });
     } else {
-      addNewExerciseData(newExerciseData)
+      updateExerciseData(idExercise, newExerciseData)
         .then(() => {
           showSuccessToast("Ejercicio guardado correctamente");
           ionRouter.push(getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS));
@@ -171,15 +181,16 @@ const NuevoEjercicio = props => {
       });
   }
 
-  const menuOptions = [
-    {
-      label: "Eliminar ejercicio",
-      icon: trashOutline,
-      color: "danger",
-      onClick: handleDeleteClick
-    }
-  ];
-
+  const menuOptions = isNewExercise
+    ? []
+    : [
+      {
+        label: "Eliminar ejercicio",
+        icon: trashOutline,
+        color: "danger",
+        onClick: handleDeleteClick
+      }
+    ];
   const confirmationModalOptions = [
     {
       label: "Cancelar",
@@ -197,14 +208,19 @@ const NuevoEjercicio = props => {
   return (
     <PageWithHeader options={menuOptions}>
       <IonContent className="ion-padding">
-        <h1>{idExercise === "new" ? "Nuevo ejercicio" : "Editar ejercicio"}</h1>
+        <h1>{isNewExercise ? "Nuevo ejercicio" : "Editar ejercicio"}</h1>
         <div className="la-form">
-          <FormInput inputType={INPUT_TYPES.TEXT} label="Nombre" onIonInput={handleNameChange} value={name} />
+          <FormInput
+            inputType={INPUT_TYPES.TEXT}
+            label="Nombre"
+            onIonInput={handleNameChange}
+            value={exerciseData.name}
+          />
           <IconSelector
             label="Grupo muscular"
             onChange={handleMuscleGroupChange}
             options={muscleGroupOptions}
-            value={muscleGroup}
+            value={exerciseData.muscleGroup}
           />
 
           <div className="la-exercise-data">
@@ -375,8 +391,8 @@ const NuevoEjercicio = props => {
   );
 };
 
-NuevoEjercicio.propTypes = {
+EditarEjercicio.propTypes = {
   match: PropTypes.object
 };
 
-export default NuevoEjercicio;
+export default EditarEjercicio;
