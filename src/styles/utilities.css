@@ -68,6 +68,24 @@
   text-align: end !important;
 }
 
+/* Text Color */
+.la-text-primary {
+  color: var(--ion-color-primary) !important;
+}
+
+.la-text-secondary {
+  color: var(--ion-color-secondary) !important;
+}
+
+.la-text-danger {
+  color: var(--ion-color-danger) !important;
+}
+
+/* Text Decoration */
+.la-text-underline {
+  text-decoration: underline !important;
+}
+
 /* Margins */
 .m-1 {
   margin: 8px !important;

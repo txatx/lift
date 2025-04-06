@@ -1,0 +1,41 @@
+.la-option-menu {
+  --ion-background-color: var(--ion-color-dark-secondary);
+}
+
+.la-option-menu::part(content) {
+  border-radius: 10px;
+}
+
+.la-option-menu ion-list {
+  --ion-item-background: var(--ion-color-dark-secondary);
+  --ion-item-color: var(--ion-color-primary);
+}
+
+.la-option-menu ion-list ion-button {
+  --background: var(--ion-color-dark-secondary);
+  --color: var(--ion-color-white);
+  --ripple-color: var(--ion-color-white);
+
+  margin: 0;
+  width: 100%;
+}
+
+.la-option-menu ion-list ion-button.la-option-color-primary {
+  --color: var(--ion-color-primary);
+  --ripple-color: var(--ion-color-primary);
+}
+
+.la-option-menu ion-list ion-button.la-option-color-danger {
+  --color: var(--ion-color-danger);
+  --ripple-color: var(--ion-color-danger);
+}
+
+.la-option-menu .la-option-menu-item-content {
+  align-items: center;
+  display: flex;
+  width: 100%;
+}
+
+.la-option-menu .la-option-menu-item-content ion-icon {
+  margin-right: 12px;
+}

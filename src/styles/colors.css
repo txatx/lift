@@ -40,12 +40,12 @@
   --ion-color-dark-tertiary-tint: #49506b;
 
   /* Success */
-  --ion-color-success: #00db99;
-  --ion-color-success-rgb: 0 219 153;
+  --ion-color-success: #00a136;
+  --ion-color-success-rgb: 0, 161, 54;
   --ion-color-success-contrast: #000000;
-  --ion-color-success-contrast-rgb: 0 0 0;
-  --ion-color-success-shade: #00c187;
-  --ion-color-success-tint: #1adfa3;
+  --ion-color-success-contrast-rgb: 0, 0, 0;
+  --ion-color-success-shade: #008e30;
+  --ion-color-success-tint: #1aaa4a;
 
   /* Warning */
   --ion-color-warning: #e1ec68;
@@ -56,12 +56,12 @@
   --ion-color-warning-tint: #e4ee77;
 
   /* Danger */
-  --ion-color-danger: #cc0000;
-  --ion-color-danger-rgb: 204 0 0;
-  --ion-color-danger-contrast: #ffffff;
-  --ion-color-danger-contrast-rgb: 255 255 255;
-  --ion-color-danger-shade: #b40000;
-  --ion-color-danger-tint: #d11a1a;
+  --ion-color-danger: #ff3f31;
+  --ion-color-danger-rgb: 255, 63, 49;
+  --ion-color-danger-contrast: #000000;
+  --ion-color-danger-contrast-rgb: 0, 0, 0;
+  --ion-color-danger-shade: #e0372b;
+  --ion-color-danger-tint: #ff5246;
 
   /* Black */
   --ion-color-black: #000000;

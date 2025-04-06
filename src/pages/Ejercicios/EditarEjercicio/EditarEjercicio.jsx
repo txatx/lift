@@ -8,17 +8,19 @@ import {
   useIonRouter,
   useIonViewWillEnter
 } from "@ionic/react";
+import { trashOutline } from "ionicons/icons";
 import PropTypes from "prop-types";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 
 import { EXERCISES, ROUTER } from "app_constants";
 import { DYNAMIC_PARAMETERS } from "app_constants/router";
 import Biselect from "components/Biselect";
+import ConfirmationModal from "components/ConfirmationModal";
 import FormInput, { INPUT_TYPES } from "components/FormInput";
 import IconSelector from "components/IconSelector";
 import PageWithHeader from "components/PageWithHeader";
-import { addNewExerciseData, getExercisesData, updateExerciseData } from "utils/filesystem";
+import { addNewExerciseData, deleteExerciseData, getExercisesData, updateExerciseData } from "utils/filesystem";
 import { getPageUrl } from "utils/router";
 import { useToast } from "utils/toasts";
 
@@ -29,6 +31,7 @@ const NuevoEjercicio = props => {
   const [name, setName] = useState(null);
   const [muscleGroup, setMuscleGroup] = useState(null);
   const [exerciseData, setExerciseData] = useState(EXERCISES.EXERCISE_DATA_DEFAULT_VALUES);
+  const confirmationModalRef = useRef(null);
 
   const idExercise = match.params[DYNAMIC_PARAMETERS.ID_EJERCICIO];
 
@@ -105,7 +108,7 @@ const NuevoEjercicio = props => {
     setExerciseData(newExerciseData);
   }
 
-  async function handleSaveClick() {
+  function handleSaveClick() {
     const newExerciseData = {
       id: uuidv4(),
       name,
@@ -151,10 +154,50 @@ const NuevoEjercicio = props => {
     }
   }
 
+  function handleDeleteClick() {
+    confirmationModalRef.current.present();
+  }
+
+  function handleDeleteConfirmationClick() {
+    confirmationModalRef.current.dismiss();
+    deleteExerciseData(idExercise)
+      .then(() => {
+        showSuccessToast("Ejercicio eliminado correctamente");
+        ionRouter.push(getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS));
+      })
+      .catch(err => {
+        console.error("Error deleting exercise data: ", err);
+        showErrorToast("Error deleting exercise data");
+      });
+  }
+
+  const menuOptions = [
+    {
+      label: "Eliminar ejercicio",
+      icon: trashOutline,
+      color: "danger",
+      onClick: handleDeleteClick
+    }
+  ];
+
+  const confirmationModalOptions = [
+    {
+      label: "Cancelar",
+      onClick: () => {
+        confirmationModalRef.current.dismiss();
+      }
+    },
+    {
+      label: "Eliminar",
+      color: "danger",
+      onClick: handleDeleteConfirmationClick
+    }
+  ];
+
   return (
-    <PageWithHeader>
+    <PageWithHeader options={menuOptions}>
       <IonContent className="ion-padding">
-        <h1>Nuevo ejercicio</h1>
+        <h1>{idExercise === "new" ? "Nuevo ejercicio" : "Editar ejercicio"}</h1>
         <div className="la-form">
           <FormInput inputType={INPUT_TYPES.TEXT} label="Nombre" onIonInput={handleNameChange} value={name} />
           <IconSelector
@@ -317,10 +360,15 @@ const NuevoEjercicio = props => {
             </IonAccordionGroup>
           </div>
         </div>
-        <IonButton className="la-button la-button-primary w-100 mt-2" onClick={handleSaveClick}>
+        <IonButton className="la-btn w-100 mt-2" color="primary" onClick={handleSaveClick}>
           Guardar
         </IonButton>
       </IonContent>
+      <ConfirmationModal
+        ref={confirmationModalRef}
+        options={confirmationModalOptions}
+        title="¿Estás seguro de eliminar el ejercicio?"
+      />
     </PageWithHeader>
   );
 };

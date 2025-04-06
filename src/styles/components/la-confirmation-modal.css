@@ -1,0 +1,53 @@
+.la-confirmation-modal {
+  --width: fit-content;
+  --height: fit-content;
+  --min-width: 300px;
+  --min-height: 150px;
+  --box-shadow: 0 0 10px rgb(0 0 0 / 50%);
+  --border-radius: 10px;
+  --background: var(--ion-color-dark-secondary);
+}
+
+.la-confirmation-modal::part(content) {
+  margin-left: 24px;
+  margin-right: 24px;
+}
+
+.la-confirmation-modal .ion-page {
+  position: absolute;
+}
+
+.la-confirmation-modal .la-confirmation-modal-content {
+  align-items: center;
+  color: var(--ion-color-white);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+.la-confirmation-modal .la-confirmation-modal-content ion-text {
+  font-size: var(--font-size-20);
+}
+
+.la-confirmation-modal .la-confirmation-modal-buttons {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.la-confirmation-modal ion-button {
+  flex: 1 1 100%;
+}
+
+.la-confirmation-modal ion-button.la-button-color-default {
+  --color: var(--ion-color-white);
+  --ripple-color: var(--ion-color-white);
+}
+
+.la-confirmation-modal ion-button.la-button-color-danger {
+  --color: var(--ion-color-danger);
+  --ripple-color: var(--ion-color-danger);
+}

@@ -33,6 +33,12 @@
   --padding-end: 12px;
 }
 
+.la-header ion-button ion-icon {
+  height: var(--font-size-24);
+  margin: 0;
+  width: var(--font-size-24);
+}
+
 .la-header .la-back-btn ion-icon {
   font-size: var(--font-size-24);
 }
@@ -45,12 +51,10 @@
   --padding-start: 3px;
   --padding-end: 3px;
 
-  border-color: var(--ion-color-primary);
   border-radius: 50%;
-  border-style: solid;
-  border-width: 1px;
-  height: 41px;
-  width: 41px;
+  height: 48px;
+  overflow: hidden;
+  width: 48px;
 }
 
 .la-header .la-avatar {

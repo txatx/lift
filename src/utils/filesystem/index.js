@@ -48,3 +48,10 @@ export function writeExercisesData(data) {
     encoding: Encoding.UTF8
   });
 }
+
+export function deleteExerciseData(idExercise) {
+  return getExercisesData().then(exercisesData => {
+    const updatedExercisesData = exercisesData.filter(exercise => exercise.id !== idExercise);
+    return writeExercisesData(updatedExercisesData);
+  });
+}
