@@ -20,6 +20,8 @@
     "@reduxjs/toolkit": "^2.2.1",
     "@types/react-router": "^5.1.20",
     "@types/react-router-dom": "^5.3.3",
+    "highcharts": "^12.1.2",
+    "highcharts-react-official": "^3.2.1",
     "ionicons": "^7.0.0",
     "lodash": "^4.17.21",
     "prop-types": "^15.8.1",

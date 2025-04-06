@@ -14,7 +14,7 @@ const ExerciseOverviewBox = props => {
   return (
     <Link
       className="la-exercise-overview-box ion-activatable"
-      to={generatePath(getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EDITAR_EJERCICIO), {
+      to={generatePath(getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIO_DETALLE), {
         [DYNAMIC_PARAMETERS.ID_EJERCICIO]: id ?? "new"
       })}
     >

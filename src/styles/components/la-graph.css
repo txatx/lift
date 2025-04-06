@@ -1,0 +1,11 @@
+.la-graph {
+  background-color: transparent;
+}
+
+.la-graph .la-graph-x-axis text {
+  font-family: Tomorrow, "Helvetica Neue", sans-serif;
+}
+
+.la-graph .la-graph-y-axis text {
+  font-family: Tomorrow, "Helvetica Neue", sans-serif;
+}

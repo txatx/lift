@@ -1,0 +1,13 @@
+.la-page-title {
+  align-items: center;
+  color: var(--ion-color-primary);
+  display: flex;
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-bold);
+}
+
+.la-page-title ion-img {
+  display: inline-block;
+  margin-right: 12px;
+  max-width: 40px;
+}
