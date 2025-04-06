@@ -9,6 +9,7 @@ import {
   useIonViewWillEnter
 } from "@ionic/react";
 import { trashOutline } from "ionicons/icons";
+import _isEqual from "lodash/isEqual";
 import PropTypes from "prop-types";
 import { useRef, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
@@ -20,7 +21,14 @@ import ConfirmationModal from "components/ConfirmationModal";
 import FormInput, { INPUT_TYPES } from "components/FormInput";
 import IconSelector from "components/IconSelector";
 import PageWithHeader from "components/PageWithHeader";
-import { addNewExerciseData, deleteExerciseData, getExercisesData, updateExerciseData } from "utils/filesystem";
+import {
+  addNewExerciseData,
+  addNewExerciseHistoryEntry,
+  deleteExerciseData,
+  getExerciseData,
+  getExerciseHistoryLastEntry,
+  updateExerciseData
+} from "utils/filesystem";
 import { getPageUrl } from "utils/router";
 import { useToast } from "utils/toasts";
 
@@ -28,14 +36,16 @@ const EditarEjercicio = props => {
   const { match } = props;
   const ionRouter = useIonRouter();
   const { showErrorToast, showSuccessToast } = useToast();
-  const [exerciseData, setExerciseData] = useState({ data: EXERCISES.EXERCISE_DATA_DEFAULT_VALUES });
+  const [exerciseData, setExerciseData] = useState({});
+  const [exerciseHistoryLastEntry, setExerciseHistoryLastEntry] = useState({});
+  const [exerciseHistoryEntryData, setExerciseHistoryEntryData] = useState({});
   const confirmationModalRef = useRef(null);
 
-  const idExercise = match.params[DYNAMIC_PARAMETERS.ID_EJERCICIO];
-  const isNewExercise = idExercise === "new";
+  const exerciseId = match.params[DYNAMIC_PARAMETERS.ID_EJERCICIO];
+  const isNewExercise = exerciseId === "new";
 
-  const hipertrofiaData = exerciseData.data.find(data => data.mode === EXERCISES.EXERCISE_MODES.HIPERTROFIA);
-  const tonificacionData = exerciseData.data.find(data => data.mode === EXERCISES.EXERCISE_MODES.TONIFICACION);
+  const hipertrofiaData = exerciseHistoryEntryData[EXERCISES.EXERCISE_MODES.HIPERTROFIA] || {};
+  const tonificacionData = exerciseHistoryEntryData[EXERCISES.EXERCISE_MODES.TONIFICACION] || {};
 
   const muscleGroupOptions = Object.keys(EXERCISES.MUSCLE_GROUPS).map(key => ({
     id: EXERCISES.MUSCLE_GROUPS[key],
@@ -43,30 +53,29 @@ const EditarEjercicio = props => {
   }));
 
   useIonViewWillEnter(() => {
-    fetchExerciseData();
+    fetchData();
   });
 
-  function fetchExerciseData() {
-    getExercisesData()
+  function fetchData() {
+    getExerciseData(exerciseId)
       .then(exercisesData => {
-        const selectedExerciseData = exercisesData.find(exercise => exercise.id === idExercise);
-        if (selectedExerciseData) {
-          setExerciseData(selectedExerciseData);
+        setExerciseData(exercisesData);
+
+        return getExerciseHistoryLastEntry(exerciseId);
+      })
+      .then(exerciseHistoryEntry => {
+        if (isNewExercise) {
+          setExerciseHistoryLastEntry({});
+          setExerciseHistoryEntryData(EXERCISES.EXERCISE_HISTORY_ENTRY_DATA_DEFAULT_VALUES);
         } else {
-          setExerciseData({ data: EXERCISES.EXERCISE_DATA_DEFAULT_VALUES });
+          setExerciseHistoryLastEntry(exerciseHistoryEntry);
+          setExerciseHistoryEntryData(exerciseHistoryEntry.data ?? {});
         }
       })
       .catch(error => {
-        console.error("Error fetching exercise data: ", error);
-        showErrorToast("Error fetching exercise data");
+        console.error("Error al recuperar los datos del ejercicio: ", error);
+        showErrorToast("Error al recuperar los datos del ejercicio");
       });
-  }
-
-  function handleMuscleGroupChange(option) {
-    setExerciseData(prevData => ({
-      ...prevData,
-      muscleGroup: option.id
-    }));
   }
 
   function handleNameChange(ev) {
@@ -77,91 +86,65 @@ const EditarEjercicio = props => {
     }));
   }
 
-  function handleDataFieldChange(ev, field) {
-    const value = Number(ev.target.value);
-    const fieldName = field.split(".")[1];
-    const fieldType = field.split(".")[0];
-    const newExerciseData = exerciseData.data.map(data => {
-      if (data.mode === fieldType) {
-        return {
-          ...data,
-          [fieldName]: value
-        };
-      }
-      return data;
-    });
-
+  function handleMuscleGroupChange(option) {
     setExerciseData(prevData => ({
       ...prevData,
-      data: newExerciseData
+      muscleGroup: option.id
     }));
   }
 
-  function handleLateralityChange(field, value) {
+  function handleDataFieldChange(field, value) {
+    const mode = field.split(".")[0];
     const fieldName = field.split(".")[1];
-    const fieldType = field.split(".")[0];
-    const newExerciseData = exerciseData.data.map(data => {
-      if (data.mode === fieldType) {
-        return {
-          ...data,
-          [fieldName]: value
-        };
-      }
-      return data;
-    });
 
-    setExerciseData(prevData => ({
-      ...prevData,
-      data: newExerciseData
-    }));
+    const newHistoryEntryData = {
+      ...exerciseHistoryEntryData,
+      [mode]: {
+        ...exerciseHistoryEntryData[mode],
+        [fieldName]: value
+      }
+    };
+
+    setExerciseHistoryEntryData(newHistoryEntryData);
   }
 
   function handleSaveClick() {
+    const newExerciseId = isNewExercise ? uuidv4() : exerciseId;
     const newExerciseData = {
-      id: isNewExercise ? uuidv4() : idExercise,
+      id: newExerciseId,
       createdDate: isNewExercise ? new Date().toISOString() : exerciseData.createdDate,
       modifiedDate: new Date().toISOString(),
       name: exerciseData.name,
-      muscleGroup: exerciseData.muscleGroup,
-      data: [
-        {
-          mode: EXERCISES.EXERCISE_MODES.HIPERTROFIA,
-          [EXERCISES.EXERCISE_FIELDS.LATERALIRY]: hipertrofiaData?.[EXERCISES.EXERCISE_FIELDS.LATERALIRY],
-          [EXERCISES.EXERCISE_FIELDS.WEIGHT]: hipertrofiaData?.[EXERCISES.EXERCISE_FIELDS.WEIGHT],
-          [EXERCISES.EXERCISE_FIELDS.REPETITIONS]: hipertrofiaData?.[EXERCISES.EXERCISE_FIELDS.REPETITIONS],
-          [EXERCISES.EXERCISE_FIELDS.REST]: hipertrofiaData?.[EXERCISES.EXERCISE_FIELDS.REST]
-        },
-        {
-          mode: EXERCISES.EXERCISE_MODES.TONIFICACION,
-          [EXERCISES.EXERCISE_FIELDS.LATERALIRY]: tonificacionData?.[EXERCISES.EXERCISE_FIELDS.LATERALIRY],
-          [EXERCISES.EXERCISE_FIELDS.WEIGHT]: tonificacionData?.[EXERCISES.EXERCISE_FIELDS.WEIGHT],
-          [EXERCISES.EXERCISE_FIELDS.REPETITIONS]: tonificacionData?.[EXERCISES.EXERCISE_FIELDS.REPETITIONS],
-          [EXERCISES.EXERCISE_FIELDS.REST]: tonificacionData?.[EXERCISES.EXERCISE_FIELDS.REST]
-        }
-      ]
+      muscleGroup: exerciseData.muscleGroup
     };
 
-    if (isNewExercise) {
-      addNewExerciseData(newExerciseData)
-        .then(() => {
-          showSuccessToast("Ejercicio guardado correctamente");
-          ionRouter.push(getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS));
-        })
-        .catch(err => {
-          console.error("Error writing exercise data: ", err);
-          showErrorToast("Error writing exercise data");
-        });
-    } else {
-      updateExerciseData(idExercise, newExerciseData)
-        .then(() => {
-          showSuccessToast("Ejercicio guardado correctamente");
-          ionRouter.push(getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS));
-        })
-        .catch(err => {
-          console.error("Error writing exercise data: ", err);
-          showErrorToast("Error writing exercise data");
-        });
+    const newHistoryEntry = {
+      date: new Date().toISOString(),
+      data: exerciseHistoryEntryData
+    };
+
+    const isHistoryEntryDataChanged = !_isEqual(newHistoryEntry.data, exerciseHistoryLastEntry.data);
+    if (isHistoryEntryDataChanged) {
+      addNewExerciseHistoryEntry(exerciseId, newHistoryEntry);
     }
+
+    let saveExercisePromise;
+    if (isNewExercise) {
+      saveExercisePromise = addNewExerciseData(newExerciseData);
+    } else {
+      saveExercisePromise = updateExerciseData(exerciseId, newExerciseData);
+    }
+
+    saveExercisePromise
+      .then(() => isHistoryEntryDataChanged && addNewExerciseHistoryEntry(newExerciseId, newHistoryEntry))
+      .catch(err => {
+        console.error("Error al guardar el ejercicio: ", err);
+        showErrorToast("Error al guardar el ejercicio");
+      })
+      .then(() => {
+        showSuccessToast("Ejercicio guardado correctamente");
+        ionRouter.push(getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS));
+      });
   }
 
   function handleDeleteClick() {
@@ -170,7 +153,7 @@ const EditarEjercicio = props => {
 
   function handleDeleteConfirmationClick() {
     confirmationModalRef.current.dismiss();
-    deleteExerciseData(idExercise)
+    deleteExerciseData(exerciseId)
       .then(() => {
         showSuccessToast("Ejercicio eliminado correctamente");
         ionRouter.push(getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS));
@@ -233,8 +216,8 @@ const EditarEjercicio = props => {
                 label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
                 onIonInput={ev =>
                   handleDataFieldChange(
-                    ev,
-                    `${EXERCISES.EXERCISE_MODES.HIPERTROFIA}.${EXERCISES.EXERCISE_FIELDS.WEIGHT}`
+                    `${EXERCISES.EXERCISE_MODES.HIPERTROFIA}.${EXERCISES.EXERCISE_FIELDS.WEIGHT}`,
+                    Number(ev.target.value)
                   )
                 }
                 placeholder="0"
@@ -245,7 +228,7 @@ const EditarEjercicio = props => {
               <Biselect
                 label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.LATERALIRY]}
                 onChange={v =>
-                  handleLateralityChange(
+                  handleDataFieldChange(
                     `${EXERCISES.EXERCISE_MODES.HIPERTROFIA}.${EXERCISES.EXERCISE_FIELDS.LATERALIRY}`,
                     v
                   )
@@ -275,8 +258,8 @@ const EditarEjercicio = props => {
                     label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.REPETITIONS]}
                     onIonInput={ev =>
                       handleDataFieldChange(
-                        ev,
-                        `${EXERCISES.EXERCISE_MODES.HIPERTROFIA}.${EXERCISES.EXERCISE_FIELDS.REPETITIONS}`
+                        `${EXERCISES.EXERCISE_MODES.HIPERTROFIA}.${EXERCISES.EXERCISE_FIELDS.REPETITIONS}`,
+                        Number(ev.target.value)
                       )
                     }
                     type="number"
@@ -288,8 +271,8 @@ const EditarEjercicio = props => {
                     label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.REST]}
                     onIonInput={ev =>
                       handleDataFieldChange(
-                        ev,
-                        `${EXERCISES.EXERCISE_MODES.HIPERTROFIA}.${EXERCISES.EXERCISE_FIELDS.REST}`
+                        `${EXERCISES.EXERCISE_MODES.HIPERTROFIA}.${EXERCISES.EXERCISE_FIELDS.REST}`,
+                        Number(ev.target.value)
                       )
                     }
                     type="number"
@@ -310,8 +293,8 @@ const EditarEjercicio = props => {
                 label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
                 onIonInput={ev =>
                   handleDataFieldChange(
-                    ev,
-                    `${EXERCISES.EXERCISE_MODES.TONIFICACION}.${EXERCISES.EXERCISE_FIELDS.WEIGHT}`
+                    `${EXERCISES.EXERCISE_MODES.TONIFICACION}.${EXERCISES.EXERCISE_FIELDS.WEIGHT}`,
+                    Number(ev.target.value)
                   )
                 }
                 placeholder="0"
@@ -322,7 +305,7 @@ const EditarEjercicio = props => {
               <Biselect
                 label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.LATERALIRY]}
                 onChange={v =>
-                  handleLateralityChange(
+                  handleDataFieldChange(
                     `${EXERCISES.EXERCISE_MODES.TONIFICACION}.${EXERCISES.EXERCISE_FIELDS.LATERALIRY}`,
                     v
                   )
@@ -352,8 +335,8 @@ const EditarEjercicio = props => {
                     label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.REPETITIONS]}
                     onIonInput={ev =>
                       handleDataFieldChange(
-                        ev,
-                        `${EXERCISES.EXERCISE_MODES.TONIFICACION}.${EXERCISES.EXERCISE_FIELDS.REPETITIONS}`
+                        `${EXERCISES.EXERCISE_MODES.TONIFICACION}.${EXERCISES.EXERCISE_FIELDS.REPETITIONS}`,
+                        Number(ev.target.value)
                       )
                     }
                     type="number"
@@ -365,8 +348,8 @@ const EditarEjercicio = props => {
                     label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.REST]}
                     onIonInput={ev =>
                       handleDataFieldChange(
-                        ev,
-                        `${EXERCISES.EXERCISE_MODES.TONIFICACION}.${EXERCISES.EXERCISE_FIELDS.REST}`
+                        `${EXERCISES.EXERCISE_MODES.TONIFICACION}.${EXERCISES.EXERCISE_FIELDS.REST}`,
+                        Number(ev.target.value)
                       )
                     }
                     type="number"

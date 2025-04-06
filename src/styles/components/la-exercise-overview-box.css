@@ -43,6 +43,7 @@
 .la-exercise-overview-box .la-exercise-overview-box-details-advanced .la-mode {
   font-size: var(--font-size-9);
   font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
 }
 
 .la-exercise-overview-box .la-exercise-overview-box-details .la-exercise-overview-box-details-item {

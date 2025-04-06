@@ -7,7 +7,7 @@ import { DYNAMIC_PARAMETERS } from "app_constants/router";
 import { getPageUrl } from "utils/router";
 
 const ExerciseOverviewBox = props => {
-  const { data, name, muscleGroup, variant = "default", id } = props;
+  const { historyEntry, name, muscleGroup, variant = "default", id } = props;
 
   const iconPath = EXERCISES.MUSCLE_GROUPS_ICON_PATHS[muscleGroup];
 
@@ -26,9 +26,11 @@ const ExerciseOverviewBox = props => {
         <div className="la-exercise-overview-box-name">{name}</div>
         {variant === "default" && (
           <div className="la-exercise-overview-box-details">
-            {data.map((item, index) => (
+            {Object.entries(historyEntry?.data ?? {}).map(([mode, item], index) => (
               <div key={index} className="la-exercise-overview-box-details-item">
-                <div className="la-mode">{item.mode}</div>
+                <div className="la-mode">
+                  {EXERCISES.EXERCISE_MODES_LABELS[mode] ? EXERCISES.EXERCISE_MODES_LABELS[mode] : mode}
+                </div>
                 <div className="la-info">
                   {item?.[EXERCISES.EXERCISE_FIELDS.WEIGHT] ? item?.[EXERCISES.EXERCISE_FIELDS.WEIGHT] : "-"}{" "}
                   {EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
@@ -39,9 +41,11 @@ const ExerciseOverviewBox = props => {
         )}
         {variant === "advanced" && (
           <div className="la-exercise-overview-box-details-advanced">
-            {data.map((item, index) => (
+            {Object.entries(historyEntry?.data ?? {}).map(([mode, item], index) => (
               <div key={index} className="la-exercise-overview-box-details-item">
-                <div className="la-mode">{item.mode}</div>
+                <div className="la-mode">
+                  {EXERCISES.EXERCISE_MODES_LABELS[mode] ? EXERCISES.EXERCISE_MODES_LABELS[mode] : mode}
+                </div>
                 <div className="la-info">
                   <i className="fa-solid fa-weight-hanging" />
                   {item?.[EXERCISES.EXERCISE_FIELDS.WEIGHT] ? item?.[EXERCISES.EXERCISE_FIELDS.WEIGHT] : "-"}{" "}
@@ -65,7 +69,7 @@ const ExerciseOverviewBox = props => {
 };
 
 ExerciseOverviewBox.propTypes = {
-  data: PropTypes.array.isRequired,
+  historyEntry: PropTypes.object.isRequired,
   id: PropTypes.string.isRequired,
   muscleGroup: PropTypes.string.isRequired,
   name: PropTypes.string.isRequired,
