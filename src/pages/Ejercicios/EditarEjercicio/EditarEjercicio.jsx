@@ -221,6 +221,7 @@ const NuevoEjercicio = props => {
                     `${EXERCISES.EXERCISE_MODES.HIPERTROFIA}.${EXERCISES.EXERCISE_FIELDS.WEIGHT}`
                   )
                 }
+                placeholder="0"
                 type="number"
                 units={EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
                 value={hipertrofiaData?.[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
@@ -297,6 +298,7 @@ const NuevoEjercicio = props => {
                     `${EXERCISES.EXERCISE_MODES.TONIFICACION}.${EXERCISES.EXERCISE_FIELDS.WEIGHT}`
                   )
                 }
+                placeholder="0"
                 type="number"
                 units={EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
                 value={tonificacionData?.[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
