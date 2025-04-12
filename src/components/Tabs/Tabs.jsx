@@ -1,5 +1,6 @@
-import { IonButton, IonIcon, IonLabel } from "@ionic/react";
-import { barbellSharp, calendarNumberSharp, waterSharp } from "ionicons/icons";
+import { faCalendarDays, faDumbbell, faPersonSwimming } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { IonButton, IonLabel } from "@ionic/react";
 import PropTypes from "prop-types";
 
 import { ROUTER } from "app_constants";
@@ -20,7 +21,7 @@ const Tabs = props => {
           routerLink={getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS)}
         >
           <div className="la-tabs-button-content">
-            <IonIcon icon={barbellSharp} />
+            <FontAwesomeIcon icon={faDumbbell} />
             <IonLabel>Ejercicios</IonLabel>
           </div>
         </IonButton>
@@ -35,7 +36,7 @@ const Tabs = props => {
           routerLink={getPageUrl(ROUTER.TABS.ENTRENAMIENTOS, ROUTER.PAGES_IDS.ENTRENAMIENTOS)}
         >
           <div className="la-tabs-button-content">
-            <IonIcon icon={calendarNumberSharp} />
+            <FontAwesomeIcon icon={faCalendarDays} />
             <IonLabel>Entrenamientos</IonLabel>
           </div>
         </IonButton>
@@ -46,7 +47,7 @@ const Tabs = props => {
           routerLink={getPageUrl(ROUTER.TABS.NATACION, ROUTER.PAGES_IDS.NATACION)}
         >
           <div className="la-tabs-button-content">
-            <IonIcon icon={waterSharp} />
+            <FontAwesomeIcon icon={faPersonSwimming} />
             <IonLabel>Natación</IonLabel>
           </div>
         </IonButton>

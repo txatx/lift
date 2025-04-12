@@ -34,8 +34,8 @@
   width: 100%;
 }
 
-.la-tabs .la-tabs-button ion-icon {
-  font-size: var(--font-size-24);
+.la-tabs .la-tabs-button svg {
+  font-size: var(--font-size-20);
   margin-bottom: 8px;
 }
 
