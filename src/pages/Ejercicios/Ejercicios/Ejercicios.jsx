@@ -6,6 +6,7 @@ import { generatePath } from "react-router";
 import { ROUTER } from "app_constants";
 import { DYNAMIC_PARAMETERS } from "app_constants/router";
 import ExerciseOverviewBox from "components/Boxes/ExerciseOverviewBox";
+import PageTitle from "components/PageTitle";
 import PageWithHeader from "components/PageWithHeader";
 import Tabs from "components/Tabs";
 import { getAllExercisesData, getAllExercisesHistory, getExerciseHistoryLastEntry } from "utils/filesystem";
@@ -68,6 +69,7 @@ const Ejercicios = props => {
   return (
     <PageWithHeader>
       <IonContent className="la-inicio ion-padding">
+        <PageTitle label="Ejercicios" />
         {renderExercises()}
 
         <IonButton
