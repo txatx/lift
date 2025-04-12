@@ -30,6 +30,7 @@ import "styles/root.css";
 import "styles/texts.css";
 
 import "styles/components/la-accordion.css";
+import "styles/components/la-big-choice.css";
 import "styles/components/la-biselect.css";
 import "styles/components/la-btn.css";
 import "styles/components/la-confirmation-modal.css";

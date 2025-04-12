@@ -1,0 +1,51 @@
+.la-big-choice {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+  padding: 8px;
+  width: 100%;
+}
+
+.la-big-choice .la-big-choice-option {
+  --skew-angle: 15deg;
+  --ripple-color: var(--ion-color-primary);
+
+  background-color: var(--ion-color-dark-primary);
+  border-radius: 5px;
+  color: var(--ion-color-white);
+  flex-shrink: 0;
+  overflow: hidden;
+  text-decoration: none;
+  transform: skew(calc(var(--skew-angle) * -1), 0deg);
+}
+
+.la-big-choice .la-big-choice-option-content {
+  display: flex;
+  flex-direction: row;
+}
+
+.la-big-choice .la-big-choice-icon {
+  background-color: var(--ion-color-dark-tertiary);
+  color: var(--ion-color-primary);
+  font-size: 40px;
+  padding: 32px;
+}
+
+.la-big-choice .la-big-choice-icon svg {
+  transform: skew(var(--skew-angle), 0deg);
+}
+
+.la-big-choice .la-big-choice-label {
+  align-items: center;
+  color: var(--ion-color-white);
+  display: flex;
+  flex-grow: 1;
+  font-size: var(--font-size-24);
+  padding: 20px;
+}
+
+.la-big-choice .la-big-choice-label ion-text {
+  transform: skew(var(--skew-angle), 0deg);
+}
