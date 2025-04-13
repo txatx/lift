@@ -60,6 +60,7 @@ import "styles/components/la-page-title.css";
 import "styles/components/la-profile.css";
 import "styles/components/la-segment.css";
 import "styles/components/la-skeleton-loading.css";
+import "styles/components/la-stopwatch.css";
 import "styles/components/la-swiper.css";
 import "styles/components/la-table.css";
 import "styles/components/la-tabs.css";

@@ -41,6 +41,15 @@ ion-input .la-btn ion-icon {
   font-size: var(--font-size-button-large);
 }
 
+.la-btn.button-xxl-large {
+  --padding-bottom: 32px;
+  --padding-end: 16px;
+  --padding-start: 16px;
+  --padding-top: 32px;
+
+  font-size: var(--font-size-button-xxl-large);
+}
+
 .la-btn.button-small {
   --padding-bottom: 4px;
   --padding-end: 8px;
@@ -50,7 +59,13 @@ ion-input .la-btn ion-icon {
   font-size: var(--font-size-button-small);
 }
 
-.la-btn.button-small ion-icon {
+.la-btn.button-xxl-large ion-icon,
+.la-btn.button-xxl-large svg {
+  margin-right: 8px;
+}
+
+.la-btn.button-small ion-icon,
+.la-btn.button-small svg {
   margin-right: 4px;
 }
 
