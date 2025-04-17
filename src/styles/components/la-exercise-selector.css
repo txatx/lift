@@ -1,0 +1,38 @@
+.la-exercise-selector {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.la-exercise-selector .la-exercise-selector-option {
+  --ripple-color: var(--ion-color-primary);
+
+  background-color: var(--ion-color-dark-tertiary);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.la-exercise-selector .la-exercise-selector-option-content {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+.la-exercise-selector .la-exercise-selector-option ion-img {
+  max-height: 100px;
+  max-width: 100px;
+}
+
+.la-exercise-selector .la-exercise-selector-option svg {
+  color: var(--ion-color-primary);
+  height: 40px;
+  width: 40px;
+}
+
+.la-exercise-selector .la-exercise-selector-option ion-text {
+  color: var(--ion-color-white);
+  text-align: center;
+}

@@ -1,16 +1,33 @@
 import { IonRouterOutlet } from "@ionic/react";
 import { IonReactRouter } from "@ionic/react-router";
-import React from "react";
+import PropTypes from "prop-types";
+import React, { useEffect } from "react";
 import { Redirect, Route } from "react-router";
 
 import { ROUTER } from "app_constants";
-import { getPageUrl, getTabUrl } from "utils/router";
+import { getNewWorkoutData } from "utils/filesystem";
+import { getPageUrl } from "utils/router";
+import { useToast } from "utils/toasts";
 
 import EjerciciosRoutes from "./routes/EjerciciosRoutes";
 import EntrenamientosRoutes from "./routes/EntrenamientosRoutes";
 import NatacionRoutes from "./routes/NatacionRoutes";
 
 const Router = props => {
+  const { updateNewWorkoutState } = props;
+  const { showErrorToast } = useToast();
+
+  useEffect(() => {
+    getNewWorkoutData()
+      .then(data => {
+        updateNewWorkoutState(data);
+      })
+      .catch(error => {
+        console.error("Error al recuperar los datos del entrenamiento: ", error);
+        showErrorToast("Error al recuperar los datos del entrenamiento");
+      });
+  }, [updateNewWorkoutState]);
+
   return (
     <IonReactRouter>
       <IonRouterOutlet>
@@ -30,6 +47,8 @@ const Router = props => {
   );
 };
 
-Router.propTypes = {};
+Router.propTypes = {
+  updateNewWorkoutState: PropTypes.func.isRequired
+};
 
 export default Router;

@@ -226,10 +226,10 @@ const EditarEjercicio = props => {
                 value={hipertrofiaData?.[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
               />
               <Biselect
-                label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.LATERALIRY]}
+                label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.LATERALITY]}
                 onChange={v =>
                   handleDataFieldChange(
-                    `${EXERCISES.EXERCISE_MODES.HIPERTROFIA}.${EXERCISES.EXERCISE_FIELDS.LATERALIRY}`,
+                    `${EXERCISES.EXERCISE_MODES.HIPERTROFIA}.${EXERCISES.EXERCISE_FIELDS.LATERALITY}`,
                     v
                   )
                 }
@@ -243,7 +243,7 @@ const EditarEjercicio = props => {
                     label: EXERCISES.EXERCISE_LATERALITY_LABELS[EXERCISES.EXERCISE_LATERALITY.BILATERAL]
                   }
                 ]}
-                value={hipertrofiaData?.[EXERCISES.EXERCISE_FIELDS.LATERALIRY]}
+                value={hipertrofiaData?.[EXERCISES.EXERCISE_FIELDS.LATERALITY]}
               />
             </div>
             <hr className="la-hr mt-2" />
@@ -303,10 +303,10 @@ const EditarEjercicio = props => {
                 value={tonificacionData?.[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
               />
               <Biselect
-                label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.LATERALIRY]}
+                label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.LATERALITY]}
                 onChange={v =>
                   handleDataFieldChange(
-                    `${EXERCISES.EXERCISE_MODES.TONIFICACION}.${EXERCISES.EXERCISE_FIELDS.LATERALIRY}`,
+                    `${EXERCISES.EXERCISE_MODES.TONIFICACION}.${EXERCISES.EXERCISE_FIELDS.LATERALITY}`,
                     v
                   )
                 }
@@ -320,7 +320,7 @@ const EditarEjercicio = props => {
                     label: EXERCISES.EXERCISE_LATERALITY_LABELS[EXERCISES.EXERCISE_LATERALITY.BILATERAL]
                   }
                 ]}
-                value={tonificacionData?.[EXERCISES.EXERCISE_FIELDS.LATERALIRY]}
+                value={tonificacionData?.[EXERCISES.EXERCISE_FIELDS.LATERALITY]}
               />
             </div>
             <hr className="la-hr mt-2" />

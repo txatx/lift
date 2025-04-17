@@ -40,6 +40,8 @@ import "styles/components/la-divider.css";
 import "styles/components/la-exercise-data.css";
 import "styles/components/la-exercise-history-overview-box.css";
 import "styles/components/la-exercise-overview-box.css";
+import "styles/components/la-exercise-preview.css";
+import "styles/components/la-exercise-selector.css";
 import "styles/components/la-fieldlist.css";
 import "styles/components/la-footer.css";
 import "styles/components/la-form.css";

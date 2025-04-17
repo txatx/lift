@@ -8,12 +8,12 @@
   --ion-color-primary-tint: #59d387;
 
   /* Secondary */
-  --ion-color-secondary: #bae4ca;
-  --ion-color-secondary-rgb: 186, 228, 202;
+  --ion-color-secondary: #2be1ee;
+  --ion-color-secondary-rgb: 43, 225, 238;
   --ion-color-secondary-contrast: #000000;
   --ion-color-secondary-contrast-rgb: 0, 0, 0;
-  --ion-color-secondary-shade: #a4c9b2;
-  --ion-color-secondary-tint: #c1e7cf;
+  --ion-color-secondary-shade: #26c6d1;
+  --ion-color-secondary-tint: #40e4f0;
 
   /* Dark-primary */
   --ion-color-dark-primary: #1d2135;

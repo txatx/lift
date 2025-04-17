@@ -1,16 +1,30 @@
+import { Haptics, ImpactStyle } from "@capacitor/haptics";
 import PropTypes from "prop-types";
 import { useEffect, useRef, useState } from "react";
 
 const Stopwatch = props => {
-  const { isPaused, lastPausedTime, startTime, totalPausedTime, onClick, onLongPress } = props;
+  const { newWorkoutState, setNewWorkoutState, updateNewWorkoutState } = props;
+  const isWorkoutStarted = Boolean(newWorkoutState?.startTime);
+  const isPaused = Boolean(newWorkoutState?.isPaused);
+  const isWorkoutFinished = Boolean(newWorkoutState?.isFinished);
+  const startTime = newWorkoutState?.startTime;
+  const lastPausedTime = newWorkoutState?.lastPausedTime;
+  const totalPausedTime = newWorkoutState?.totalPausedTime;
+
+  const LONG_PRESS_DELAY = 200;
+  const LONG_PRESS_DURATION = 1500;
+  const longPressDurationCssVariable = `${(LONG_PRESS_DURATION - LONG_PRESS_DELAY - 200) / 1000}s`;
+
   const [elapsedTime, setElapsedTime] = useState(getElapsedTime());
   const [isLongPressActive, setIsLongPressActive] = useState(false);
   const longPressStartTimeoutIdRef = useRef(null);
   const longPressTimeoutIdRef = useRef(null);
 
-  const LONG_PRESS_DELAY = 200;
-  const LONG_PRESS_DURATION = 1500;
-  const longPressDurationCssVariable = `${(LONG_PRESS_DURATION - LONG_PRESS_DELAY - 200) / 1000}s`;
+  useEffect(() => {
+    if (!elapsedTime) {
+      setElapsedTime(getElapsedTime());
+    }
+  }, [newWorkoutState]);
 
   useEffect(() => {
     let intervalId;
@@ -36,7 +50,12 @@ const Stopwatch = props => {
       return;
     }
 
-    onClick();
+    if (isPaused) {
+      resumeWorkout();
+    } else {
+      pauseWorkout();
+    }
+    Haptics.impact({ style: ImpactStyle.Light });
   }
 
   function handleTouchStart() {
@@ -56,7 +75,32 @@ const Stopwatch = props => {
   }
 
   function handleLongPress() {
-    onLongPress();
+    stopWorkout();
+    Haptics.vibrate(1000);
+  }
+
+  function resumeWorkout() {
+    const currentTime = Date.now();
+    const pausedDuration = currentTime - lastPausedTime;
+    const newTotalPausedTime = totalPausedTime + pausedDuration;
+    const newWorkoutData = {
+      isPaused: false,
+      totalPausedTime: newTotalPausedTime
+    };
+    updateNewWorkoutState(newWorkoutData);
+  }
+
+  function pauseWorkout() {
+    const newWorkoutData = {
+      isPaused: true,
+      lastPausedTime: Date.now()
+    };
+    updateNewWorkoutState(newWorkoutData);
+  }
+
+  function stopWorkout() {
+    setNewWorkoutState({});
+    // TODO: Save workout data to history
   }
 
   const seconds = (Math.floor(elapsedTime / 1000 % 60) + "").padStart(2, "0");
@@ -79,12 +123,9 @@ const Stopwatch = props => {
 };
 
 Stopwatch.propTypes = {
-  isPaused: PropTypes.bool,
-  lastPausedTime: PropTypes.number,
-  onClick: PropTypes.func,
-  onLongPress: PropTypes.func,
-  startTime: PropTypes.number,
-  totalPausedTime: PropTypes.number
+  newWorkoutState: PropTypes.object.isRequired,
+  setNewWorkoutState: PropTypes.func.isRequired,
+  updateNewWorkoutState: PropTypes.func.isRequired
 };
 
 export default Stopwatch;

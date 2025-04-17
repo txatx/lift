@@ -4,7 +4,7 @@ import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 
 const BigChoice = props => {
-  const { options } = props;
+  const { options = [] } = props;
 
   return (
     <div className="la-big-choice">

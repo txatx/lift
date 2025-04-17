@@ -1,46 +1,18 @@
-import { Haptics, ImpactStyle } from "@capacitor/haptics";
-import { IonButton, IonContent, useIonViewWillEnter } from "@ionic/react";
+import { Haptics } from "@capacitor/haptics";
+import { IonButton, IonContent } from "@ionic/react";
 import PropTypes from "prop-types";
-import { useState } from "react";
 
+import { ROUTER } from "app_constants";
 import PageWithHeader from "components/PageWithHeader";
 import Stopwatch from "components/Stopwatch";
-import { getNewWorkoutData, writeNewWorkoutData } from "utils/filesystem";
-import { useToast } from "utils/toasts";
+import { getPageUrl } from "utils/router";
 
 const EntrenamientosNuevo = props => {
-  const { showErrorToast } = useToast();
-  const [workoutData, setWorkoutData] = useState(null);
+  const { newWorkoutState, updateNewWorkoutState, setNewWorkoutState } = props;
 
-  const isWorkoutStarted = Boolean(workoutData?.startTime);
-  const isWorkoutPaused = Boolean(workoutData?.isPaused);
-  const isWorkoutFinished = Boolean(workoutData?.isFinished);
-
-  useIonViewWillEnter(() => {
-    fetchData();
-  });
-
-  function fetchData() {
-    getNewWorkoutData()
-      .then(data => {
-        setWorkoutData(data);
-      })
-      .catch(error => {
-        console.error("Error al recuperar los datos del entrenamiento: ", error);
-        showErrorToast("Error al recuperar los datos del entrenamiento");
-      });
-  }
-
-  function updateWorkoutData(newData) {
-    setWorkoutData(prevData => ({
-      ...prevData,
-      ...newData
-    }));
-    writeNewWorkoutData({
-      ...workoutData,
-      ...newData
-    });
-  }
+  const isWorkoutStarted = Boolean(newWorkoutState?.startTime);
+  const isWorkoutPaused = Boolean(newWorkoutState?.isPaused);
+  const isWorkoutFinished = Boolean(newWorkoutState?.isFinished);
 
   function handleStartWorkout() {
     const currentTime = Date.now();
@@ -51,52 +23,12 @@ const EntrenamientosNuevo = props => {
       isFinished: false
     };
 
-    updateWorkoutData(newWorkoutData);
-  }
-
-  function handlePauseResumeWorkout() {
-    if (isWorkoutPaused) {
-      resumeWorkout();
-    } else {
-      pauseWorkout();
-    }
-    Haptics.impact({ style: ImpactStyle.Light });
-  }
-  function handleStopWorkout() {
-    const newWorkoutData = {
-      isFinished: true
-    };
-    updateWorkoutData(newWorkoutData);
-    saveToHistorical();
+    updateNewWorkoutState(newWorkoutData);
     Haptics.vibrate(1000);
   }
 
-  function resumeWorkout() {
-    const currentTime = Date.now();
-    const pausedDuration = currentTime - workoutData.lastPausedTime;
-    const totalPausedTime = workoutData.totalPausedTime + pausedDuration;
-    const newWorkoutData = {
-      isPaused: false,
-      totalPausedTime
-    };
-    updateWorkoutData(newWorkoutData);
-  }
-
-  function pauseWorkout() {
-    const newWorkoutData = {
-      isPaused: true,
-      lastPausedTime: Date.now()
-    };
-    updateWorkoutData(newWorkoutData);
-  }
-
   function saveToHistorical() {
-    setWorkoutData({});
-    writeNewWorkoutData({});
-  }
-
-  function handleAddExerciseClick() {
-    //
+    setNewWorkoutState({});
   }
 
   return (
@@ -104,16 +36,12 @@ const EntrenamientosNuevo = props => {
       <IonContent className="la-inicio ion-padding">
         {isWorkoutStarted ? (
           <div className="la-flex la-flex-grow la-flex-column la-justify-content-space-between">
-            <Stopwatch
-              isPaused={isWorkoutPaused}
-              lastPausedTime={workoutData.lastPausedTime}
-              onClick={handlePauseResumeWorkout}
-              onLongPress={handleStopWorkout}
-              startTime={workoutData.startTime}
-              totalPausedTime={workoutData.totalPausedTime}
-            />
+            <Stopwatch />
             <div>Hola</div>
-            <IonButton className="la-btn w-100" onClick={handleAddExerciseClick}>
+            <IonButton
+              className="la-btn w-100"
+              routerLink={getPageUrl(ROUTER.TABS.ENTRENAMIENTOS, ROUTER.PAGES_IDS.ENTRENAMIENTOS_ANADIR_EJERCICIO)}
+            >
               Añadir ejercicio
             </IonButton>
           </div>
@@ -129,6 +57,10 @@ const EntrenamientosNuevo = props => {
   );
 };
 
-EntrenamientosNuevo.propTypes = {};
+EntrenamientosNuevo.propTypes = {
+  newWorkoutState: PropTypes.object.isRequired,
+  setNewWorkoutState: PropTypes.func.isRequired,
+  updateNewWorkoutState: PropTypes.func.isRequired
+};
 
 export default EntrenamientosNuevo;

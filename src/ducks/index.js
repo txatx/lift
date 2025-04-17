@@ -1,8 +1,9 @@
 import { configureStore } from "@reduxjs/toolkit";
 
+import * as newWorkout from "./newWorkout";
 import * as router from "./router";
 
-const reduxCategories = { router };
+const reduxCategories = { newWorkout, router };
 
 const actions = {},
   reducers = {},

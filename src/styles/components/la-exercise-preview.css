@@ -1,0 +1,131 @@
+.la-exercise-preview {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 16px;
+}
+
+.la-exercise-preview .la-exercise-preview-header {
+  align-items: center;
+  background-color: var(--ion-color-dark-primary);
+  border-radius: 10px;
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  width: 100%;
+}
+
+.la-exercise-preview .la-exercise-preview-header ion-img {
+  max-height: 80px;
+  max-width: 80px;
+}
+
+.la-exercise-preview .la-exercise-preview-header ion-text {
+  color: var(--ion-color-white);
+  font-size: var(--font-size-26);
+}
+
+.la-exercise-preview .la-exercise-preview-body {
+  align-items: center;
+  background-color: var(--ion-color-dark-tertiary);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+  padding: 16px;
+  width: 100%;
+}
+
+.la-exercise-preview .la-exercise-preview-body ion-text {
+  color: var(--ion-color-primary);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+}
+
+.la-exercise-preview .la-exercise-preview-fields {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 16px;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.la-exercise-preview .la-exercise-preview-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.la-exercise-preview .la-exercise-preview-field ion-label {
+  color: var(--ion-color-primary);
+  font-size: var(--font-size-9);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+}
+
+.la-exercise-preview .la-exercise-preview-field ion-text {
+  color: var(--ion-color-white);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-normal);
+}
+
+.la-exercise-preview .la-exercise-preview-footer {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* EXERCISE ACTION */
+.la-exercise-action {
+  --size: 180px;
+  --border-radius: 50%;
+  --background: var(--ion-color-dark-secondary);
+  --box-shadow: 0px 0px 10px var(--ring-color);
+
+  height: var(--size);
+  overflow: hidden;
+  padding: 8px;
+  position: relative;
+  text-align: center;
+  width: var(--size);
+  z-index: 0;
+}
+
+.la-exercise-action::before {
+  background: conic-gradient(
+    var(--ring-color) 0deg,
+    var(--ring-color) var(--angle),
+    transparent var(--angle),
+    transparent 360deg
+  );
+  border-radius: 50%;
+  content: "";
+  inset: 0;
+  position: absolute;
+  z-index: -1;
+}
+
+.la-exercise-action .la-exercise-action-content {
+  color: var(--ring-color);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  justify-content: space-between;
+  max-height: 70px;
+}
+
+.la-exercise-action .la-phase-label {
+  font-size: var(--font-size-9);
+  text-wrap: auto;
+}
+
+.la-exercise-action .la-phase-timer {
+  font-family: "Azeret Mono", Tomorrow, "Helvetica Neue", sans-serif;
+  font-size: var(--font-size-40);
+  font-weight: var(--font-weight-semibold);
+  text-wrap: auto;
+}
