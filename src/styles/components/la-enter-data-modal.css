@@ -21,3 +21,8 @@
   justify-content: space-between;
   padding: 16px;
 }
+
+.la-enter-data-modal .la-enter-data-modal-content ion-text {
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+}

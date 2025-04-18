@@ -1,24 +1,39 @@
 import { faPlus } from "@fortawesome/free-solid-svg-icons";
-import { IonButton, IonContent, IonModal, IonText } from "@ionic/react";
+import { IonButton, IonContent, IonModal, IonText, useIonViewWillEnter } from "@ionic/react";
 import PropTypes from "prop-types";
 import { useRef, useState } from "react";
+import { v4 as uuidv4 } from "uuid";
 
 import ActionsMenu from "components/ActionsMenu";
 import FormInput, { INPUT_TYPES } from "components/FormInput";
 import PageTitle from "components/PageTitle";
 import PageWithHeader from "components/PageWithHeader";
 import DatePicker from "components/Pickers/DatePicker";
-import SectionTitle from "components/SectionTitle";
 import Tabs from "components/Tabs";
-import { formatDate } from "utils/dates";
-import { addResultsHistoryEntry } from "utils/filesystem";
+import { addResultsHistoryEntry, getResultsHistory, writeResultsHistory } from "utils/filesystem";
 
+import ResultadosIndividualPoints from "./ResultadosIndividualPoints";
 import ResultadosProgressGraph from "./ResultadosProgressGraph";
 
 const Resultados = props => {
   const addWeightModalRef = useRef(null);
-  const [dateComponents, setDateComponents] = useState({});
+  const [dateComponents, setDateComponents] = useState({
+    day: new Date().getDate(),
+    month: new Date().getMonth() + 1,
+    year: new Date().getFullYear()
+  });
   const [weight, setWeight] = useState(null);
+  const [resultsHistory, setResultsHistory] = useState([]);
+
+  useIonViewWillEnter(() => {
+    fetchResultsHistory();
+  });
+
+  function fetchResultsHistory() {
+    getResultsHistory().then(data => {
+      setResultsHistory(data);
+    });
+  }
 
   function handleAddWeightClick() {
     addWeightModalRef.current.present();
@@ -29,15 +44,37 @@ const Resultados = props => {
   }
 
   function handleWeightChange(ev) {
-    const value = Number(ev.target.value);
+    const value = ev.target.value;
     setWeight(value);
   }
 
   function handleAddWeight() {
     addWeightModalRef.current.dismiss();
     addResultsHistoryEntry({
+      id: uuidv4(),
       date: new Date(dateComponents.year, dateComponents.month - 1, dateComponents.day),
-      weight
+      weight: Number(weight)
+    }).then(() => {
+      fetchResultsHistory();
+    });
+  }
+
+  function handleEditPoint(id, data) {
+    const updatedResultsHistory = resultsHistory.map(entry => {
+      if (entry.id === id) {
+        return { ...entry, ...data };
+      }
+      return entry;
+    });
+    writeResultsHistory(updatedResultsHistory).then(() => {
+      fetchResultsHistory();
+    });
+  }
+
+  function handleDeletePoint(id) {
+    const updatedResultsHistory = resultsHistory.filter(entry => entry.id !== id);
+    writeResultsHistory(updatedResultsHistory).then(() => {
+      fetchResultsHistory();
     });
   }
 
@@ -62,7 +99,13 @@ const Resultados = props => {
             <ActionsMenu color="white" options={menuOptions} />
           </div>
           <div className="la-resultados-overview-content">
-            <ResultadosProgressGraph />
+            <ResultadosProgressGraph resultsHistory={resultsHistory} />
+            <hr className="la-hr" />
+            <ResultadosIndividualPoints
+              onDeletePoint={handleDeletePoint}
+              onEditPoint={handleEditPoint}
+              resultsHistory={resultsHistory}
+            />
           </div>
         </div>
         <IonModal ref={addWeightModalRef} className="la-enter-data-modal">
@@ -89,6 +132,7 @@ const Resultados = props => {
                 placeholder="0.0"
                 type="number"
                 units="kg"
+                value={weight}
               />
             </div>
             <div className="mt-2 la-flex la-flex-row la-flex-gap la-justify-content-space-between">

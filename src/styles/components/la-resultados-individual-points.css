@@ -1,0 +1,74 @@
+.la-resultados-individual-points {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.la-resultados-individual-points .la-resultados-individual-points-header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.la-resultados-individual-points .la-resultados-individual-points-header ion-text {
+  color: var(--ion-color-primary);
+}
+
+.la-resultados-individual-points .la-resultados-individual-points-header ion-button {
+  height: 36px;
+  width: 36px;
+
+  --border-radius: 50%;
+}
+
+.la-resultados-individual-points .la-resultados-individual-points-content {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.la-resultados-individual-points .la-point-item {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.la-resultados-individual-points .la-point-item ion-label {
+  color: var(--ion-color-primary);
+  font-size: var(--font-size-9);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+}
+
+.la-resultados-individual-points .la-point-item ion-text {
+  color: var(--ion-color-white);
+}
+
+/* MODAL */
+.la-resultados-individual-points-modal {
+  --background: var(--ion-color-dark-secondary);
+  --border-radius: 20px;
+  --box-shadow: 0px 0px 10px rgb(0 0 0 / 50%);
+  --backdrop-opacity: 1;
+}
+
+.la-resultados-individual-points-modal::part(handle) {
+  display: none;
+}
+
+.la-resultados-individual-points-modal .la-resultados-individual-points-modal-content {
+  align-items: center;
+  color: var(--ion-color-white);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.la-resultados-individual-points-modal .la-resultados-individual-points-modal-content ion-text {
+  color: var(--ion-color-white);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}

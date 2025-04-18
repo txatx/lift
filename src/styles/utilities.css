@@ -83,6 +83,14 @@
   color: var(--ion-color-secondary) !important;
 }
 
+.la-text-success {
+  color: var(--ion-color-success) !important;
+}
+
+.la-text-warning {
+  color: var(--ion-color-warning) !important;
+}
+
 .la-text-danger {
   color: var(--ion-color-danger) !important;
 }

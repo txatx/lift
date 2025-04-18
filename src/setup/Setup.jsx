@@ -62,6 +62,7 @@ import "styles/components/la-option-menu.css";
 import "styles/components/la-page-title.css";
 import "styles/components/la-page.css";
 import "styles/components/la-profile.css";
+import "styles/components/la-resultados-individual-points.css";
 import "styles/components/la-resultados-overview-box.css";
 import "styles/components/la-segment.css";
 import "styles/components/la-skeleton-loading.css";
