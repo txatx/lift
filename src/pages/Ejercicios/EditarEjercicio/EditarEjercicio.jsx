@@ -32,6 +32,8 @@ import {
 import { getPageUrl } from "utils/router";
 import { useToast } from "utils/toasts";
 
+import ParamField from "./ParamField";
+
 const EditarEjercicio = props => {
   const { match } = props;
   const ionRouter = useIonRouter();
@@ -253,59 +255,23 @@ const EditarEjercicio = props => {
                   <IonLabel>Configuración avanzada</IonLabel>
                 </IonItem>
                 <div className="mt-1 la-grid-2" slot="content">
-                  <FormInput
-                    inputType={INPUT_TYPES.TEXT}
-                    label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.REPETITIONS]}
-                    onIonInput={ev =>
-                      handleDataFieldChange(
-                        `${EXERCISES.EXERCISE_MODES.HIPERTROFIA}.${EXERCISES.EXERCISE_FIELDS.REPETITIONS}`,
-                        Number(ev.target.value)
-                      )
-                    }
-                    placeholder={
-                      EXERCISES.EXERCISE_HISTORY_ENTRY_DATA_DEFAULT_VALUES[EXERCISES.EXERCISE_MODES.HIPERTROFIA][
-                        EXERCISES.EXERCISE_FIELDS.REPETITIONS
-                      ]
-                    }
-                    type="number"
-                    units={EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.REPETITIONS]}
-                    value={hipertrofiaData?.[EXERCISES.EXERCISE_FIELDS.REPETITIONS]}
+                  <ParamField
+                    data={hipertrofiaData}
+                    field={EXERCISES.EXERCISE_FIELDS.REPETITIONS}
+                    mode={EXERCISES.EXERCISE_MODES.HIPERTROFIA}
+                    onChange={handleDataFieldChange}
                   />
-                  <FormInput
-                    inputType={INPUT_TYPES.TEXT}
-                    label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.SERIES_TIME]}
-                    onIonInput={ev =>
-                      handleDataFieldChange(
-                        `${EXERCISES.EXERCISE_MODES.HIPERTROFIA}.${EXERCISES.EXERCISE_FIELDS.SERIES_TIME}`,
-                        Number(ev.target.value)
-                      )
-                    }
-                    placeholder={
-                      EXERCISES.EXERCISE_HISTORY_ENTRY_DATA_DEFAULT_VALUES[EXERCISES.EXERCISE_MODES.HIPERTROFIA][
-                        EXERCISES.EXERCISE_FIELDS.SERIES_TIME
-                      ]
-                    }
-                    type="number"
-                    units={EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.SERIES_TIME]}
-                    value={hipertrofiaData?.[EXERCISES.EXERCISE_FIELDS.SERIES_TIME]}
+                  <ParamField
+                    data={hipertrofiaData}
+                    field={EXERCISES.EXERCISE_FIELDS.SERIES_TIME}
+                    mode={EXERCISES.EXERCISE_MODES.HIPERTROFIA}
+                    onChange={handleDataFieldChange}
                   />
-                  <FormInput
-                    inputType={INPUT_TYPES.TEXT}
-                    label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.REST]}
-                    onIonInput={ev =>
-                      handleDataFieldChange(
-                        `${EXERCISES.EXERCISE_MODES.HIPERTROFIA}.${EXERCISES.EXERCISE_FIELDS.REST}`,
-                        Number(ev.target.value)
-                      )
-                    }
-                    placeholder={
-                      EXERCISES.EXERCISE_HISTORY_ENTRY_DATA_DEFAULT_VALUES[EXERCISES.EXERCISE_MODES.HIPERTROFIA][
-                        EXERCISES.EXERCISE_FIELDS.REST
-                      ]
-                    }
-                    type="number"
-                    units={EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.REST]}
-                    value={hipertrofiaData?.[EXERCISES.EXERCISE_FIELDS.REST]}
+                  <ParamField
+                    data={hipertrofiaData}
+                    field={EXERCISES.EXERCISE_FIELDS.REST}
+                    mode={EXERCISES.EXERCISE_MODES.HIPERTROFIA}
+                    onChange={handleDataFieldChange}
                   />
                 </div>
               </IonAccordion>
@@ -358,59 +324,23 @@ const EditarEjercicio = props => {
                   <IonLabel>Configuración avanzada</IonLabel>
                 </IonItem>
                 <div className="mt-1 la-grid-2" slot="content">
-                  <FormInput
-                    inputType={INPUT_TYPES.TEXT}
-                    label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.REPETITIONS]}
-                    onIonInput={ev =>
-                      handleDataFieldChange(
-                        `${EXERCISES.EXERCISE_MODES.TONIFICACION}.${EXERCISES.EXERCISE_FIELDS.REPETITIONS}`,
-                        Number(ev.target.value)
-                      )
-                    }
-                    placeholder={
-                      EXERCISES.EXERCISE_HISTORY_ENTRY_DATA_DEFAULT_VALUES[EXERCISES.EXERCISE_MODES.TONIFICACION][
-                        EXERCISES.EXERCISE_FIELDS.REPETITIONS
-                      ]
-                    }
-                    type="number"
-                    units={EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.REPETITIONS]}
-                    value={tonificacionData?.[EXERCISES.EXERCISE_FIELDS.REPETITIONS]}
+                  <ParamField
+                    data={tonificacionData}
+                    field={EXERCISES.EXERCISE_FIELDS.REPETITIONS}
+                    mode={EXERCISES.EXERCISE_MODES.TONIFICACION}
+                    onChange={handleDataFieldChange}
                   />
-                  <FormInput
-                    inputType={INPUT_TYPES.TEXT}
-                    label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.SERIES_TIME]}
-                    onIonInput={ev =>
-                      handleDataFieldChange(
-                        `${EXERCISES.EXERCISE_MODES.TONIFICACION}.${EXERCISES.EXERCISE_FIELDS.SERIES_TIME}`,
-                        Number(ev.target.value)
-                      )
-                    }
-                    placeholder={
-                      EXERCISES.EXERCISE_HISTORY_ENTRY_DATA_DEFAULT_VALUES[EXERCISES.EXERCISE_MODES.TONIFICACION][
-                        EXERCISES.EXERCISE_FIELDS.SERIES_TIME
-                      ]
-                    }
-                    type="number"
-                    units={EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.SERIES_TIME]}
-                    value={tonificacionData?.[EXERCISES.EXERCISE_FIELDS.SERIES_TIME]}
+                  <ParamField
+                    data={tonificacionData}
+                    field={EXERCISES.EXERCISE_FIELDS.SERIES_TIME}
+                    mode={EXERCISES.EXERCISE_MODES.TONIFICACION}
+                    onChange={handleDataFieldChange}
                   />
-                  <FormInput
-                    inputType={INPUT_TYPES.TEXT}
-                    label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.REST]}
-                    onIonInput={ev =>
-                      handleDataFieldChange(
-                        `${EXERCISES.EXERCISE_MODES.TONIFICACION}.${EXERCISES.EXERCISE_FIELDS.REST}`,
-                        Number(ev.target.value)
-                      )
-                    }
-                    placeholder={
-                      EXERCISES.EXERCISE_HISTORY_ENTRY_DATA_DEFAULT_VALUES[EXERCISES.EXERCISE_MODES.TONIFICACION][
-                        EXERCISES.EXERCISE_FIELDS.REST
-                      ]
-                    }
-                    type="number"
-                    units={EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.REST]}
-                    value={tonificacionData?.[EXERCISES.EXERCISE_FIELDS.REST]}
+                  <ParamField
+                    data={tonificacionData}
+                    field={EXERCISES.EXERCISE_FIELDS.REST}
+                    mode={EXERCISES.EXERCISE_MODES.TONIFICACION}
+                    onChange={handleDataFieldChange}
                   />
                 </div>
               </IonAccordion>
