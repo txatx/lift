@@ -32,7 +32,7 @@ export function writeWorkoutHistory(data) {
 
 export function getWorkoutHistoryLastEntry() {
   return getWorkoutHistory().then(workoutHistory => {
-    const lastEntry = workoutHistory.history.at(-1);
+    const lastEntry = workoutHistory.at(-1);
     return lastEntry ?? {};
   });
 }

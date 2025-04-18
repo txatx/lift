@@ -55,6 +55,7 @@ ion-input .la-btn ion-icon {
   --padding-end: 8px;
   --padding-start: 8px;
   --padding-top: 4px;
+  --border-radius: 7px;
 
   font-size: var(--font-size-button-small);
 }

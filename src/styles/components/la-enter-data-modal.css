@@ -1,0 +1,23 @@
+.la-enter-data-modal {
+  --width: fit-content;
+  --height: fit-content;
+  --min-width: 300px;
+  --min-height: 150px;
+  --box-shadow: 0 0 10px rgb(0 0 0 / 50%);
+  --border-radius: 10px;
+  --background: var(--ion-color-dark-secondary);
+}
+
+.la-enter-data-modal::part(content) {
+  margin-left: 24px;
+  margin-right: 24px;
+}
+
+.la-enter-data-modal .la-enter-data-modal-content {
+  color: var(--ion-color-white);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+  padding: 16px;
+}

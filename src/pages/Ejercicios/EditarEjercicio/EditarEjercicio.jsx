@@ -1,3 +1,4 @@
+import { faTrash } from "@fortawesome/free-solid-svg-icons";
 import {
   IonAccordion,
   IonAccordionGroup,
@@ -171,7 +172,7 @@ const EditarEjercicio = props => {
     : [
       {
         label: "Eliminar ejercicio",
-        icon: trashOutline,
+        icon: faTrash,
         color: "danger",
         onClick: handleDeleteClick
       }

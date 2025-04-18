@@ -1,0 +1,34 @@
+.la-resultados-overview-box {
+  background-color: var(--ion-color-dark-tertiary);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.la-resultados-overview-box .la-resultados-overview-header {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.la-resultados-overview-box .la-resultados-overview-header ion-text {
+  color: var(--ion-color-white);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+}
+
+.la-resultados-overview-box .la-resultados-overview-header ion-button {
+  --color: var(--ion-color-white);
+  --padding-top: 3px;
+  --padding-bottom: 3px;
+  --padding-start: 3px;
+  --padding-end: 3px;
+
+  border-radius: 50%;
+  height: 48px;
+  overflow: hidden;
+  width: 48px;
+}

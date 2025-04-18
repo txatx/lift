@@ -2,7 +2,7 @@ import { Haptics, ImpactStyle } from "@capacitor/haptics";
 import PropTypes from "prop-types";
 import { useEffect, useRef, useState } from "react";
 
-import { addNewWorkoutHistoryEntry } from "utils/filesystem/workoutHistory";
+import { addNewWorkoutHistoryEntry } from "utils/filesystem";
 
 const Stopwatch = props => {
   const { newWorkoutState, setNewWorkoutState, updateNewWorkoutState } = props;

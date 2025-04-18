@@ -1,0 +1,84 @@
+.la-date-picker-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.la-date-picker-wrapper .la-date-picker-button {
+  min-width: 160px;
+}
+
+.la-date-picker-wrapper ion-button ion-icon {
+  margin: 0;
+}
+
+.la-date-picker-wrapper .la-date-picker-field {
+  width: 100%;
+}
+
+.la-date-picker-wrapper .la-date-picker-field-label {
+  color: var(--ion-color-primary);
+  display: block;
+  font-size: var(--font-size-9);
+  font-weight: 700;
+  margin-bottom: 8px;
+  margin-left: 12px;
+  text-transform: uppercase;
+}
+
+.la-date-picker-wrapper .la-date-picker-field-btn {
+  --background-activated: var(--ion-color-dark-tertiary-shade);
+  --background-focused: var(--ion-color-dark-tertiary-shade);
+  --background: var(--ion-color-dark-tertiary);
+  --border-color: var(--ion-color-primary);
+  --border-radius: 10px;
+  --border-style: solid;
+  --border-width: 1px;
+  --box-shadow: none;
+  --color-activated: var(--ion-color-primary-shade);
+  --color: var(--ion-color-white);
+  --padding-bottom: 16px;
+  --padding-end: 16px;
+  --padding-start: 16px;
+  --padding-top: 16px;
+
+  display: flex;
+  flex-direction: row;
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: normal;
+  min-height: 56px;
+  text-transform: none;
+  width: 100%;
+}
+
+.la-date-picker-wrapper .la-date-picker-field-btn .la-date-picker-field-btn-content {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+}
+
+.la-date-picker-wrapper .la-date-picker-field-btn ion-label {
+  flex-grow: 1;
+  max-width: 100%;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+}
+
+.la-date-picker.md .picker-toolbar {
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.la-date-picker .picker-toolbar-cancel .picker-button {
+  color: var(--ion-color-gray-700);
+}
+
+.la-date-picker .picker-col {
+  flex: 1 1 75px;
+}
+
+.la-date-picker .picker-col.la-date-picker-month-column {
+  flex: 1 1 140px;
+}

@@ -1,0 +1,114 @@
+import { IonButton } from "@ionic/react";
+import Highcharts from "highcharts";
+import ReactHighcharts from "highcharts-react-official";
+import PropTypes from "prop-types";
+import React, { useEffect, useState } from "react";
+
+import { getHighchartsOptions } from "utils/charts";
+import { formatDate } from "utils/dates";
+import { getResultsHistory } from "utils/filesystem";
+
+const PERIODS = {
+  ALL: "ALL",
+  "6_MONTHS": "6_MONTHS",
+  "3_MONTHS": "3_MONTHS"
+};
+
+const ResultadosProgressGraph = props => {
+  const [selectedPeriod, setSelectedPeriod] = useState(PERIODS["3_MONTHS"]);
+  const [resultsHistory, setResultsHistory] = useState([]);
+
+  useEffect(() => {
+    getResultsHistory().then(data => {
+      setResultsHistory(data);
+    });
+  }, []);
+
+  function handlePeriodChange(period) {
+    setSelectedPeriod(period);
+  }
+
+  const currentDate = new Date();
+  const sixMonthsAgo = new Date().setMonth(currentDate.getMonth() - 6);
+  const threeMonthsAgo = new Date().setMonth(currentDate.getMonth() - 3);
+
+  const periodData = resultsHistory.filter(entry => {
+    const entryDate = new Date(entry.date);
+    if (selectedPeriod === PERIODS.ALL) {
+      return true;
+    } else if (selectedPeriod === PERIODS["6_MONTHS"]) {
+      return entryDate >= sixMonthsAgo;
+    } else if (selectedPeriod === PERIODS["3_MONTHS"]) {
+      return entryDate >= threeMonthsAgo;
+    }
+    return false;
+  });
+
+  const serie = {
+    name: "Peso",
+    data: periodData
+      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
+      .map(entry => ({
+        x: formatDate(new Date(entry.date)),
+        y: entry.weight
+      }))
+  };
+
+  const partialOptions = getHighchartsOptions([serie]);
+  const options = {
+    ...partialOptions,
+    tooltip: {
+      ...partialOptions.tooltip,
+      valueSuffix: " kg"
+    },
+    yAxis: {
+      ...partialOptions.yAxis,
+      labels: {
+        ...partialOptions.yAxis.labels,
+        format: "{text} kg"
+      }
+    }
+  };
+
+  return (
+    <React.Fragment>
+      <IonButton
+        className="la-btn mr-1"
+        color={selectedPeriod === PERIODS.ALL ? "primary" : "white"}
+        fill="outline"
+        onClick={() => handlePeriodChange(PERIODS.ALL)}
+        size="small"
+      >
+        Todo
+      </IonButton>
+      <IonButton
+        className="la-btn mr-1"
+        color={selectedPeriod === PERIODS["6_MONTHS"] ? "primary" : "white"}
+        fill="outline"
+        onClick={() => handlePeriodChange(PERIODS["6_MONTHS"])}
+        size="small"
+      >
+        6 meses
+      </IonButton>
+      <IonButton
+        className="la-btn"
+        color={selectedPeriod === PERIODS["3_MONTHS"] ? "primary" : "white"}
+        fill="outline"
+        onClick={() => handlePeriodChange(PERIODS["3_MONTHS"])}
+        size="small"
+      >
+        3 meses
+      </IonButton>
+      <ReactHighcharts
+        containerProps={{ className: "la-graph", style: { height: "300px", width: "100%" } }}
+        highcharts={Highcharts}
+        immutable
+        options={options}
+      />
+    </React.Fragment>
+  );
+};
+
+ResultadosProgressGraph.propTypes = {};
+
+export default ResultadosProgressGraph;
