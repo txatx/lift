@@ -9,8 +9,7 @@ const mapStateToProps = state => ({
 });
 
 const mapDispatchToProps = dispatch => ({
-  updateNewWorkoutState: payload => dispatch(actions.newWorkout.updateNewWorkoutState(payload)),
-  setNewWorkoutState: payload => dispatch(actions.newWorkout.setNewWorkoutState(payload))
+  updateNewWorkoutState: payload => dispatch(actions.newWorkout.updateNewWorkoutState(payload))
 });
 
 export default connect(mapStateToProps, mapDispatchToProps)(EntrenamientosNuevo);

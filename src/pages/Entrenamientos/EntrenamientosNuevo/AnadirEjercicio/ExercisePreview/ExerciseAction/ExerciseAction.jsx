@@ -18,11 +18,9 @@ const PHASES = {
 };
 
 const ExerciseAction = props => {
-  const { exerciseData, mode } = props;
+  const { exerciseData, mode, onStart, onFinish, startTime } = props;
   const confirmationModalRef = useRef(null);
   const [progressPercentage, setProgressPercentage] = useState(0);
-  const [startTime, setStartTime] = useState(null);
-
   const [numberOfSeriesCompleted, setNumberOfSeriesCompleted] = useState(0);
   const [totalPhases, setTotalPhases] = useState([]);
 
@@ -52,7 +50,7 @@ const ExerciseAction = props => {
     return () => {
       clearInterval(intervalIdRef.current);
     };
-  }, [totalPhases]);
+  }, [totalPhases, startTime]);
 
   function getPhaseElapsedTime() {
     if (!startTime) return 0;
@@ -187,17 +185,18 @@ const ExerciseAction = props => {
 
   function initializeExercise() {
     intervalIdRef.current && clearInterval(intervalIdRef.current);
-    setStartTime(Date.now());
+
     advanceToNextPhase();
   }
 
   function finishExercise() {
     confirmationModalRef.current?.dismiss();
     intervalIdRef.current && clearInterval(intervalIdRef.current);
-    setStartTime(null);
+
     setProgressPercentage(0);
     setTotalPhases([]);
     setNumberOfSeriesCompleted(0);
+    onFinish(numberOfSeriesCompleted);
   }
 
   function handleClick() {
@@ -205,6 +204,7 @@ const ExerciseAction = props => {
       confirmationModalRef.current?.present();
     } else {
       initializeExercise();
+      onStart(exerciseData);
     }
   }
 
@@ -262,7 +262,10 @@ const ExerciseAction = props => {
 
 ExerciseAction.propTypes = {
   exerciseData: PropTypes.object,
-  mode: PropTypes.string
+  mode: PropTypes.string,
+  onFinish: PropTypes.func,
+  onStart: PropTypes.func,
+  startTime: PropTypes.number
 };
 
 export default ExerciseAction;

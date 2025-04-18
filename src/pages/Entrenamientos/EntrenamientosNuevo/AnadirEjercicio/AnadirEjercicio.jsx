@@ -1,10 +1,8 @@
-import { IonButton, IonContent, useIonViewWillEnter } from "@ionic/react";
+import { IonButton, useIonViewWillEnter } from "@ionic/react";
 import PropTypes from "prop-types";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { EXERCISES } from "app_constants";
-import PageWithHeader from "components/PageWithHeader";
-import Stopwatch from "components/Stopwatch";
 import { getAllExercisesData, getExerciseHistoryLastEntry, getNewWorkoutData } from "utils/filesystem";
 import { useToast } from "utils/toasts";
 
@@ -13,6 +11,7 @@ import ExerciseSelector from "./ExerciseSelector/ExerciseSelector";
 import ModeSelector from "./ModeSelector";
 
 const Entrenamientos = props => {
+  const { newWorkoutState, updateNewWorkoutState } = props;
   const { showErrorToast } = useToast();
   const [workoutData, setWorkoutData] = useState(null);
   const [exercisesCompleteData, setExercisesCompleteData] = useState(null);
@@ -22,10 +21,10 @@ const Entrenamientos = props => {
   const isWorkoutStarted = Boolean(workoutData?.startTime);
   const selectedExercise = exercisesCompleteData?.find(exercise => exercise.id === selectedExerciseId);
 
-  useIonViewWillEnter(() => {
+  useEffect(() => {
     fetchWorkoutData();
     fetchExercisesData();
-  });
+  }, []);
 
   function fetchWorkoutData() {
     getNewWorkoutData()
@@ -85,7 +84,7 @@ const Entrenamientos = props => {
     }
   }
 
-  function handleModeCancelClick() {
+  function handleSelectionCancelClick() {
     setSelectedExerciseId(null);
     setSelectedMode(null);
   }
@@ -94,37 +93,95 @@ const Entrenamientos = props => {
     setSelectedMode(mode);
   }
 
-  const exercisesOptions = exercisesCompleteData?.map(exercise => {
-    return {
-      id: exercise.id,
-      label: exercise.name,
-      muscleGroup: exercise.muscleGroup
-    };
-  });
+  function handleExerciseStart(exerciseData) {
+    updateNewWorkoutState({
+      exercises: [
+        ...newWorkoutState.exercises,
+        {
+          id: selectedExerciseId,
+          startTime: Date.now(),
+          mode: selectedMode,
+          ...exerciseData
+        }
+      ]
+    });
+  }
+
+  function handleExerciseFinish(numberOfSeriesCompleted) {
+    const updatedExercises = newWorkoutState.exercises.map(exercise => {
+      if (exercise.id === selectedExerciseId) {
+        return {
+          ...exercise,
+          numberOfSeriesCompleted,
+          finishTime: Date.now()
+        };
+      }
+      return exercise;
+    });
+
+    updateNewWorkoutState({
+      exercises: updatedExercises
+    });
+
+    setSelectedExerciseId(null);
+    setSelectedMode(null);
+  }
+
+  const exercisesOptions = exercisesCompleteData
+    ?.map(exercise => {
+      return {
+        id: exercise.id,
+        label: exercise.name,
+        muscleGroup: exercise.muscleGroup
+      };
+    })
+    .filter(exercise => {
+      const isExerciseAlreadyAdded = newWorkoutState?.exercises?.some(
+        addedExercise => addedExercise.id === exercise.id
+      );
+      return !isExerciseAlreadyAdded;
+    });
+
+  const selectedExerciseStartTime = newWorkoutState?.exercises?.find(
+    exercise => exercise.id === selectedExerciseId
+  )?.startTime;
+
+  const isExerciseStarted = Boolean(selectedExerciseStartTime);
 
   return (
-    <PageWithHeader>
-      <IonContent className="la-inicio ion-padding">
-        <div className="la-flex la-flex-grow la-flex-column la-justify-content-space-between la-flex-gap">
-          <Stopwatch />
-          {!selectedExerciseId && <ExerciseSelector onSelected={handleExerciseSelected} options={exercisesOptions} />}
-          {Boolean(selectedExerciseId) && !selectedMode && (
-            <React.Fragment>
-              <ModeSelector onSelected={handleModeSelected} />
-              <IonButton color="secondary" fill="clear" onClick={handleModeCancelClick}>
-                Cancelar
-              </IonButton>
-            </React.Fragment>
+    <React.Fragment>
+      {!selectedExerciseId && <ExerciseSelector onSelected={handleExerciseSelected} options={exercisesOptions} />}
+      {Boolean(selectedExerciseId) && !selectedMode && (
+        <React.Fragment>
+          <ModeSelector onSelected={handleModeSelected} />
+          <IonButton className="la-btn" color="white" fill="clear" onClick={handleSelectionCancelClick}>
+            Cancelar
+          </IonButton>
+        </React.Fragment>
+      )}
+      {Boolean(selectedExerciseId) && Boolean(selectedMode) && (
+        <React.Fragment>
+          <ExercisePreview
+            exercise={selectedExercise}
+            mode={selectedMode}
+            onFinish={handleExerciseFinish}
+            onStart={handleExerciseStart}
+            startTime={selectedExerciseStartTime}
+          />
+          {!isExerciseStarted && (
+            <IonButton className="la-btn w-100" color="white" fill="clear" onClick={handleSelectionCancelClick}>
+              Cancelar
+            </IonButton>
           )}
-          {Boolean(selectedExerciseId) && Boolean(selectedMode) && (
-            <ExercisePreview exercise={selectedExercise} mode={selectedMode} />
-          )}
-        </div>
-      </IonContent>
-    </PageWithHeader>
+        </React.Fragment>
+      )}
+    </React.Fragment>
   );
 };
 
-Entrenamientos.propTypes = {};
+Entrenamientos.propTypes = {
+  newWorkoutState: PropTypes.object.isRequired,
+  updateNewWorkoutState: PropTypes.func.isRequired
+};
 
 export default Entrenamientos;

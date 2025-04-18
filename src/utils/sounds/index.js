@@ -1,4 +1,4 @@
-import { getPlatforms, isPlatform } from "@ionic/react";
+import { isPlatform } from "@ionic/react";
 import { Howl } from "howler";
 
 const isCapacitor = isPlatform("capacitor");

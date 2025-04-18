@@ -2,11 +2,12 @@ import { Haptics, ImpactStyle } from "@capacitor/haptics";
 import PropTypes from "prop-types";
 import { useEffect, useRef, useState } from "react";
 
+import { addNewWorkoutHistoryEntry } from "utils/filesystem/workoutHistory";
+
 const Stopwatch = props => {
   const { newWorkoutState, setNewWorkoutState, updateNewWorkoutState } = props;
-  const isWorkoutStarted = Boolean(newWorkoutState?.startTime);
+
   const isPaused = Boolean(newWorkoutState?.isPaused);
-  const isWorkoutFinished = Boolean(newWorkoutState?.isFinished);
   const startTime = newWorkoutState?.startTime;
   const lastPausedTime = newWorkoutState?.lastPausedTime;
   const totalPausedTime = newWorkoutState?.totalPausedTime;
@@ -99,8 +100,12 @@ const Stopwatch = props => {
   }
 
   function stopWorkout() {
+    const updatedNewWorkoutState = {
+      ...newWorkoutState,
+      finishTime: Date.now()
+    };
+    addNewWorkoutHistoryEntry(updatedNewWorkoutState);
     setNewWorkoutState({});
-    // TODO: Save workout data to history
   }
 
   const seconds = (Math.floor(elapsedTime / 1000 % 60) + "").padStart(2, "0");

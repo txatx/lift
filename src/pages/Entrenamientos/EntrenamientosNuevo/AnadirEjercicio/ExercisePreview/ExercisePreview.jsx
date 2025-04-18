@@ -1,6 +1,4 @@
-import { faHandFist, faHeartPulse, faWeight, faWeightHanging } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { IonButton, IonImg, IonLabel, IonRippleEffect, IonText } from "@ionic/react";
+import { IonImg, IonLabel, IonText } from "@ionic/react";
 import PropTypes from "prop-types";
 
 import { EXERCISES } from "app_constants";
@@ -8,7 +6,7 @@ import { EXERCISES } from "app_constants";
 import ExerciseAction from "./ExerciseAction";
 
 const ExercisePreview = props => {
-  const { exercise, mode } = props;
+  const { exercise, mode, onStart, onFinish, startTime } = props;
 
   const icon = EXERCISES.MUSCLE_GROUPS_ICON_PATHS[exercise.muscleGroup];
   const modeLabel = EXERCISES.EXERCISE_MODES_LABELS[mode];
@@ -48,7 +46,13 @@ const ExercisePreview = props => {
         </div>
       </div>
       <div className="la-exercise-preview-footer">
-        <ExerciseAction exerciseData={exerciseData} mode={mode} />
+        <ExerciseAction
+          exerciseData={exerciseData}
+          mode={mode}
+          onFinish={onFinish}
+          onStart={onStart}
+          startTime={startTime}
+        />
       </div>
     </div>
   );
@@ -56,7 +60,10 @@ const ExercisePreview = props => {
 
 ExercisePreview.propTypes = {
   exercise: PropTypes.object,
-  mode: PropTypes.string
+  mode: PropTypes.string,
+  onFinish: PropTypes.func,
+  onStart: PropTypes.func,
+  startTime: PropTypes.number
 };
 
 export default ExercisePreview;
