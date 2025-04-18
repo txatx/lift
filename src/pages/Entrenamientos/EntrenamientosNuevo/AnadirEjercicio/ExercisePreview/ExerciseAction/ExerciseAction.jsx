@@ -1,6 +1,6 @@
 import { faPlay } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { IonButton, IonModal, getPlatforms, isPlatform } from "@ionic/react";
+import { IonButton } from "@ionic/react";
 import PropTypes from "prop-types";
 import React, { useEffect, useRef, useState } from "react";
 
@@ -26,11 +26,7 @@ const ExerciseAction = props => {
 
   const intervalIdRef = useRef(null);
 
-  const EXERCISE_DURATION = 75_000;
-  const endTime = startTime + EXERCISE_DURATION;
-
   const isExerciseStarted = Boolean(startTime);
-  const isExerciseFinished = Boolean(endTime && Date.now() > endTime);
 
   useEffect(() => {
     if (!isExerciseStarted) return;
@@ -75,17 +71,25 @@ const ExerciseAction = props => {
         return 10_000;
 
       case PHASES.WORKOUT:
-        return 20_000;
+        return (
+          exerciseData?.[EXERCISES.EXERCISE_FIELDS.SERIES_TIME] * 1000 ??
+          EXERCISES.EXERCISE_HISTORY_ENTRY_DATA_DEFAULT_VALUES[mode][EXERCISES.EXERCISE_FIELDS.SERIES_TIME] * 1000
+        );
 
       case PHASES.WORKOUT_RIGHT_SIDE:
-        return 20_000;
+        return (
+          exerciseData?.[EXERCISES.EXERCISE_FIELDS.SERIES_TIME] * 1000 ??
+          EXERCISES.EXERCISE_HISTORY_ENTRY_DATA_DEFAULT_VALUES[mode][EXERCISES.EXERCISE_FIELDS.SERIES_TIME] * 1000
+        );
 
       case PHASES.WORKOUT_LEFT_SIDE:
-        return 20_000;
+        return (
+          exerciseData?.[EXERCISES.EXERCISE_FIELDS.SERIES_TIME] * 1000 ??
+          EXERCISES.EXERCISE_HISTORY_ENTRY_DATA_DEFAULT_VALUES[mode][EXERCISES.EXERCISE_FIELDS.SERIES_TIME] * 1000
+        );
 
       case PHASES.REST:
-        // return exerciseData?.[EXERCISES.EXERCISE_FIELDS.REST] * 1000;
-        return 10_000;
+        return exerciseData?.[EXERCISES.EXERCISE_FIELDS.REST] * 1000;
 
       default:
         break;

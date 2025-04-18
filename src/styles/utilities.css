@@ -50,6 +50,12 @@
   grid-template-columns: repeat(auto-fit, minmax(0, 1fr)) !important;
 }
 
+.la-grid-2 {
+  display: grid !important;
+  gap: 16px !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+}
+
 /* Width */
 .w-100 {
   width: 100% !important;

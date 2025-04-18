@@ -9,7 +9,7 @@ import ExerciseOverviewBox from "components/Boxes/ExerciseOverviewBox";
 import PageTitle from "components/PageTitle";
 import PageWithHeader from "components/PageWithHeader";
 import Tabs from "components/Tabs";
-import { getAllExercisesData, getAllExercisesHistory, getExerciseHistoryLastEntry } from "utils/filesystem";
+import { getAllExercisesData, getExerciseHistoryLastEntry } from "utils/filesystem";
 import { getPageUrl } from "utils/router";
 import { useToast } from "utils/toasts";
 
