@@ -12,6 +12,7 @@ import { useToast } from "utils/toasts";
 import EjerciciosRoutes from "./routes/EjerciciosRoutes";
 import EntrenamientosRoutes from "./routes/EntrenamientosRoutes";
 import NatacionRoutes from "./routes/NatacionRoutes";
+import ResultadosRoutes from "./routes/ResultadosRoutes";
 
 const Router = props => {
   const { updateNewWorkoutState } = props;
@@ -35,6 +36,7 @@ const Router = props => {
           ...EjerciciosRoutes(),
           ...EntrenamientosRoutes(),
           ...NatacionRoutes(),
+          ...ResultadosRoutes(),
           <Route
             key="redirect"
             exact
