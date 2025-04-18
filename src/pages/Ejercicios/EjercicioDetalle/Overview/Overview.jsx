@@ -74,13 +74,6 @@ const Overview = props => {
     Number(tonificacionLastEntry?.[EXERCISES.EXERCISE_FIELDS.WEIGHT]) -
     Number(tonificacionFirstEntry?.[EXERCISES.EXERCISE_FIELDS.WEIGHT]);
 
-  console.log("hipertrofiaEntries: ", hipertrofiaEntries);
-  console.log("hipertrofiaLastEntry: ", hipertrofiaLastEntry);
-  console.log("hipertrofiaPenultimateEntry: ", hipertrofiaPenultimateEntry);
-  console.log("hipertrofiaFirstEntry: ", hipertrofiaFirstEntry);
-  console.log("hipertrofiaVariation: ", hipertrofiaVariation);
-  console.log("hipertrofiaTotalProgress: ", hipertrofiaTotalProgress);
-
   return (
     <React.Fragment>
       <ExerciseHistoryOverviewBox
