@@ -17,7 +17,7 @@ import DatePicker from "components/Pickers/DatePicker";
 import { formatDate } from "utils/dates";
 
 const ResultadosIndividualPoints = props => {
-  const { resultsHistory = [], onDeletePoint, onEditPoint } = props;
+  const { resultsHistory = [], onDeletePoint, onEditPoint, onChange } = props;
   const pointOptionsModalRef = useRef(null);
   const editPointModalRef = useRef(null);
   const [selectedPointIndex, setSelectedPointIndex] = useState(0);
@@ -29,6 +29,9 @@ const ResultadosIndividualPoints = props => {
   useEffect(() => {
     if (orderedResultsHistory.length > 0) {
       setSelectedPointIndex(orderedResultsHistory.length - 1);
+      const selectedPoint = orderedResultsHistory.at(orderedResultsHistory.length - 1);
+      const selectedPointId = selectedPoint.id;
+      onChange(selectedPointId);
     }
   }, [orderedResultsHistory]);
 
@@ -39,12 +42,20 @@ const ResultadosIndividualPoints = props => {
   function handleNextPoint() {
     if (selectedPointIndex < orderedResultsHistory.length - 1) {
       setSelectedPointIndex(selectedPointIndex + 1);
+
+      const selectedPoint = orderedResultsHistory.at(selectedPointIndex + 1);
+      const selectedPointId = selectedPoint.id;
+      onChange(selectedPointId);
     }
   }
 
   function handlePreviousPoint() {
     if (selectedPointIndex > 0) {
       setSelectedPointIndex(selectedPointIndex - 1);
+
+      const selectedPoint = orderedResultsHistory.at(selectedPointIndex - 1);
+      const selectedPointId = selectedPoint.id;
+      onChange(selectedPointId);
     }
   }
 
@@ -216,6 +227,7 @@ const ResultadosIndividualPoints = props => {
 };
 
 ResultadosIndividualPoints.propTypes = {
+  onChange: PropTypes.func,
   onDeletePoint: PropTypes.func,
   onEditPoint: PropTypes.func,
   resultsHistory: PropTypes.array

@@ -1,7 +1,7 @@
 import { IonButton } from "@ionic/react";
 import Highcharts from "highcharts";
 import ReactHighcharts from "highcharts-react-official";
-import PropTypes from "prop-types";
+import PropTypes, { symbol } from "prop-types";
 import React, { useState } from "react";
 
 import { getHighchartsOptions } from "utils/charts";
@@ -14,7 +14,7 @@ const PERIODS = {
 };
 
 const ResultadosProgressGraph = props => {
-  const { resultsHistory = [] } = props;
+  const { resultsHistory = [], selectedPointId } = props;
   const [selectedPeriod, setSelectedPeriod] = useState(PERIODS["3_MONTHS"]);
 
   function handlePeriodChange(period) {
@@ -43,7 +43,10 @@ const ResultadosProgressGraph = props => {
       .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
       .map(entry => ({
         x: formatDate(new Date(entry.date)),
-        y: entry.weight
+        y: entry.weight,
+        ...entry.id === selectedPointId && {
+          marker: { radius: 6, fillColor: "#F6BE07", lineWidth: 2, lineColor: "#ffffff" }
+        }
       }))
   };
 
@@ -103,7 +106,8 @@ const ResultadosProgressGraph = props => {
 };
 
 ResultadosProgressGraph.propTypes = {
-  resultsHistory: PropTypes.array
+  resultsHistory: PropTypes.array,
+  selectedPointId: PropTypes.string
 };
 
 export default ResultadosProgressGraph;

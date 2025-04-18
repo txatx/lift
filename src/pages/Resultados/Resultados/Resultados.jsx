@@ -1,10 +1,8 @@
-import { faPlus } from "@fortawesome/free-solid-svg-icons";
 import { IonButton, IonContent, IonModal, IonText, useIonViewWillEnter } from "@ionic/react";
 import PropTypes from "prop-types";
 import { useRef, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 
-import ActionsMenu from "components/ActionsMenu";
 import FormInput, { INPUT_TYPES } from "components/FormInput";
 import PageTitle from "components/PageTitle";
 import PageWithHeader from "components/PageWithHeader";
@@ -24,6 +22,7 @@ const Resultados = props => {
   });
   const [weight, setWeight] = useState(null);
   const [resultsHistory, setResultsHistory] = useState([]);
+  const [selectedPointId, setSelectedPointId] = useState(null);
 
   useIonViewWillEnter(() => {
     fetchResultsHistory();
@@ -78,15 +77,6 @@ const Resultados = props => {
     });
   }
 
-  const menuOptions = [
-    {
-      label: "Añadir peso",
-      color: "primary",
-      icon: faPlus,
-      onClick: handleAddWeightClick
-    }
-  ];
-
   const isAcceptButonDisabled = !dateComponents.day || !dateComponents.month || !dateComponents.year || !weight;
 
   return (
@@ -94,20 +84,23 @@ const Resultados = props => {
       <IonContent className="la-inicio ion-padding">
         <PageTitle label="Resultados" />
         <div className="la-resultados-overview-box">
-          <div className="la-resultados-overview-header">
-            <IonText>Peso</IonText>
-            <ActionsMenu color="white" options={menuOptions} />
-          </div>
           <div className="la-resultados-overview-content">
-            <ResultadosProgressGraph resultsHistory={resultsHistory} />
-            <hr className="la-hr" />
+            <ResultadosProgressGraph resultsHistory={resultsHistory} selectedPointId={selectedPointId} />
+          </div>
+        </div>
+        <div className="la-resultados-overview-box">
+          <div className="la-resultados-overview-content">
             <ResultadosIndividualPoints
+              onChange={setSelectedPointId}
               onDeletePoint={handleDeletePoint}
               onEditPoint={handleEditPoint}
               resultsHistory={resultsHistory}
             />
           </div>
         </div>
+        <IonButton className="la-btn" onClick={handleAddWeightClick}>
+          Añadir peso
+        </IonButton>
         <IonModal ref={addWeightModalRef} className="la-enter-data-modal">
           <div className="la-enter-data-modal-content">
             <IonText className="mb-2">Añadir peso</IonText>
