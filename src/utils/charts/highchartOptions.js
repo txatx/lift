@@ -1,6 +1,3 @@
-import _merge from "lodash/merge";
-import { symbol } from "prop-types";
-
 const COLORS_PALETTE = ["#F6BE07", "#52C5D1", "#EE4266", "#59C872"];
 
 const cssColors = {
@@ -22,6 +19,14 @@ export function getHighchartsOptions(series) {
     },
     legend: {
       enabled: false
+    },
+    plotOptions: {
+      series: {
+        marker: {
+          enabled: true,
+          symbol: "circle"
+        }
+      }
     },
     series,
     title: {
