@@ -2,6 +2,7 @@ import { Route } from "react-router";
 
 import { ROUTER } from "app_constants";
 import Entrenamientos from "pages/Entrenamientos/Entrenamientos";
+import EntrenamientosEstadisticas from "pages/Entrenamientos/EntrenamientosEstadisticas";
 import EntrenamientosNuevo from "pages/Entrenamientos/EntrenamientosNuevo";
 import { getPageUrl } from "utils/router";
 
@@ -18,6 +19,12 @@ const EntrenamientosRoutes = () => {
       component={EntrenamientosNuevo}
       exact
       path={getPageUrl(ROUTER.TABS.ENTRENAMIENTOS, ROUTER.PAGES_IDS.ENTRENAMIENTOS_NUEVO)}
+    />,
+    <Route
+      key={ROUTER.PAGES_IDS.ENTRENAMIENTOS_ESTADISTICAS}
+      component={EntrenamientosEstadisticas}
+      exact
+      path={getPageUrl(ROUTER.TABS.ENTRENAMIENTOS, ROUTER.PAGES_IDS.ENTRENAMIENTOS_ESTADISTICAS)}
     />
   ];
 };

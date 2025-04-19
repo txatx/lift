@@ -18,7 +18,7 @@ const Entrenamientos = props => {
     {
       icon: faChartSimple,
       label: "Ver estadísticas",
-      routerLink: ""
+      routerLink: getPageUrl(ROUTER.TABS.ENTRENAMIENTOS, ROUTER.PAGES_IDS.ENTRENAMIENTOS_ESTADISTICAS)
     },
     ...isWorkoutStarted
       ? [
