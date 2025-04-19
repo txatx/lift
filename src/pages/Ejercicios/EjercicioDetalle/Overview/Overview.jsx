@@ -3,53 +3,24 @@ import React from "react";
 
 import { EXERCISES } from "app_constants";
 import ExerciseHistoryOverviewBox from "components/Boxes/ExerciseHistoryOverviewBox";
+import { getExerciseEntriesByMode } from "utils/exerciseStats";
+import { getWorkoutsByExerciseIdAndMode } from "utils/workoutStats";
 
 const Overview = props => {
-  const { exerciseHistory } = props;
+  const { exerciseHistory, exerciseId, workoutHistory } = props;
 
-  const [hipertrofiaEntries, tonificacionEntries] = exerciseHistory
-    .sort((a, b) => (new Date(a.date) < new Date(b.date) ? -1 : 1))
-    .filter((entry, index, array) => {
-      const formattedDate = new Date(entry.date).toISOString().split("T")[0];
-      const isDuplicate =
-        array.findIndex(e => new Date(e.date).toISOString().split("T")[0] === formattedDate) !== index;
-      return !isDuplicate;
-    })
-    .sort((a, b) => (new Date(a.date) < new Date(b.date) ? -1 : 1))
-    .reduce(
-      (acc, entry) => {
-        const { date, data } = entry;
-        const formattedDate = new Date(date).toISOString().split("T")[0];
-
-        const lastHipertrofiaPoint = acc[0].at(-1);
-        const lastTonificacionPoint = acc[1].at(-1);
-
-        const hipertrofiaWeight = data[EXERCISES.EXERCISE_MODES.HIPERTROFIA]?.[EXERCISES.EXERCISE_FIELDS.WEIGHT] ?? 0;
-        const tonificacionWeight = data[EXERCISES.EXERCISE_MODES.TONIFICACION]?.[EXERCISES.EXERCISE_FIELDS.WEIGHT] ?? 0;
-
-        const isHipertrofiaPointValid =
-          hipertrofiaWeight > 0 && lastHipertrofiaPoint?.[EXERCISES.EXERCISE_FIELDS.WEIGHT] !== hipertrofiaWeight;
-
-        const isTonificacionPointValid =
-          tonificacionWeight > 0 && lastTonificacionPoint?.[EXERCISES.EXERCISE_FIELDS.WEIGHT] !== tonificacionWeight;
-
-        return [
-          [
-            ...acc.at(0),
-            ...isHipertrofiaPointValid
-              ? [{ date: formattedDate, [EXERCISES.EXERCISE_FIELDS.WEIGHT]: hipertrofiaWeight }]
-              : []
-          ],
-          [
-            ...acc.at(1),
-            ...isTonificacionPointValid
-              ? [{ date: formattedDate, [EXERCISES.EXERCISE_FIELDS.WEIGHT]: tonificacionWeight }]
-              : []
-          ]
-        ];
-      },
-      [[], []]
-    );
+  const hipertrofiaEntries = getExerciseEntriesByMode(exerciseHistory, EXERCISES.EXERCISE_MODES.HIPERTROFIA);
+  const tonificacionEntries = getExerciseEntriesByMode(exerciseHistory, EXERCISES.EXERCISE_MODES.TONIFICACION);
+  const hipertrofiaWorkouts = getWorkoutsByExerciseIdAndMode(
+    workoutHistory,
+    exerciseId,
+    EXERCISES.EXERCISE_MODES.HIPERTROFIA
+  );
+  const tonificacionWorkouts = getWorkoutsByExerciseIdAndMode(
+    workoutHistory,
+    exerciseId,
+    EXERCISES.EXERCISE_MODES.TONIFICACION
+  );
 
   const hipertrofiaLastEntry = hipertrofiaEntries.at(-1);
   const tonificacionLastEntry = tonificacionEntries.at(-1);
@@ -76,18 +47,22 @@ const Overview = props => {
 
   return (
     <React.Fragment>
-      <ExerciseHistoryOverviewBox
-        mode={EXERCISES.EXERCISE_MODES.HIPERTROFIA}
-        totalProgress={hipertrofiaTotalProgress}
-        variation={hipertrofiaVariation}
-        workouts={12}
-      />
-      <ExerciseHistoryOverviewBox
-        mode={EXERCISES.EXERCISE_MODES.TONIFICACION}
-        totalProgress={tonificacionTotalProgress}
-        variation={tonificacionVariation}
-        workouts={0}
-      />
+      {hipertrofiaLastEntry && (
+        <ExerciseHistoryOverviewBox
+          mode={EXERCISES.EXERCISE_MODES.HIPERTROFIA}
+          totalProgress={hipertrofiaTotalProgress}
+          variation={hipertrofiaVariation}
+          workouts={hipertrofiaWorkouts.length}
+        />
+      )}
+      {tonificacionLastEntry && (
+        <ExerciseHistoryOverviewBox
+          mode={EXERCISES.EXERCISE_MODES.TONIFICACION}
+          totalProgress={tonificacionTotalProgress}
+          variation={tonificacionVariation}
+          workouts={tonificacionWorkouts.length}
+        />
+      )}
     </React.Fragment>
   );
 };
@@ -98,7 +73,9 @@ Overview.propTypes = {
       date: PropTypes.string.isRequired,
       data: PropTypes.object.isRequired
     })
-  )
+  ),
+  exerciseId: PropTypes.string,
+  workoutHistory: PropTypes.array
 };
 
 export default Overview;

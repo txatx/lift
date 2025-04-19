@@ -5,10 +5,9 @@ import { generatePath } from "react-router";
 
 import { EXERCISES, ROUTER } from "app_constants";
 import { DYNAMIC_PARAMETERS } from "app_constants/router";
-import ExerciseHistoryOverviewBox from "components/Boxes/ExerciseHistoryOverviewBox";
 import PageWithHeader from "components/PageWithHeader";
 import ProgressGraph from "components/ProgressGraph";
-import { getExerciseData, getExerciseHistory, writeAllExercisesHistory } from "utils/filesystem";
+import { getExerciseData, getExerciseHistory, getWorkoutHistory } from "utils/filesystem";
 import { getPageUrl } from "utils/router";
 
 import Overview from "./Overview";
@@ -17,6 +16,7 @@ const EjercicioDetalle = props => {
   const { match } = props;
   const [exerciseData, setExerciseData] = useState({});
   const [exerciseHistory, setExerciseHistory] = useState([]);
+  const [workoutHistory, setWorkoutHistory] = useState([]);
 
   const exerciseId = match.params[DYNAMIC_PARAMETERS.ID_EJERCICIO];
   const iconPath = EXERCISES.MUSCLE_GROUPS_ICON_PATHS[exerciseData.muscleGroup];
@@ -32,7 +32,13 @@ const EjercicioDetalle = props => {
         return getExerciseHistory(exerciseId);
       })
       .then(history => {
-        setExerciseHistory(history);
+        return setExerciseHistory(history);
+      })
+      .then(() => {
+        return getWorkoutHistory();
+      })
+      .then(workouts => {
+        setWorkoutHistory(workouts);
       })
       .catch(error => {
         console.error("Error fetching exercise data: ", error);
@@ -46,7 +52,7 @@ const EjercicioDetalle = props => {
           <IonImg src={iconPath} />
           {exerciseData.name}
         </div>
-        <Overview exerciseHistory={exerciseHistory} />
+        <Overview exerciseHistory={exerciseHistory} exerciseId={exerciseId} workoutHistory={workoutHistory} />
         <ProgressGraph exerciseHistory={exerciseHistory} />
 
         <IonButton
