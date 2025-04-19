@@ -12,6 +12,7 @@ import { addResultsHistoryEntry, getResultsHistory, writeResultsHistory } from "
 
 import ResultadosIndividualPoints from "./ResultadosIndividualPoints";
 import ResultadosProgressGraph from "./ResultadosProgressGraph";
+import ResultadosVariationGraph from "./ResultadosVariationGraph";
 
 const Resultados = props => {
   const addWeightModalRef = useRef(null);
@@ -96,6 +97,11 @@ const Resultados = props => {
               onEditPoint={handleEditPoint}
               resultsHistory={resultsHistory}
             />
+          </div>
+        </div>
+        <div className="la-resultados-overview-box">
+          <div className="la-resultados-overview-content">
+            <ResultadosVariationGraph resultsHistory={resultsHistory} selectedPointId={selectedPointId} />
           </div>
         </div>
         <IonButton className="la-btn" onClick={handleAddWeightClick}>
