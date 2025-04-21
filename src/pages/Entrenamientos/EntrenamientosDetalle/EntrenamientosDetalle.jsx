@@ -18,7 +18,7 @@ const EntrenamientosDetalle = props => {
   const [workoutData, setWorkoutData] = useState([]);
   const confirmationModalRef = useRef(null);
 
-  const workoutId = match.params[ROUTER.DYNAMIC_PARAMETERS.ID_EJERCICIO];
+  const workoutId = match.params[ROUTER.DYNAMIC_PARAMETERS.ID_ENTRENAMIENTO];
 
   useIonViewWillEnter(() => {
     fetchData();
