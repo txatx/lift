@@ -1,23 +1,16 @@
 import { IonLabel, IonRippleEffect, IonText } from "@ionic/react";
 import PropTypes from "prop-types";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, generatePath } from "react-router-dom";
 
 import { ROUTER } from "app_constants";
 import { formatDate } from "utils/dates";
-import { getWorkoutHistory } from "utils/filesystem";
 import { getPageUrl } from "utils/router";
 import { getWorkoutTotalWeight } from "utils/workoutStats";
 
 const EntrenamientosList = props => {
+  const { workoutHistory } = props;
   const [isShowAll, setIsComplete] = useState(false);
-  const [workoutHistory, setWorkoutHistory] = useState([]);
-
-  useEffect(() => {
-    getWorkoutHistory().then(data => {
-      setWorkoutHistory(data);
-    });
-  }, []);
 
   function handleShowAllClick() {
     setIsComplete(!isShowAll);
@@ -85,6 +78,8 @@ const EntrenamientosList = props => {
   );
 };
 
-EntrenamientosList.propTypes = {};
+EntrenamientosList.propTypes = {
+  workoutHistory: PropTypes.array.isRequired
+};
 
 export default EntrenamientosList;
