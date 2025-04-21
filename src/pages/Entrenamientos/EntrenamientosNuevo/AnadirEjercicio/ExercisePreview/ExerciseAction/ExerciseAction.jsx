@@ -149,11 +149,14 @@ const ExerciseAction = props => {
 
     let nextPhase;
     if (isRestPhase) {
-      setNumberOfSeriesCompleted(prev => prev + 1);
       nextPhase = PHASES.READY;
     } else {
       const currentPhaseIndex = availablePhases.indexOf(currentPhase);
       nextPhase = availablePhases[currentPhaseIndex + 1];
+    }
+
+    if (nextPhase === PHASES.REST) {
+      setNumberOfSeriesCompleted(prev => prev + 1);
     }
 
     setTotalPhases(prev => [...prev, nextPhase]);
