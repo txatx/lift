@@ -177,6 +177,7 @@ const EditarEjercicio = props => {
         onClick: handleDeleteClick
       }
     ];
+
   const confirmationModalOptions = [
     {
       label: "Cancelar",

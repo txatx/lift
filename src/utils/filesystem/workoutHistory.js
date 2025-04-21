@@ -43,3 +43,10 @@ export function addNewWorkoutHistoryEntry(entry) {
     return writeWorkoutHistory(updatedWorkoutHistory);
   });
 }
+
+export function deleteWorkoutHistoryEntry(entryId) {
+  return getWorkoutHistory().then(workoutHistory => {
+    const updatedWorkoutHistory = workoutHistory.filter(entry => entry.id !== entryId);
+    return writeWorkoutHistory(updatedWorkoutHistory);
+  });
+}

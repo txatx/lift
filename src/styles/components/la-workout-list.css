@@ -1,0 +1,69 @@
+.la-workout-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-left: 4px;
+  margin-right: 4px;
+}
+
+.la-workout-list .la-workout-list-header {
+  color: var(--ion-color-primary);
+  display: flex;
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-semibold);
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+.la-workout-list .la-workout-list-header a {
+  text-decoration: none;
+}
+
+.la-workout-list .la-workout-list-item {
+  --skew-angle: 15deg;
+  --ripple-color: var(--ion-color-primary);
+
+  background-color: var(--ion-color-dark-primary);
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+  padding: 16px;
+  text-decoration: none;
+  transform: skew(calc(var(--skew-angle) * -1), 0deg);
+}
+
+.la-workout-list .la-workout-date {
+  align-items: center;
+  color: var(--ion-color-primary);
+  display: flex;
+  flex-direction: column;
+  font-size: var(--font-size-14);
+  transform: skew(var(--skew-angle), 0deg);
+}
+
+.la-workout-list .la-workout-fields {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  transform: skew(var(--skew-angle), 0deg);
+}
+
+.la-workout-list .la-workout-field {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.la-workout-list .la-workout-field ion-label {
+  color: var(--ion-color-primary);
+  font-size: var(--font-size-9);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+}
+
+.la-workout-list .la-workout-field ion-text {
+  color: var(--ion-color-white);
+  font-size: var(--font-size-16);
+}
