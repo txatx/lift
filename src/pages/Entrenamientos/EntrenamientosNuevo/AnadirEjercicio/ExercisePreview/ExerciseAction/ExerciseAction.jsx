@@ -139,7 +139,7 @@ const ExerciseAction = props => {
     const availablePhases = [
       ...numberOfSeriesCompleted === 0 ? [PHASES.GRACE_PERIOD] : [],
       PHASES.READY,
-      ...exerciseData?.[EXERCISES.EXERCISE_FIELDS.LATERALITY] === EXERCISES.EXERCISE_LATERALITY.BILATERAL
+      ...exerciseData?.[EXERCISES.EXERCISE_FIELDS.LATERALITY] === EXERCISES.EXERCISE_LATERALITY.UNILATERAL
         ? [PHASES.WORKOUT_RIGHT_SIDE, PHASES.WORKOUT_LEFT_SIDE]
         : [PHASES.WORKOUT],
       PHASES.REST
