@@ -1,15 +1,14 @@
-import { IonImg, IonRippleEffect } from "@ionic/react";
+import { IonRippleEffect } from "@ionic/react";
 import PropTypes from "prop-types";
 import { Link, generatePath } from "react-router-dom";
 
 import { EXERCISES, ROUTER } from "app_constants";
 import { DYNAMIC_PARAMETERS } from "app_constants/router";
+import MuscleGroupIcon from "components/MuscleGroupIcon/MuscleGroupIcon";
 import { getPageUrl } from "utils/router";
 
 const ExerciseOverviewBox = props => {
   const { historyEntry, name, muscleGroup, variant = "default", id } = props;
-
-  const iconPath = EXERCISES.MUSCLE_GROUPS_ICON_PATHS[muscleGroup];
 
   return (
     <Link
@@ -21,7 +20,7 @@ const ExerciseOverviewBox = props => {
       <IonRippleEffect style={{ color: "var(--ripple-color)" }} />
       <div className="la-exercise-overview-box-content">
         <div className="la-exercise-overview-box-icon mr-1">
-          <IonImg src={iconPath} />
+          <MuscleGroupIcon muscleGroup={muscleGroup} />
         </div>
         <div className="la-exercise-overview-box-name">{name}</div>
         {variant === "default" && (

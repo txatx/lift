@@ -11,7 +11,7 @@ export const INPUT_TYPES = {
 };
 
 const FormInput = props => {
-  const { disabled, label, inputType, ...componentProps } = props;
+  const { disabled, label, inputType, wrapperClassName, ...componentProps } = props;
 
   let Component,
     hasPasswordToggle = false;
@@ -29,7 +29,7 @@ const FormInput = props => {
   }
 
   return (
-    <div>
+    <div className={wrapperClassName}>
       {label && <IonLabel className={`la-form-label ${disabled ? "la-disabled" : ""}`}>{label}</IonLabel>}
       <Component {...componentProps} disabled={disabled} hasPasswordToggle={hasPasswordToggle} />
     </div>
@@ -39,7 +39,8 @@ const FormInput = props => {
 FormInput.propTypes = {
   disabled: PropTypes.bool,
   inputType: PropTypes.oneOf(Object.values(INPUT_TYPES)).isRequired,
-  label: PropTypes.string
+  label: PropTypes.string,
+  wrapperClassName: PropTypes.string
 };
 
 export default FormInput;

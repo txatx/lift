@@ -1,7 +1,8 @@
-import { faTrash } from "@fortawesome/free-solid-svg-icons";
+import { faPencil, faTrash } from "@fortawesome/free-solid-svg-icons";
 import { IonContent, useIonRouter, useIonViewWillEnter } from "@ionic/react";
 import PropTypes from "prop-types";
 import { useRef, useState } from "react";
+import { generatePath } from "react-router";
 
 import { ROUTER } from "app_constants";
 import ConfirmationModal from "components/ConfirmationModal";
@@ -49,6 +50,17 @@ const EntrenamientosDetalle = props => {
   }
 
   const menuOptions = [
+    {
+      label: "Editar entrenamiento",
+      icon: faPencil,
+      onClick: () => {
+        ionRouter.push(
+          generatePath(getPageUrl(ROUTER.TABS.ENTRENAMIENTOS, ROUTER.PAGES_IDS.ENTRENAMIENTOS_DETALLE_EDITAR), {
+            [ROUTER.DYNAMIC_PARAMETERS.ID_ENTRENAMIENTO]: workoutId
+          })
+        );
+      }
+    },
     {
       label: "Eliminar entrenamiento",
       icon: faTrash,

@@ -2,10 +2,10 @@ import { IonButton, IonLabel } from "@ionic/react";
 import PropTypes from "prop-types";
 
 const Biselect = props => {
-  const { label, options, onChange, value } = props;
+  const { className = "", label, options, onChange, value } = props;
 
   return (
-    <div className="la-biselect">
+    <div className={`la-biselect ${className}`}>
       <IonLabel className="la-biselect-label">{label}</IonLabel>
       <div className="la-biselect-option-container">
         {options.map(option => (
@@ -24,6 +24,7 @@ const Biselect = props => {
 };
 
 Biselect.propTypes = {
+  className: PropTypes.string,
   label: PropTypes.string,
   onChange: PropTypes.func,
   options: PropTypes.arrayOf(

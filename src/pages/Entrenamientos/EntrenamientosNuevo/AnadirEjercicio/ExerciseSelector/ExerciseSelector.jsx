@@ -1,7 +1,7 @@
-import { IonImg, IonRippleEffect, IonText } from "@ionic/react";
+import { IonRippleEffect, IonText } from "@ionic/react";
 import PropTypes from "prop-types";
 
-import { EXERCISES } from "app_constants";
+import MuscleGroupIcon from "components/MuscleGroupIcon/MuscleGroupIcon";
 
 const ExerciseSelector = props => {
   const { onSelected, options = [] } = props;
@@ -13,7 +13,6 @@ const ExerciseSelector = props => {
   return (
     <div className="la-exercise-selector">
       {options.map(option => {
-        const icon = EXERCISES.MUSCLE_GROUPS_ICON_PATHS[EXERCISES.MUSCLE_GROUPS[option.muscleGroup]];
         return (
           <div
             key={option.id}
@@ -22,7 +21,7 @@ const ExerciseSelector = props => {
           >
             <IonRippleEffect style={{ color: "var(--ripple-color)" }} />
             <div className="la-exercise-selector-option-content">
-              <IonImg alt={option.label} src={icon} />
+              <MuscleGroupIcon muscleGroup={option.muscleGroup} />
               <IonText>{option.label}</IonText>
             </div>
           </div>

@@ -44,6 +44,15 @@ export function addNewWorkoutHistoryEntry(entry) {
   });
 }
 
+export function updateWorkoutHistoryEntry(entryId, updatedEntry) {
+  return getWorkoutHistory().then(workoutHistory => {
+    const updatedWorkoutHistory = workoutHistory.map(entry =>
+      entry.id === entryId ? { ...entry, ...updatedEntry } : entry
+    );
+    return writeWorkoutHistory(updatedWorkoutHistory);
+  });
+}
+
 export function deleteWorkoutHistoryEntry(entryId) {
   return getWorkoutHistory().then(workoutHistory => {
     const updatedWorkoutHistory = workoutHistory.filter(entry => entry.id !== entryId);

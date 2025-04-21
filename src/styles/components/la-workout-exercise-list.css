@@ -1,0 +1,48 @@
+.la-workout-exercise-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.la-workout-exercise-list .la-workout-exercise-item {
+  background-color: var(--ion-color-dark-tertiary);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+.la-workout-exercise-list .la-workout-exercise-item-header {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+}
+
+.la-workout-exercise-list .la-workout-exercise-item-header ion-img {
+  --size: 50px;
+
+  height: var(--size);
+  width: var(--size);
+}
+
+.la-workout-exercise-list .la-workout-exercise-item-header ion-text {
+  color: var(--ion-color-primary);
+  font-size: var(--font-size-18);
+  font-weight: var(--font-weight-semibold);
+}
+
+.la-workout-exercise-list .la-workout-exercise-item-content {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 16px;
+}
+
+.la-workout-exercise-list .la-workout-exercise-item-content ion-input.la-changed {
+  --border-color: var(--ion-color-warning);
+}
+
+.la-workout-exercise-list .la-workout-exercise-item-content .la-biselect.la-changed .la-biselect-option-container {
+  border-color: var(--ion-color-warning);
+}

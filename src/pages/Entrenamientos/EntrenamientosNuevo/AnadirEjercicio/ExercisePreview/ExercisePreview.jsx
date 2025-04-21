@@ -1,14 +1,14 @@
-import { IonImg, IonLabel, IonText } from "@ionic/react";
+import { IonLabel, IonText } from "@ionic/react";
 import PropTypes from "prop-types";
 
 import { EXERCISES } from "app_constants";
+import MuscleGroupIcon from "components/MuscleGroupIcon/MuscleGroupIcon";
 
 import ExerciseAction from "./ExerciseAction";
 
 const ExercisePreview = props => {
   const { exercise, mode, onStart, onFinish, startTime } = props;
 
-  const icon = EXERCISES.MUSCLE_GROUPS_ICON_PATHS[exercise.muscleGroup];
   const modeLabel = EXERCISES.EXERCISE_MODES_LABELS[mode];
 
   const exerciseData = exercise?.lastEntry?.data?.[mode];
@@ -23,7 +23,7 @@ const ExercisePreview = props => {
   return (
     <div className="la-exercise-preview">
       <div className="la-exercise-preview-header">
-        <IonImg src={icon} />
+        <MuscleGroupIcon muscleGroup={exercise.muscleGroup} />
         <IonText>{exercise.name}</IonText>
       </div>
       <div className="la-exercise-preview-body">

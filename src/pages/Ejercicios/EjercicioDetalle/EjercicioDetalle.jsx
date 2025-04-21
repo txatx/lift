@@ -1,10 +1,11 @@
-import { IonButton, IonContent, IonImg, useIonViewWillEnter } from "@ionic/react";
+import { IonButton, IonContent, useIonViewWillEnter } from "@ionic/react";
 import PropTypes from "prop-types";
 import { useState } from "react";
 import { generatePath } from "react-router";
 
-import { EXERCISES, ROUTER } from "app_constants";
+import { ROUTER } from "app_constants";
 import { DYNAMIC_PARAMETERS } from "app_constants/router";
+import MuscleGroupIcon from "components/MuscleGroupIcon/MuscleGroupIcon";
 import PageWithHeader from "components/PageWithHeader";
 import ProgressGraph from "components/ProgressGraph";
 import { getExerciseData, getExerciseHistory, getWorkoutHistory } from "utils/filesystem";
@@ -19,7 +20,6 @@ const EjercicioDetalle = props => {
   const [workoutHistory, setWorkoutHistory] = useState([]);
 
   const exerciseId = match.params[DYNAMIC_PARAMETERS.ID_EJERCICIO];
-  const iconPath = EXERCISES.MUSCLE_GROUPS_ICON_PATHS[exerciseData.muscleGroup];
 
   useIonViewWillEnter(() => {
     fetchData();
@@ -49,7 +49,7 @@ const EjercicioDetalle = props => {
     <PageWithHeader>
       <IonContent className="la-inicio ion-padding">
         <div className="la-page-title">
-          <IonImg src={iconPath} />
+          <MuscleGroupIcon muscleGroup={exerciseData.muscleGroup} />
           {exerciseData.name}
         </div>
         <Overview exerciseHistory={exerciseHistory} exerciseId={exerciseId} workoutHistory={workoutHistory} />

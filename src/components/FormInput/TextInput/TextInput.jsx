@@ -4,7 +4,7 @@ import PropTypes from "prop-types";
 import { useState } from "react";
 
 const TextInput = props => {
-  const { hasPasswordToggle, units, type } = props;
+  const { hasPasswordToggle, units, type, ...restProps } = props;
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
 
   function handlePasswordToggleClick() {
@@ -19,7 +19,7 @@ const TextInput = props => {
   }
 
   return (
-    <IonInput fill="outline" label="" labelPlacement="stacked" mode="md" {...props} type={showAsType}>
+    <IonInput fill="outline" label="" labelPlacement="stacked" mode="md" {...restProps} type={showAsType}>
       {hasPasswordToggle && (
         <IonButton className="la-btn" fill="clear" onClick={handlePasswordToggleClick} slot="end" tabIndex="-1">
           <IonIcon icon={isPasswordVisible ? eyeOffOutline : eyeOutline} />
