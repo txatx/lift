@@ -1,6 +1,7 @@
 import { Haptics, ImpactStyle } from "@capacitor/haptics";
 import PropTypes from "prop-types";
 import { useEffect, useRef, useState } from "react";
+import { v4 as uuidv4 } from "uuid";
 
 import { addNewWorkoutHistoryEntry } from "utils/filesystem";
 
@@ -102,7 +103,8 @@ const Stopwatch = props => {
   function stopWorkout() {
     const updatedNewWorkoutState = {
       ...newWorkoutState,
-      finishTime: Date.now()
+      finishTime: Date.now(),
+      id: uuidv4()
     };
     addNewWorkoutHistoryEntry(updatedNewWorkoutState);
     setNewWorkoutState({});
