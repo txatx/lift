@@ -1,4 +1,4 @@
-import { IonButton, useIonViewWillEnter } from "@ionic/react";
+import { IonButton } from "@ionic/react";
 import PropTypes from "prop-types";
 import React, { useEffect, useState } from "react";
 
@@ -19,7 +19,7 @@ const Entrenamientos = props => {
   const [selectedMode, setSelectedMode] = useState(null);
 
   const isWorkoutStarted = Boolean(workoutData?.startTime);
-  const selectedExercise = exercisesCompleteData?.find(exercise => exercise.id === selectedExerciseId);
+  const selectedExercise = exercisesCompleteData?.find(exercise => exercise.id === selectedExerciseId) || {};
 
   useEffect(() => {
     fetchWorkoutData();
@@ -30,6 +30,13 @@ const Entrenamientos = props => {
     getNewWorkoutData()
       .then(data => {
         setWorkoutData(data);
+        if (data?.exercises?.length > 0) {
+          const lastExercise = data.exercises[data.exercises.length - 1];
+          if (!lastExercise.finishTime) {
+            setSelectedExerciseId(lastExercise.id);
+            setSelectedMode(lastExercise.mode);
+          }
+        }
       })
       .catch(error => {
         console.error("Error al recuperar los datos del entrenamiento: ", error);

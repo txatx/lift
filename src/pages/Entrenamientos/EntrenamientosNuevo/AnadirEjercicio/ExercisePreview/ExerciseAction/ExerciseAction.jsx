@@ -21,42 +21,80 @@ const ExerciseAction = props => {
   const { exerciseData, mode, onStart, onFinish, startTime } = props;
   const confirmationModalRef = useRef(null);
   const [progressPercentage, setProgressPercentage] = useState(0);
-  const [numberOfSeriesCompleted, setNumberOfSeriesCompleted] = useState(0);
-  const [totalPhases, setTotalPhases] = useState([]);
 
   const intervalIdRef = useRef(null);
+  const previousPhaseRef = useRef(null);
 
   const isExerciseStarted = Boolean(startTime);
+  const { currentPhase, numberOfSeriesCompleted } = getExerciseState();
 
   useEffect(() => {
     if (!isExerciseStarted) return;
+
+    if (currentPhase !== previousPhaseRef.current) {
+      playSoundForPhase(currentPhase);
+      previousPhaseRef.current = currentPhase;
+    }
+
     intervalIdRef.current = setInterval(() => {
-      const currentPhase = totalPhases.at(-1) || "";
       const phaseDuration = getPhaseDuration(currentPhase);
       const phaseElapsedTime = getPhaseElapsedTime();
       const percentage = Math.min(phaseElapsedTime / phaseDuration * 100, 100);
 
       setProgressPercentage(percentage);
-      if (percentage >= 100) {
-        clearInterval(intervalIdRef.current);
-        setProgressPercentage(0);
-        advanceToNextPhase();
-      }
     }, 25);
     return () => {
       clearInterval(intervalIdRef.current);
     };
-  }, [totalPhases, startTime]);
+  }, [currentPhase, startTime]);
+
+  useEffect(() => {
+    getExerciseState();
+  }, []);
+
+  function getExerciseState() {
+    if (!isExerciseStarted || !exerciseData) {
+      return {};
+    }
+
+    const now = Date.now();
+    const elapsedTime = now - startTime;
+
+    let _currentPhase,
+      _numberOfSeriesCompleted = 0,
+      _completedPhasesDuration = 0;
+    let phaseOngoing = false;
+
+    while (!phaseOngoing) {
+      const currentPhaseDuration = getPhaseDuration(_currentPhase);
+      _completedPhasesDuration += currentPhaseDuration;
+      const nextPhase = getNextPhase(_currentPhase);
+      const nextPhaseDuration = getPhaseDuration(nextPhase);
+
+      const currentPhaseFinishTime = _completedPhasesDuration + nextPhaseDuration;
+      if (currentPhaseFinishTime > elapsedTime) {
+        phaseOngoing = true;
+      }
+
+      if (_currentPhase === PHASES.REST) {
+        _numberOfSeriesCompleted++;
+      }
+
+      _currentPhase = nextPhase;
+    }
+
+    return {
+      currentPhase: _currentPhase,
+      numberOfSeriesCompleted: _numberOfSeriesCompleted,
+      completedPhasesDuration: _completedPhasesDuration
+    };
+  }
 
   function getPhaseElapsedTime() {
     if (!startTime) return 0;
 
     const now = Date.now();
-    const completedPhases = totalPhases.slice(0, -1);
-    const completedPhasesDuration = completedPhases.reduce((acc, phase) => {
-      const phaseDuration = getPhaseDuration(phase);
-      return acc + phaseDuration;
-    }, 0);
+    const { completedPhasesDuration } = getExerciseState();
 
     const phaseElapsedTime = now - startTime - completedPhasesDuration;
     return phaseElapsedTime;
@@ -89,10 +127,13 @@ const ExerciseAction = props => {
         );
 
       case PHASES.REST:
-        return exerciseData?.[EXERCISES.EXERCISE_FIELDS.REST] * 1000;
+        return (
+          (exerciseData?.[EXERCISES.EXERCISE_FIELDS.REST] ??
+            EXERCISES.EXERCISE_HISTORY_ENTRY_DATA_DEFAULT_VALUES[mode][EXERCISES.EXERCISE_FIELDS.REST]) * 1000
+        );
 
       default:
-        break;
+        return 0;
     }
   }
 
@@ -135,32 +176,37 @@ const ExerciseAction = props => {
     }
   }
 
-  function advanceToNextPhase() {
-    const availablePhases = [
-      ...numberOfSeriesCompleted === 0 ? [PHASES.GRACE_PERIOD] : [],
-      PHASES.READY,
-      ...exerciseData?.[EXERCISES.EXERCISE_FIELDS.LATERALITY] === EXERCISES.EXERCISE_LATERALITY.UNILATERAL
-        ? [PHASES.WORKOUT_RIGHT_SIDE, PHASES.WORKOUT_LEFT_SIDE]
-        : [PHASES.WORKOUT],
-      PHASES.REST
-    ];
-    const currentPhase = totalPhases.at(-1) || "";
-    const isRestPhase = currentPhase === PHASES.REST;
-
+  function getNextPhase(phase) {
     let nextPhase;
-    if (isRestPhase) {
-      nextPhase = PHASES.READY;
-    } else {
-      const currentPhaseIndex = availablePhases.indexOf(currentPhase);
-      nextPhase = availablePhases[currentPhaseIndex + 1];
+    switch (phase) {
+      case PHASES.GRACE_PERIOD:
+        nextPhase = PHASES.READY;
+        break;
+      case PHASES.READY:
+        if (exerciseData?.[EXERCISES.EXERCISE_FIELDS.LATERALITY] === EXERCISES.EXERCISE_LATERALITY.UNILATERAL) {
+          nextPhase = PHASES.WORKOUT_RIGHT_SIDE;
+        } else {
+          nextPhase = PHASES.WORKOUT;
+        }
+        break;
+      case PHASES.WORKOUT:
+        nextPhase = PHASES.REST;
+        break;
+      case PHASES.WORKOUT_RIGHT_SIDE:
+        nextPhase = PHASES.WORKOUT_LEFT_SIDE;
+        break;
+      case PHASES.WORKOUT_LEFT_SIDE:
+        nextPhase = PHASES.REST;
+        break;
+      case PHASES.REST:
+        nextPhase = PHASES.READY;
+        break;
+      default:
+        nextPhase = PHASES.GRACE_PERIOD;
+        break;
     }
 
-    if (nextPhase === PHASES.REST) {
-      setNumberOfSeriesCompleted(prev => prev + 1);
-    }
-
-    setTotalPhases(prev => [...prev, nextPhase]);
-    playSoundForPhase(nextPhase);
+    return nextPhase;
   }
 
   function playSoundForPhase(phase) {
@@ -190,19 +236,11 @@ const ExerciseAction = props => {
     }
   }
 
-  function initializeExercise() {
-    intervalIdRef.current && clearInterval(intervalIdRef.current);
-
-    advanceToNextPhase();
-  }
-
   function finishExercise() {
     confirmationModalRef.current?.dismiss();
     intervalIdRef.current && clearInterval(intervalIdRef.current);
 
     setProgressPercentage(0);
-    setTotalPhases([]);
-    setNumberOfSeriesCompleted(0);
     onFinish(numberOfSeriesCompleted);
   }
 
@@ -210,13 +248,13 @@ const ExerciseAction = props => {
     if (isExerciseStarted) {
       confirmationModalRef.current?.present();
     } else {
-      initializeExercise();
+      intervalIdRef.current && clearInterval(intervalIdRef.current);
       onStart(exerciseData);
     }
   }
 
   const angle = progressPercentage / 100 * 360 + "deg";
-  const currentPhase = totalPhases.at(-1) || "";
+
   const currentPhaseLabel = getPhaseLabel(currentPhase);
   const currentPhaseColor = getPhaseColor(currentPhase);
 

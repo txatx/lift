@@ -11,14 +11,19 @@ const SOUNDS = {
 };
 
 function getSound(sound) {
-  return new Howl({
+  const _sound = new Howl({
     src: [sound],
     html5: true,
     volume: 1,
     onerror: (id, error) => {
       console.error("Error loading sound:", error);
+    },
+    onend: () => {
+      _sound.unload();
     }
   });
+
+  return _sound;
 }
 
 export function playReady() {

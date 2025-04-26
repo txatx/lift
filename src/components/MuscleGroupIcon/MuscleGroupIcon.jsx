@@ -11,7 +11,7 @@ const MuscleGroupIcon = props => {
 };
 
 MuscleGroupIcon.propTypes = {
-  muscleGroup: PropTypes.string.isRequired
+  muscleGroup: PropTypes.string
 };
 
 export default MuscleGroupIcon;
