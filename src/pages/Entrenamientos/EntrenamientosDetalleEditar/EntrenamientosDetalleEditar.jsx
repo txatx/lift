@@ -90,11 +90,7 @@ const EntrenamientosDetalleEditar = props => {
     updateWorkoutHistoryEntry(workoutId, cleanedWorkoutData)
       .then(() => {
         showSuccessToast("Entrenamiento editado correctamente");
-        ionRouter.push(
-          generatePath(getPageUrl(ROUTER.TABS.ENTRENAMIENTOS, ROUTER.PAGES_IDS.ENTRENAMIENTOS_DETALLE), {
-            [ROUTER.DYNAMIC_PARAMETERS.ID_ENTRENAMIENTO]: workoutId
-          })
-        );
+        ionRouter.goBack();
       })
       .catch(err => {
         console.error("Error updating workout data: ", err);
@@ -103,11 +99,7 @@ const EntrenamientosDetalleEditar = props => {
   }
 
   function handleCancelClick() {
-    ionRouter.push(
-      generatePath(getPageUrl(ROUTER.TABS.ENTRENAMIENTOS, ROUTER.PAGES_IDS.ENTRENAMIENTOS_DETALLE), {
-        [ROUTER.DYNAMIC_PARAMETERS.ID_ENTRENAMIENTO]: workoutId
-      })
-    );
+    ionRouter.goBack();
   }
 
   return (

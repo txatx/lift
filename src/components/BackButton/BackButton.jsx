@@ -1,5 +1,5 @@
 import { App } from "@capacitor/app";
-import { IonButton, IonIcon, IonLabel, isPlatform, useIonToast } from "@ionic/react";
+import { IonButton, IonIcon, IonLabel, isPlatform, useIonRouter, useIonToast } from "@ionic/react";
 import { arrowBack, chevronBackOutline } from "ionicons/icons";
 import PropTypes from "prop-types";
 import { useEffect, useRef } from "react";
@@ -11,6 +11,7 @@ const BackButton = props => {
   const { history } = props;
   const lastPressedTimestamp = useRef();
   const [presentIonToast] = useIonToast();
+  const ionRouter = useIonRouter();
 
   useEffect(() => {
     const backButtonListener = document.addEventListener("ionBackButton", ev => {
@@ -55,9 +56,9 @@ const BackButton = props => {
         });
       }
     } else if (isTabInitialPage) {
-      history.push(getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS));
+      ionRouter.push(getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS), "back", "pop");
     } else {
-      history.goBack();
+      ionRouter.goBack();
     }
   }
 
