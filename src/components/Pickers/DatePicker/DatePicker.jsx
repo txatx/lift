@@ -3,7 +3,7 @@ import { chevronBackOutline, chevronForwardOutline } from "ionicons/icons";
 import PropTypes from "prop-types";
 import React, { useEffect, useId, useRef, useState } from "react";
 
-import { formatDate } from "utils/dates";
+import { formatDate } from "utils/formatters";
 
 const DATE_SELECTORS = {
   DAY: "DAY",

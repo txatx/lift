@@ -14,7 +14,7 @@ import { useEffect, useRef, useState } from "react";
 
 import FormInput, { INPUT_TYPES } from "components/FormInput";
 import DatePicker from "components/Pickers/DatePicker";
-import { formatDate } from "utils/dates";
+import { formatDate } from "utils/formatters";
 
 const ResultadosIndividualPoints = props => {
   const { resultsHistory = [], onDeletePoint, onEditPoint, onChange } = props;

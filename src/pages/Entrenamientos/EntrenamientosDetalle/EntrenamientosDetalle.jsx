@@ -1,16 +1,20 @@
-import { faPencil, faTrash } from "@fortawesome/free-solid-svg-icons";
-import { IonContent, useIonRouter, useIonViewWillEnter } from "@ionic/react";
+import { faEquals, faPencil, faTrash, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { IonContent, IonLabel, IonText, useIonRouter, useIonViewWillEnter } from "@ionic/react";
 import PropTypes from "prop-types";
 import { useRef, useState } from "react";
 import { generatePath } from "react-router";
 
-import { ROUTER } from "app_constants";
+import { EXERCISES, ROUTER } from "app_constants";
 import ConfirmationModal from "components/ConfirmationModal";
+import MuscleGroupIcon from "components/MuscleGroupIcon/MuscleGroupIcon";
 import PageTitle from "components/PageTitle";
 import PageWithHeader from "components/PageWithHeader";
-import { deleteWorkoutHistoryEntry, getWorkoutHistory } from "utils/filesystem";
+import { deleteWorkoutHistoryEntry, getExerciseData, getWorkoutHistory } from "utils/filesystem";
+import { formatDate, formatWeight, formatWorkoutTime } from "utils/formatters";
 import { getPageUrl } from "utils/router";
 import { useToast } from "utils/toasts";
+import { getWorkoutTotalWeight, getWorkoutTotalWeightByExerciseId } from "utils/workoutStats";
 
 const EntrenamientosDetalle = props => {
   const { match } = props;
@@ -26,10 +30,38 @@ const EntrenamientosDetalle = props => {
   });
 
   function fetchData() {
-    getWorkoutHistory().then(data => {
-      const thisWorkout = data.find(workout => workout.id === workoutId);
-      setWorkoutData(thisWorkout);
-    });
+    getWorkoutHistory()
+      .then(data => {
+        const thisWorkout = data.find(workout => workout.id === workoutId);
+        return thisWorkout;
+      })
+      .then(data => {
+        return Promise.all([
+          data,
+          ...data.exercises.map(exercise => {
+            return getExerciseData(exercise.id);
+          })
+        ]);
+      })
+      .then(response => {
+        const [thisWorkout, ...exercisesData] = response;
+
+        const exercisesComplete = thisWorkout.exercises.map(exercise => {
+          const exerciseData = exercisesData.find(item => item.id === exercise.id);
+          return {
+            ...exercise,
+            name: exerciseData.name,
+            muscleGroup: exerciseData.muscleGroup
+          };
+        });
+
+        const completeWorkout = {
+          ...thisWorkout,
+          exercises: exercisesComplete
+        };
+
+        setWorkoutData(completeWorkout);
+      });
   }
 
   function handleDeleteClick() {
@@ -83,10 +115,61 @@ const EntrenamientosDetalle = props => {
     }
   ];
 
+  const formattedDate = formatDate(workoutData?.startTime);
+  const formattedWorkoutTime = formatWorkoutTime(workoutData?.startTime, workoutData?.finishTime);
+  const totalWeight = formatWeight(getWorkoutTotalWeight(workoutData));
+  const numberOfExercises = workoutData?.exercises?.length;
+
   return (
     <PageWithHeader options={menuOptions}>
       <IonContent className="la-inicio ion-padding">
         <PageTitle label="Entrenamientos detalle" />
+        <div className="la-workout-detail-header">
+          <div>
+            <IonLabel>Fecha</IonLabel>
+            <IonText>{formattedDate}</IonText>
+          </div>
+          <div>
+            <IonLabel>Tiempo</IonLabel>
+            <IonText>{formattedWorkoutTime}</IonText>
+          </div>
+          <div>
+            <IonLabel>Peso total</IonLabel>
+            <IonText>{totalWeight}</IonText>
+          </div>
+          <div>
+            <IonLabel>Ejercicios</IonLabel>
+            <IonText>{numberOfExercises}</IonText>
+          </div>
+        </div>
+        <div className="la-workout-detail-list">
+          {workoutData?.exercises?.map(exercise => {
+            const totalExerciseWeight = formatWeight(getWorkoutTotalWeightByExerciseId(workoutData, exercise.id));
+            return (
+              <div key={exercise.id} className="la-workout-detail-list-item">
+                <div className="la-item-header">
+                  <MuscleGroupIcon muscleGroup={exercise.muscleGroup} />
+                  <IonText>{exercise.name}</IonText>
+                </div>
+                <div className="la-item-content">
+                  <IonLabel>Peso total (Peso x Repeticiones x Lateralidad x Series)</IonLabel>
+                  <IonText>
+                    {formatWeight(exercise[EXERCISES.EXERCISE_FIELDS.WEIGHT])} <FontAwesomeIcon icon={faXmark} />
+                    {exercise[EXERCISES.EXERCISE_FIELDS.REPETITIONS]}
+                    <FontAwesomeIcon icon={faXmark} />
+                    {exercise[EXERCISES.EXERCISE_FIELDS.LATERALITY] === EXERCISES.EXERCISE_LATERALITY.BILATERAL
+                      ? "1"
+                      : "2"}
+                    <FontAwesomeIcon icon={faXmark} />
+                    {exercise.numberOfSeriesCompleted}
+                    <FontAwesomeIcon icon={faEquals} />
+                    {totalExerciseWeight}
+                  </IonText>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </IonContent>
       <ConfirmationModal
         ref={confirmationModalRef}

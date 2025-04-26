@@ -5,7 +5,7 @@ import PropTypes from "prop-types";
 import React, { useState } from "react";
 
 import { getHighchartsOptions } from "utils/charts";
-import { formatDate } from "utils/dates";
+import { formatDate } from "utils/formatters";
 
 const PERIODS = {
   ALL: "ALL",

@@ -74,6 +74,7 @@ import "styles/components/la-toast.css";
 import "styles/components/la-typeahead.css";
 import "styles/components/la-with-backdrop.css";
 import "styles/components/la-with-google-maps.css";
+import "styles/components/la-workout-detail.css";
 import "styles/components/la-workout-exercise-list.css";
 import "styles/components/la-workout-list.css";
 

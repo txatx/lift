@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Link, generatePath } from "react-router-dom";
 
 import { ROUTER } from "app_constants";
-import { formatDate } from "utils/dates";
+import { formatDate, formatWeight, formatWorkoutTime } from "utils/formatters";
 import { getPageUrl } from "utils/router";
 import { getWorkoutTotalWeight } from "utils/workoutStats";
 
@@ -39,12 +39,8 @@ const EntrenamientosList = props => {
       )}
       {workouts.map((workout, index) => {
         const date = formatDate(workout.startTime);
-        const time = workout.finishTime - workout.startTime;
-        const hours = (Math.floor(time / 3600000) + "").padStart(1, "0");
-        const minutes = (Math.floor(time % 3600000 / 60000) + "").padStart(2, "0");
-        const seconds = (Math.floor(time % 60000 / 1000) + "").padStart(2, "0");
-        const formattedTime = `${hours}:${minutes}:${seconds}`;
-        const totalWeight = getWorkoutTotalWeight(workout);
+        const formattedTime = formatWorkoutTime(workout.startTime, workout.finishTime);
+        const totalWeight = formatWeight(getWorkoutTotalWeight(workout));
         const numberOfExercises = workout.exercises.length;
 
         const path = workout.id
@@ -64,7 +60,7 @@ const EntrenamientosList = props => {
               </div>
               <div className="la-workout-field">
                 <IonLabel>Peso</IonLabel>
-                <IonText>{totalWeight} kg</IonText>
+                <IonText>{totalWeight}</IonText>
               </div>
               <div className="la-workout-field">
                 <IonLabel>Ejercicios</IonLabel>
