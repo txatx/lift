@@ -35,13 +35,9 @@ export function formatWorkoutTime(startTime, finishTime) {
 }
 
 export function formatWeight(weight) {
-  if (weight) {
-    return (
-      weight.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") +
-      " " +
-      EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.WEIGHT]
-    );
-  } else {
-    return "";
-  }
+  return (
+    weight.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") +
+    " " +
+    EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.WEIGHT]
+  );
 }
