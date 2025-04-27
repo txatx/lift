@@ -3,6 +3,7 @@ import PropTypes from "prop-types";
 
 import ActionsMenu from "components/ActionsMenu";
 import BackButton from "components/BackButton";
+import ConfigurationMenu from "components/ConfigurationMenu";
 
 const PageWithHeader = props => {
   const { children, className = "", headerChildren, options = [] } = props;
@@ -17,11 +18,10 @@ const PageWithHeader = props => {
           <IonTitle>
             <IonImg src="./Lift-logo-complete-transparent.png" />
           </IonTitle>
-          {options.length > 0 && (
-            <IonButtons slot="end">
-              <ActionsMenu options={options} />
-            </IonButtons>
-          )}
+          <IonButtons slot="end">
+            <ConfigurationMenu />
+            {options.length > 0 && <ActionsMenu options={options} />}
+          </IonButtons>
         </IonToolbar>
         {headerChildren}
       </IonHeader>

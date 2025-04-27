@@ -5,6 +5,7 @@ import React, { useEffect } from "react";
 import { Redirect, Route } from "react-router";
 
 import { ROUTER } from "app_constants";
+import Debug from "pages/Debug";
 import { getNewWorkoutData } from "utils/filesystem";
 import { getPageUrl } from "utils/router";
 import { useToast } from "utils/toasts";
@@ -37,6 +38,7 @@ const Router = props => {
           ...EntrenamientosRoutes(),
           ...NatacionRoutes(),
           ...ResultadosRoutes(),
+          <Route key="debug" component={Debug} exact path="/debug" />,
           <Route
             key="redirect"
             exact
