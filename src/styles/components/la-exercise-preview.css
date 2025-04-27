@@ -78,6 +78,33 @@
   width: 100%;
 }
 
+.la-exercise-preview .la-exercise-preview-body .la-exercise-preview-active {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  width: 100%;
+}
+
+.la-exercise-preview .la-exercise-preview-body .la-exercise-preview-active-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.la-exercise-preview .la-exercise-preview-active-item ion-label {
+  color: var(--ion-color-primary);
+  font-size: var(--font-size-9);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.la-exercise-preview .la-exercise-preview-active-item ion-text {
+  color: var(--ion-color-white);
+  font-size: var(--font-size-26);
+  font-weight: var(--font-weight-normal);
+}
+
 /* EXERCISE ACTION */
 .la-exercise-action {
   --size: 180px;

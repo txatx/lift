@@ -18,7 +18,7 @@ const PHASES = {
 };
 
 const ExerciseAction = props => {
-  const { exerciseData, mode, onStart, onFinish, startTime } = props;
+  const { exerciseData, mode, onStart, onFinish, startTime, onNumberOfSeriesCompletedChange } = props;
   const confirmationModalRef = useRef(null);
   const [progressPercentage, setProgressPercentage] = useState(0);
 
@@ -32,8 +32,10 @@ const ExerciseAction = props => {
     if (!isExerciseStarted) return;
 
     if (currentPhase !== previousPhaseRef.current) {
+      clearInterval(intervalIdRef.current);
       playSoundForPhase(currentPhase);
       previousPhaseRef.current = currentPhase;
+      onNumberOfSeriesCompletedChange(numberOfSeriesCompleted);
     }
 
     intervalIdRef.current = setInterval(() => {
@@ -57,15 +59,14 @@ const ExerciseAction = props => {
       return {};
     }
 
-    const now = Date.now();
-    const elapsedTime = now - startTime;
-
     let _currentPhase,
       _numberOfSeriesCompleted = 0,
       _completedPhasesDuration = 0;
     let phaseOngoing = false;
 
     while (!phaseOngoing) {
+      const now = Date.now();
+      const elapsedTime = now - startTime;
       const currentPhaseDuration = getPhaseDuration(_currentPhase);
       _completedPhasesDuration += currentPhaseDuration;
       const nextPhase = getNextPhase(_currentPhase);
@@ -76,11 +77,11 @@ const ExerciseAction = props => {
         phaseOngoing = true;
       }
 
+      _currentPhase = nextPhase;
+
       if (_currentPhase === PHASES.REST) {
         _numberOfSeriesCompleted++;
       }
-
-      _currentPhase = nextPhase;
     }
 
     return {
@@ -309,6 +310,7 @@ ExerciseAction.propTypes = {
   exerciseData: PropTypes.object,
   mode: PropTypes.string,
   onFinish: PropTypes.func,
+  onNumberOfSeriesCompletedChange: PropTypes.func,
   onStart: PropTypes.func,
   startTime: PropTypes.number
 };
