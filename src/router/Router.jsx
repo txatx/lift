@@ -5,6 +5,7 @@ import React, { useEffect } from "react";
 import { Redirect, Route } from "react-router";
 
 import { ROUTER } from "app_constants";
+import ConfiguracionGeneral from "pages/ConfiguracionGeneral";
 import Debug from "pages/Debug";
 import { getNewWorkoutData } from "utils/filesystem";
 import { getPageUrl } from "utils/router";
@@ -39,6 +40,12 @@ const Router = props => {
           ...NatacionRoutes(),
           ...ResultadosRoutes(),
           <Route key="debug" component={Debug} exact path="/debug" />,
+          <Route
+            key="configuracion-general"
+            component={ConfiguracionGeneral}
+            exact
+            path={getPageUrl("", ROUTER.PAGES_IDS.CONFIGURACION_GENERAL)}
+          />,
           <Route
             key="redirect"
             exact

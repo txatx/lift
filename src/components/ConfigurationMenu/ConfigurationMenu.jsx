@@ -4,6 +4,9 @@ import { IonButton, IonLabel, IonList, IonPopover, useIonRouter } from "@ionic/r
 import PropTypes from "prop-types";
 import React, { useId, useRef } from "react";
 
+import { ROUTER } from "app_constants";
+import { getPageUrl } from "utils/router";
+
 const ConfigurationMenu = props => {
   const actionsButtonId = useId();
   const actionsMenuRef = useRef(null);
@@ -12,10 +15,18 @@ const ConfigurationMenu = props => {
   const options = [
     {
       label: "Debug",
-      color: "primary",
+      color: "warning",
       icon: faBug,
       onClick: () => {
         ionRouter.push("/debug");
+      }
+    },
+    {
+      label: "Configuración",
+      color: "white",
+      icon: faGear,
+      onClick: () => {
+        ionRouter.push(getPageUrl("", ROUTER.PAGES_IDS.CONFIGURACION_GENERAL));
       }
     }
   ];

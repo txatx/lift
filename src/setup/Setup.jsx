@@ -47,6 +47,7 @@ import "styles/components/la-exercise-selector.css";
 import "styles/components/la-fieldlist.css";
 import "styles/components/la-footer.css";
 import "styles/components/la-form.css";
+import "styles/components/la-general-configuration.css";
 import "styles/components/la-global-loading.css";
 import "styles/components/la-graph.css";
 import "styles/components/la-header.css";

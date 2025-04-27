@@ -1,12 +1,14 @@
 import PropTypes from "prop-types";
 
 const SectionTitle = props => {
-  const { label } = props;
+  const { className = "", color = "primary", label } = props;
 
-  return <h4 className="mt-3 mb-1 ml-2">{label}</h4>;
+  return <h5 className={`${className} la-text-${color}`}>{label}</h5>;
 };
 
 SectionTitle.propTypes = {
+  className: PropTypes.string,
+  color: PropTypes.string,
   label: PropTypes.string.isRequired
 };
 

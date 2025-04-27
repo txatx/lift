@@ -25,6 +25,21 @@
   --ripple-color: var(--ion-color-primary);
 }
 
+.la-option-menu ion-list ion-button.la-option-color-secondary {
+  --color: var(--ion-color-secondary);
+  --ripple-color: var(--ion-color-secondary);
+}
+
+.la-option-menu ion-list ion-button.la-option-color-success {
+  --color: var(--ion-color-success);
+  --ripple-color: var(--ion-color-success);
+}
+
+.la-option-menu ion-list ion-button.la-option-color-warning {
+  --color: var(--ion-color-warning);
+  --ripple-color: var(--ion-color-warning);
+}
+
 .la-option-menu ion-list ion-button.la-option-color-danger {
   --color: var(--ion-color-danger);
   --ripple-color: var(--ion-color-danger);

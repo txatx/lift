@@ -7,6 +7,7 @@ import FormInput, { INPUT_TYPES } from "components/FormInput";
 import PageTitle from "components/PageTitle";
 import PageWithHeader from "components/PageWithHeader";
 import DatePicker from "components/Pickers/DatePicker";
+import SectionTitle from "components/SectionTitle";
 import Tabs from "components/Tabs";
 import { addResultsHistoryEntry, getResultsHistory, writeResultsHistory } from "utils/filesystem";
 
@@ -85,6 +86,7 @@ const Resultados = props => {
       <IonContent className="la-inicio ion-padding">
         <PageTitle label="Resultados" />
         <div className="la-resultados-overview-box">
+          <SectionTitle label="Peso" />
           <div className="la-resultados-overview-content">
             <ResultadosProgressGraph resultsHistory={resultsHistory} selectedPointId={selectedPointId} />
           </div>
@@ -100,6 +102,7 @@ const Resultados = props => {
           </div>
         </div>
         <div className="la-resultados-overview-box">
+          <SectionTitle label="Variación del peso" />
           <div className="la-resultados-overview-content">
             <ResultadosVariationGraph resultsHistory={resultsHistory} selectedPointId={selectedPointId} />
           </div>

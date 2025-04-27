@@ -4,7 +4,7 @@ h1 {
   font-weight: var(--font-weight-bold);
   letter-spacing: 0.02em;
   line-height: 1.95rem;
-  margin: 8px 0 16px 16px;
+  margin: 8px 0 16px;
 }
 
 h2 {
@@ -38,7 +38,7 @@ h5 {
   font-weight: var(--font-weight-semibold);
   letter-spacing: -0.03em;
   line-height: 1.35rem;
-  margin: 0;
+  margin: 0 0 8px;
 }
 
 h6 {

@@ -1,0 +1,23 @@
+.la-general-configuration-container {
+  background-color: var(--ion-color-dark-tertiary);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+}
+
+.la-general-configuration-container .la-general-configuration-parameter {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.la-general-configuration-container .la-general-configuration-parameter ion-label {
+  color: var(--ion-color-white);
+}
+
+.la-general-configuration-container .la-general-configuration-parameter .la-form-input {
+  max-width: 80px;
+}
