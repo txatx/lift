@@ -19,14 +19,14 @@ const ExerciseHistoryOverviewBox = props => {
 
   return (
     <div className="la-exercise-history-overview-box">
-      <div className="la-box-title">{EXERCISES.EXERCISE_MODES_LABELS[mode]}</div>
+      <div className="la-box-title">{EXERCISES.MODES_LABELS[mode]}</div>
       <div className="la-box-content">
         <div className="la-box-item">
           <div className="la-box-label">Última variación</div>
           <div className="la-box-value">
             {isVariationPositive && <IonIcon className="mr-1" color="success" icon={caretUpSharp} />}
             {isVariationNegative && <IonIcon className="mr-1" color="danger" icon={caretDownSharp} />}
-            {displayVariation} {EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
+            {displayVariation} {EXERCISES.FIELDS_UNITS[EXERCISES.FIELDS.WEIGHT]}
           </div>
         </div>
         <div className="la-box-item">
@@ -38,7 +38,7 @@ const ExerciseHistoryOverviewBox = props => {
           <div className="la-box-value">
             {isTotalProgressPositive && <IonIcon className="mr-1" color="success" icon={caretUpSharp} />}
             {isTotalProgressNegative && <IonIcon className="mr-1" color="danger" icon={caretDownSharp} />}
-            {displayTotalProgress} {EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
+            {displayTotalProgress} {EXERCISES.FIELDS_UNITS[EXERCISES.FIELDS.WEIGHT]}
           </div>
         </div>
       </div>

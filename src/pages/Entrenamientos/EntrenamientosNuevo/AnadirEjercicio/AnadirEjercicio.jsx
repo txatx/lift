@@ -3,7 +3,9 @@ import PropTypes from "prop-types";
 import React, { useEffect, useState } from "react";
 
 import { EXERCISES } from "app_constants";
-import { getAllExercisesData, getExerciseHistoryLastEntry, getNewWorkoutData } from "utils/filesystem";
+import { getLastExerciseHistoryPointByMode } from "utils/exerciseStats";
+import { getExerciseConfigurationField } from "utils/exercises";
+import { getAllExercises, getGeneralConfiguration, getNewWorkoutData } from "utils/filesystem";
 import { useToast } from "utils/toasts";
 
 import ExercisePreview from "./ExercisePreview";
@@ -14,20 +16,26 @@ const Entrenamientos = props => {
   const { newWorkoutState, updateNewWorkoutState } = props;
   const { showErrorToast } = useToast();
   const [workoutData, setWorkoutData] = useState(null);
-  const [exercisesCompleteData, setExercisesCompleteData] = useState(null);
+  const [exercises, setExercises] = useState([]);
   const [selectedExerciseId, setSelectedExerciseId] = useState(null);
   const [selectedMode, setSelectedMode] = useState(null);
+  const [generalConfiguration, setGeneralConfiguration] = useState(null);
 
   const isWorkoutStarted = Boolean(workoutData?.startTime);
-  const selectedExercise = exercisesCompleteData?.find(exercise => exercise.id === selectedExerciseId) || {};
+  const selectedExercise = exercises?.find(exercise => exercise.id === selectedExerciseId) || {};
 
   useEffect(() => {
-    fetchWorkoutData();
-    fetchExercisesData();
+    fetchWorkoutData()
+      .then(() => {
+        return fetchGeneralConfiguration();
+      })
+      .then(() => {
+        fetchExercises();
+      });
   }, []);
 
   function fetchWorkoutData() {
-    getNewWorkoutData()
+    return getNewWorkoutData()
       .then(data => {
         setWorkoutData(data);
         if (data?.exercises?.length > 0) {
@@ -44,25 +52,10 @@ const Entrenamientos = props => {
       });
   }
 
-  function fetchExercisesData() {
-    getAllExercisesData()
-      .then(exercisesData => {
-        const exercisesIds = exercisesData.map(exercise => exercise.id);
-        const exercisesHistroyLastEntry = Promise.all(
-          exercisesIds.map(exerciseId => getExerciseHistoryLastEntry(exerciseId))
-        );
-
-        return Promise.all([exercisesData, exercisesHistroyLastEntry]);
-      })
-      .then(([exercisesData, exercisesHistroyLastEntry]) => {
-        const data = exercisesData.map((exercise, index) => {
-          const lastEntry = exercisesHistroyLastEntry[index];
-          return {
-            ...exercise,
-            lastEntry
-          };
-        });
-        setExercisesCompleteData(data);
+  function fetchExercises() {
+    return getAllExercises()
+      .then(data => {
+        setExercises(data);
       })
       .catch(error => {
         console.error("Error al recuperar los datos de los ejercicios: ", error);
@@ -70,16 +63,30 @@ const Entrenamientos = props => {
       });
   }
 
+  function fetchGeneralConfiguration() {
+    return getGeneralConfiguration()
+      .then(data => {
+        setGeneralConfiguration(data);
+      })
+      .catch(error => {
+        console.error("Error al recuperar la configuración general: ", error);
+        showErrorToast("Error al recuperar la configuración general");
+      });
+  }
+
   function getAvailableModesIds(exerciseId) {
-    const exercise = exercisesCompleteData?.find(ex => ex.id === exerciseId);
-    const hipertrofiaWeight =
-      exercise?.lastEntry?.data?.[EXERCISES.EXERCISE_MODES.HIPERTROFIA]?.[EXERCISES.EXERCISE_FIELDS.WEIGHT];
-    const tonificacionWeight =
-      exercise?.lastEntry?.data?.[EXERCISES.EXERCISE_MODES.TONIFICACION]?.[EXERCISES.EXERCISE_FIELDS.WEIGHT];
+    const exercise = exercises?.find(ex => ex.id === exerciseId);
+
+    const hipertrofiaWeight = getLastExerciseHistoryPointByMode(exercise.history, EXERCISES.MODES.HIPERTROFIA)?.[
+      EXERCISES.FIELDS.WEIGHT
+    ];
+    const tonificacionWeight = getLastExerciseHistoryPointByMode(exercise.history, EXERCISES.MODES.TONIFICACION)?.[
+      EXERCISES.FIELDS.WEIGHT
+    ];
 
     return [
-      ...hipertrofiaWeight ? [EXERCISES.EXERCISE_MODES.HIPERTROFIA] : [],
-      ...tonificacionWeight ? [EXERCISES.EXERCISE_MODES.TONIFICACION] : []
+      ...hipertrofiaWeight ? [EXERCISES.MODES.HIPERTROFIA] : [],
+      ...tonificacionWeight ? [EXERCISES.MODES.TONIFICACION] : []
     ];
   }
 
@@ -100,7 +107,7 @@ const Entrenamientos = props => {
     setSelectedMode(mode);
   }
 
-  function handleExerciseStart(exerciseData) {
+  function handleExerciseStart(exercise) {
     updateNewWorkoutState({
       exercises: [
         ...newWorkoutState.exercises,
@@ -108,7 +115,36 @@ const Entrenamientos = props => {
           id: selectedExerciseId,
           startTime: Date.now(),
           mode: selectedMode,
-          ...exerciseData
+          [EXERCISES.FIELDS.NAME]: exercise[EXERCISES.FIELDS.NAME],
+          [EXERCISES.FIELDS.MUSCLE_GROUP]: exercise[EXERCISES.FIELDS.MUSCLE_GROUP],
+          [EXERCISES.FIELDS.LATERALITY]: exercise[EXERCISES.FIELDS.LATERALITY],
+          [EXERCISES.FIELDS.REPETITIONS]: getExerciseConfigurationField({
+            exerciseConfiguration: exercise.configuration,
+            generalConfiguration,
+            mode: selectedMode,
+            field: EXERCISES.FIELDS.REPETITIONS
+          }),
+          [EXERCISES.FIELDS.NUMBER_OF_SETS]: getExerciseConfigurationField({
+            exerciseConfiguration: exercise.configuration,
+            generalConfiguration,
+            mode: selectedMode,
+            field: EXERCISES.FIELDS.NUMBER_OF_SETS
+          }),
+          [EXERCISES.FIELDS.SET_TIME]: getExerciseConfigurationField({
+            exerciseConfiguration: exercise.configuration,
+            generalConfiguration,
+            mode: selectedMode,
+            field: EXERCISES.FIELDS.SET_TIME
+          }),
+          [EXERCISES.FIELDS.REST_TIME]: getExerciseConfigurationField({
+            exerciseConfiguration: exercise.configuration,
+            generalConfiguration,
+            mode: selectedMode,
+            field: EXERCISES.FIELDS.REST_TIME
+          }),
+          [EXERCISES.FIELDS.WEIGHT]: getLastExerciseHistoryPointByMode(exercise.history, selectedMode)?.[
+            EXERCISES.FIELDS.WEIGHT
+          ]
         }
       ]
     });
@@ -119,7 +155,7 @@ const Entrenamientos = props => {
       if (exercise.id === selectedExerciseId) {
         return {
           ...exercise,
-          numberOfSeriesCompleted,
+          [EXERCISES.FIELDS.COMPLETED_SETS]: numberOfSeriesCompleted,
           finishTime: Date.now()
         };
       }
@@ -134,12 +170,12 @@ const Entrenamientos = props => {
     setSelectedMode(null);
   }
 
-  const exercisesOptions = exercisesCompleteData
+  const exercisesOptions = exercises
     ?.map(exercise => {
       return {
         id: exercise.id,
-        label: exercise.name,
-        muscleGroup: exercise.muscleGroup
+        label: exercise[EXERCISES.FIELDS.NAME],
+        muscleGroup: exercise[EXERCISES.FIELDS.MUSCLE_GROUP]
       };
     })
     .filter(exercise => {
@@ -170,6 +206,7 @@ const Entrenamientos = props => {
         <React.Fragment>
           <ExercisePreview
             exercise={selectedExercise}
+            generalConfiguration={generalConfiguration}
             mode={selectedMode}
             onFinish={handleExerciseFinish}
             onStart={handleExerciseStart}

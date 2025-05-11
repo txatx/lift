@@ -3,24 +3,16 @@ import React from "react";
 
 import { EXERCISES } from "app_constants";
 import ExerciseHistoryOverviewBox from "components/Boxes/ExerciseHistoryOverviewBox";
-import { getExerciseEntriesByMode } from "utils/exerciseStats";
+import { getExercisePointsByMode } from "utils/exerciseStats";
 import { getWorkoutsByExerciseIdAndMode } from "utils/workoutStats";
 
 const Overview = props => {
   const { exerciseHistory, exerciseId, workoutHistory } = props;
 
-  const hipertrofiaEntries = getExerciseEntriesByMode(exerciseHistory, EXERCISES.EXERCISE_MODES.HIPERTROFIA);
-  const tonificacionEntries = getExerciseEntriesByMode(exerciseHistory, EXERCISES.EXERCISE_MODES.TONIFICACION);
-  const hipertrofiaWorkouts = getWorkoutsByExerciseIdAndMode(
-    workoutHistory,
-    exerciseId,
-    EXERCISES.EXERCISE_MODES.HIPERTROFIA
-  );
-  const tonificacionWorkouts = getWorkoutsByExerciseIdAndMode(
-    workoutHistory,
-    exerciseId,
-    EXERCISES.EXERCISE_MODES.TONIFICACION
-  );
+  const hipertrofiaEntries = getExercisePointsByMode(exerciseHistory, EXERCISES.MODES.HIPERTROFIA);
+  const tonificacionEntries = getExercisePointsByMode(exerciseHistory, EXERCISES.MODES.TONIFICACION);
+  const hipertrofiaWorkouts = getWorkoutsByExerciseIdAndMode(workoutHistory, exerciseId, EXERCISES.MODES.HIPERTROFIA);
+  const tonificacionWorkouts = getWorkoutsByExerciseIdAndMode(workoutHistory, exerciseId, EXERCISES.MODES.TONIFICACION);
 
   const hipertrofiaLastEntry = hipertrofiaEntries.at(-1);
   const tonificacionLastEntry = tonificacionEntries.at(-1);
@@ -32,24 +24,23 @@ const Overview = props => {
   const tonificacionFirstEntry = tonificacionEntries.at(0);
 
   const hipertrofiaVariation =
-    Number(hipertrofiaLastEntry?.[EXERCISES.EXERCISE_FIELDS.WEIGHT]) -
-    Number(hipertrofiaPenultimateEntry?.[EXERCISES.EXERCISE_FIELDS.WEIGHT]);
+    Number(hipertrofiaLastEntry?.[EXERCISES.FIELDS.WEIGHT]) -
+    Number(hipertrofiaPenultimateEntry?.[EXERCISES.FIELDS.WEIGHT]);
   const tonificacionVariation =
-    Number(tonificacionLastEntry?.[EXERCISES.EXERCISE_FIELDS.WEIGHT]) -
-    Number(tonificacionPenultimateEntry?.[EXERCISES.EXERCISE_FIELDS.WEIGHT]);
+    Number(tonificacionLastEntry?.[EXERCISES.FIELDS.WEIGHT]) -
+    Number(tonificacionPenultimateEntry?.[EXERCISES.FIELDS.WEIGHT]);
 
   const hipertrofiaTotalProgress =
-    Number(hipertrofiaLastEntry?.[EXERCISES.EXERCISE_FIELDS.WEIGHT]) -
-    Number(hipertrofiaFirstEntry?.[EXERCISES.EXERCISE_FIELDS.WEIGHT]);
+    Number(hipertrofiaLastEntry?.[EXERCISES.FIELDS.WEIGHT]) - Number(hipertrofiaFirstEntry?.[EXERCISES.FIELDS.WEIGHT]);
   const tonificacionTotalProgress =
-    Number(tonificacionLastEntry?.[EXERCISES.EXERCISE_FIELDS.WEIGHT]) -
-    Number(tonificacionFirstEntry?.[EXERCISES.EXERCISE_FIELDS.WEIGHT]);
+    Number(tonificacionLastEntry?.[EXERCISES.FIELDS.WEIGHT]) -
+    Number(tonificacionFirstEntry?.[EXERCISES.FIELDS.WEIGHT]);
 
   return (
     <React.Fragment>
       {hipertrofiaLastEntry && (
         <ExerciseHistoryOverviewBox
-          mode={EXERCISES.EXERCISE_MODES.HIPERTROFIA}
+          mode={EXERCISES.MODES.HIPERTROFIA}
           totalProgress={hipertrofiaTotalProgress}
           variation={hipertrofiaVariation}
           workouts={hipertrofiaWorkouts.length}
@@ -57,7 +48,7 @@ const Overview = props => {
       )}
       {tonificacionLastEntry && (
         <ExerciseHistoryOverviewBox
-          mode={EXERCISES.EXERCISE_MODES.TONIFICACION}
+          mode={EXERCISES.MODES.TONIFICACION}
           totalProgress={tonificacionTotalProgress}
           variation={tonificacionVariation}
           workouts={tonificacionWorkouts.length}
@@ -68,12 +59,7 @@ const Overview = props => {
 };
 
 Overview.propTypes = {
-  exerciseHistory: PropTypes.arrayOf(
-    PropTypes.shape({
-      date: PropTypes.string.isRequired,
-      data: PropTypes.object.isRequired
-    })
-  ),
+  exerciseHistory: PropTypes.arrayOf(PropTypes.object),
   exerciseId: PropTypes.string,
   workoutHistory: PropTypes.array
 };

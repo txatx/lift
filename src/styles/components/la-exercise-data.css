@@ -18,5 +18,7 @@
 .la-exercise-data .la-exercise-data-fields {
   display: flex;
   flex-direction: row;
+  flex-grow: 1;
   gap: 15px;
+  width: 100%;
 }

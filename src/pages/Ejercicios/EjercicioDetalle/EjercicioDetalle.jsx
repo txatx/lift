@@ -3,20 +3,19 @@ import PropTypes from "prop-types";
 import { useState } from "react";
 import { generatePath } from "react-router";
 
-import { ROUTER } from "app_constants";
+import { EXERCISES, ROUTER } from "app_constants";
 import { DYNAMIC_PARAMETERS } from "app_constants/router";
 import MuscleGroupIcon from "components/MuscleGroupIcon/MuscleGroupIcon";
 import PageWithHeader from "components/PageWithHeader";
 import ProgressGraph from "components/ProgressGraph";
-import { getExerciseData, getExerciseHistory, getWorkoutHistory } from "utils/filesystem";
+import { getExercise, getWorkoutHistory } from "utils/filesystem";
 import { getPageUrl } from "utils/router";
 
 import Overview from "./Overview";
 
 const EjercicioDetalle = props => {
   const { match } = props;
-  const [exerciseData, setExerciseData] = useState({});
-  const [exerciseHistory, setExerciseHistory] = useState([]);
+  const [exercise, setExercise] = useState({});
   const [workoutHistory, setWorkoutHistory] = useState([]);
 
   const exerciseId = match.params[DYNAMIC_PARAMETERS.ID_EJERCICIO];
@@ -26,15 +25,9 @@ const EjercicioDetalle = props => {
   });
 
   function fetchData() {
-    getExerciseData(exerciseId)
+    getExercise(exerciseId)
       .then(data => {
-        setExerciseData(data);
-        return getExerciseHistory(exerciseId);
-      })
-      .then(history => {
-        return setExerciseHistory(history);
-      })
-      .then(() => {
+        setExercise(data);
         return getWorkoutHistory();
       })
       .then(workouts => {
@@ -49,11 +42,11 @@ const EjercicioDetalle = props => {
     <PageWithHeader>
       <IonContent className="la-inicio ion-padding">
         <div className="la-page-title">
-          <MuscleGroupIcon muscleGroup={exerciseData.muscleGroup} />
-          {exerciseData.name}
+          <MuscleGroupIcon muscleGroup={exercise[EXERCISES.FIELDS.MUSCLE_GROUP]} />
+          {exercise[EXERCISES.FIELDS.NAME]}
         </div>
-        <Overview exerciseHistory={exerciseHistory} exerciseId={exerciseId} workoutHistory={workoutHistory} />
-        <ProgressGraph exerciseHistory={exerciseHistory} />
+        <Overview exerciseHistory={exercise.history} exerciseId={exerciseId} workoutHistory={workoutHistory} />
+        <ProgressGraph exerciseHistory={exercise.history} />
 
         <IonButton
           className="la-btn"

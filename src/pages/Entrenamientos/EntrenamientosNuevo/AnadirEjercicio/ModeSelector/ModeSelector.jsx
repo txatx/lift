@@ -1,6 +1,6 @@
-import { faHandFist, faHeartPulse, faWeight, faWeightHanging } from "@fortawesome/free-solid-svg-icons";
+import { faHeartPulse, faWeightHanging } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { IonImg, IonRippleEffect, IonText } from "@ionic/react";
+import { IonRippleEffect, IonText } from "@ionic/react";
 import PropTypes from "prop-types";
 
 import { EXERCISES } from "app_constants";
@@ -14,13 +14,13 @@ const ModeSelector = props => {
 
   const options = [
     {
-      id: EXERCISES.EXERCISE_MODES.HIPERTROFIA,
-      label: EXERCISES.EXERCISE_MODES_LABELS[EXERCISES.EXERCISE_MODES.HIPERTROFIA],
+      id: EXERCISES.MODES.HIPERTROFIA,
+      label: EXERCISES.MODES_LABELS[EXERCISES.MODES.HIPERTROFIA],
       icon: faWeightHanging
     },
     {
-      id: EXERCISES.EXERCISE_MODES.TONIFICACION,
-      label: EXERCISES.EXERCISE_MODES_LABELS[EXERCISES.EXERCISE_MODES.TONIFICACION],
+      id: EXERCISES.MODES.TONIFICACION,
+      label: EXERCISES.MODES_LABELS[EXERCISES.MODES.TONIFICACION],
       icon: faHeartPulse
     }
   ];
@@ -28,7 +28,6 @@ const ModeSelector = props => {
   return (
     <div className="la-exercise-selector">
       {options.map(option => {
-        const icon = EXERCISES.MUSCLE_GROUPS_ICON_PATHS[EXERCISES.MUSCLE_GROUPS[option.muscleGroup]];
         return (
           <div
             key={option.id}

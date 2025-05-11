@@ -86,6 +86,7 @@
 }
 
 .la-exercise-preview .la-exercise-preview-body .la-exercise-preview-active-item {
+  align-items: center;
   display: flex;
   flex-direction: column;
   gap: 4px;

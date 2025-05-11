@@ -4,62 +4,92 @@ import { useState } from "react";
 
 import { EXERCISES } from "app_constants";
 import MuscleGroupIcon from "components/MuscleGroupIcon/MuscleGroupIcon";
+import { getLastExerciseHistoryPointByMode } from "utils/exerciseStats";
+import { getExerciseConfigurationField } from "utils/exercises";
 
 import ExerciseAction from "./ExerciseAction";
 
 const ExercisePreview = props => {
-  const { exercise, mode, onStart, onFinish, startTime } = props;
-  const [numberOfSeriesCompleted, setNumberOfSeriesCompleted] = useState(0);
+  const { exercise, mode, onStart, onFinish, startTime, generalConfiguration } = props;
+  const [completedSets, setCompletedSets] = useState(0);
 
-  function handleNumberOfSeriesCompletedChange(newValue) {
-    setNumberOfSeriesCompleted(newValue);
+  function handleCompletedSetsChange(newValue) {
+    setCompletedSets(newValue);
   }
 
   const isExerciseStarted = Boolean(startTime);
-  const modeLabel = EXERCISES.EXERCISE_MODES_LABELS[mode];
-  const exerciseData = exercise?.lastEntry?.data?.[mode];
+  const weight = getLastExerciseHistoryPointByMode(exercise.history, mode)?.[EXERCISES.FIELDS.WEIGHT];
+  const goalSets = getExerciseConfigurationField({
+    exerciseConfiguration: exercise.configuration,
+    generalConfiguration,
+    mode,
+    field: EXERCISES.FIELDS.NUMBER_OF_SETS
+  });
 
   const fields = [
-    EXERCISES.EXERCISE_FIELDS.WEIGHT,
-    EXERCISES.EXERCISE_FIELDS.LATERALITY,
-    EXERCISES.EXERCISE_FIELDS.REPETITIONS,
-    EXERCISES.EXERCISE_FIELDS.REST
+    {
+      label: EXERCISES.FIELDS_LABELS[EXERCISES.FIELDS.WEIGHT],
+      value: weight,
+      unit: EXERCISES.FIELDS_UNITS[EXERCISES.FIELDS.WEIGHT]
+    },
+    {
+      label: EXERCISES.FIELDS_LABELS[EXERCISES.FIELDS.LATERALITY],
+      value: exercise?.[EXERCISES.FIELDS.LATERALITY],
+      unit: ""
+    },
+    {
+      label: EXERCISES.FIELDS_LABELS[EXERCISES.FIELDS.REPETITIONS],
+      value: getExerciseConfigurationField({
+        exerciseConfiguration: exercise.configuration,
+        generalConfiguration,
+        mode,
+        field: EXERCISES.FIELDS.REPETITIONS
+      }),
+      unit: ""
+    },
+    {
+      label: EXERCISES.FIELDS_LABELS[EXERCISES.FIELDS.REST_TIME],
+      value: getExerciseConfigurationField({
+        exerciseConfiguration: exercise.configuration,
+        generalConfiguration,
+        mode,
+        field: EXERCISES.FIELDS.REST_TIME
+      }),
+      unit: EXERCISES.FIELDS_UNITS[EXERCISES.FIELDS.REST_TIME]
+    }
   ];
 
   return (
     <div className="la-exercise-preview">
       <div className="la-exercise-preview-header">
-        <MuscleGroupIcon muscleGroup={exercise.muscleGroup} />
-        <IonText>{exercise.name}</IonText>
+        <MuscleGroupIcon muscleGroup={exercise[EXERCISES.FIELDS.MUSCLE_GROUP]} />
+        <IonText>{exercise[EXERCISES.FIELDS.NAME]}</IonText>
       </div>
       <div className="la-exercise-preview-body">
-        <IonText>{modeLabel}</IonText>
+        <IonText>{EXERCISES.MODES_LABELS[mode]}</IonText>
         {isExerciseStarted ? (
           <div className="la-exercise-preview-active">
             <div className="la-exercise-preview-active-item">
-              <IonLabel>{EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.WEIGHT]}</IonLabel>
+              <IonLabel>{EXERCISES.FIELDS_LABELS[EXERCISES.FIELDS.WEIGHT]}</IonLabel>
               <IonText>
-                {exerciseData?.[EXERCISES.EXERCISE_FIELDS.WEIGHT]}{" "}
-                {EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
+                {weight} {EXERCISES.FIELDS_UNITS[EXERCISES.FIELDS.WEIGHT]}
               </IonText>
             </div>
             <div className="la-exercise-preview-active-item">
-              <IonLabel>Series</IonLabel>
-              <IonText>{numberOfSeriesCompleted} / 4</IonText>
+              <IonLabel>{EXERCISES.FIELDS_LABELS[EXERCISES.FIELDS.COMPLETED_SETS]}</IonLabel>
+              <IonText>
+                {completedSets} / {goalSets}
+              </IonText>
             </div>
           </div>
         ) : (
           <div className="la-exercise-preview-fields">
             {fields.map(field => {
-              const label = EXERCISES.EXERCISE_FIELDS_LABELS[field];
-              const value = exerciseData?.[field] || 0;
-              const unit = EXERCISES.EXERCISE_FIELDS_UNITS[field];
-
               return (
-                <div key={field} className="la-exercise-preview-field">
-                  <IonLabel>{label}</IonLabel>
+                <div key={field.label} className="la-exercise-preview-field">
+                  <IonLabel>{field.label}</IonLabel>
                   <IonText>
-                    {value} {unit}
+                    {field.value} {field.unit}
                   </IonText>
                 </div>
               );
@@ -69,10 +99,11 @@ const ExercisePreview = props => {
       </div>
       <div className="la-exercise-preview-footer">
         <ExerciseAction
-          exerciseData={exerciseData}
+          exercise={exercise}
+          generalConfiguration={generalConfiguration}
           mode={mode}
+          onCompletedSetsChange={handleCompletedSetsChange}
           onFinish={onFinish}
-          onNumberOfSeriesCompletedChange={handleNumberOfSeriesCompletedChange}
           onStart={onStart}
           startTime={startTime}
         />
@@ -83,6 +114,7 @@ const ExercisePreview = props => {
 
 ExercisePreview.propTypes = {
   exercise: PropTypes.object,
+  generalConfiguration: PropTypes.object,
   mode: PropTypes.string,
   onFinish: PropTypes.func,
   onStart: PropTypes.func,

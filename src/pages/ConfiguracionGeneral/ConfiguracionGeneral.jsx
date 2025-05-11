@@ -89,7 +89,7 @@ const ConfiguracionGeneral = props => {
               inputType={FormInput.InputTypes.TEXT}
               onIonInput={ev => handleFieldChange(GENERAL_CONFIGURATION.PARAMETERS.PREPARATION_TIME, ev.target.value)}
               type="number"
-              units={EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.REST]}
+              units={EXERCISES.FIELDS_UNITS[EXERCISES.FIELDS.REST]}
               value={generalConfigurationData?.[GENERAL_CONFIGURATION.PARAMETERS.PREPARATION_TIME]}
             />
           </div>
@@ -99,7 +99,7 @@ const ConfiguracionGeneral = props => {
               inputType={FormInput.InputTypes.TEXT}
               onIonInput={ev => handleFieldChange(GENERAL_CONFIGURATION.PARAMETERS.CHANGE_TIME, ev.target.value)}
               type="number"
-              units={EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.REST]}
+              units={EXERCISES.FIELDS_UNITS[EXERCISES.FIELDS.REST]}
               value={generalConfigurationData?.[GENERAL_CONFIGURATION.PARAMETERS.CHANGE_TIME]}
             />
           </div>
@@ -110,9 +110,11 @@ const ConfiguracionGeneral = props => {
             <IonLabel>Repeticiones</IonLabel>
             <FormInput
               inputType={FormInput.InputTypes.TEXT}
-              onIonInput={ev => handleFieldChange(GENERAL_CONFIGURATION.PARAMETERS.HIPERTROPHY_REPS, ev.target.value)}
+              onIonInput={ev =>
+                handleFieldChange(GENERAL_CONFIGURATION.PARAMETERS.HIPERTROPHY_REPETITIONS, ev.target.value)
+              }
               type="number"
-              value={generalConfigurationData?.[GENERAL_CONFIGURATION.PARAMETERS.HIPERTROPHY_REPS]}
+              value={generalConfigurationData?.[GENERAL_CONFIGURATION.PARAMETERS.HIPERTROPHY_REPETITIONS]}
             />
           </div>
           <div className="la-general-configuration-parameter la-form">
@@ -129,11 +131,11 @@ const ConfiguracionGeneral = props => {
             <FormInput
               inputType={FormInput.InputTypes.TEXT}
               onIonInput={ev =>
-                handleFieldChange(GENERAL_CONFIGURATION.PARAMETERS.HIPERTROPHY_SERIES_TIME, ev.target.value)
+                handleFieldChange(GENERAL_CONFIGURATION.PARAMETERS.HIPERTROPHY_SET_TIME, ev.target.value)
               }
               type="number"
-              units={EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.SERIES_TIME]}
-              value={generalConfigurationData?.[GENERAL_CONFIGURATION.PARAMETERS.HIPERTROPHY_SERIES_TIME]}
+              units={EXERCISES.FIELDS_UNITS[EXERCISES.FIELDS.SET_TIME]}
+              value={generalConfigurationData?.[GENERAL_CONFIGURATION.PARAMETERS.HIPERTROPHY_SET_TIME]}
             />
           </div>
           <div className="la-general-configuration-parameter la-form">
@@ -144,7 +146,7 @@ const ConfiguracionGeneral = props => {
                 handleFieldChange(GENERAL_CONFIGURATION.PARAMETERS.HIPERTROPHY_REST_TIME, ev.target.value)
               }
               type="number"
-              units={EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.REST]}
+              units={EXERCISES.FIELDS_UNITS[EXERCISES.FIELDS.REST_TIME]}
               value={generalConfigurationData?.[GENERAL_CONFIGURATION.PARAMETERS.HIPERTROPHY_REST_TIME]}
             />
           </div>
@@ -155,9 +157,11 @@ const ConfiguracionGeneral = props => {
             <IonLabel>Repeticiones</IonLabel>
             <FormInput
               inputType={FormInput.InputTypes.TEXT}
-              onIonInput={ev => handleFieldChange(GENERAL_CONFIGURATION.PARAMETERS.TONIFICATION_REPS, ev.target.value)}
+              onIonInput={ev =>
+                handleFieldChange(GENERAL_CONFIGURATION.PARAMETERS.TONIFICATION_REPETITIONS, ev.target.value)
+              }
               type="number"
-              value={generalConfigurationData?.[GENERAL_CONFIGURATION.PARAMETERS.TONIFICATION_REPS]}
+              value={generalConfigurationData?.[GENERAL_CONFIGURATION.PARAMETERS.TONIFICATION_REPETITIONS]}
             />
           </div>
           <div className="la-general-configuration-parameter la-form">
@@ -174,11 +178,11 @@ const ConfiguracionGeneral = props => {
             <FormInput
               inputType={FormInput.InputTypes.TEXT}
               onIonInput={ev =>
-                handleFieldChange(GENERAL_CONFIGURATION.PARAMETERS.TONIFICATION_SERIES_TIME, ev.target.value)
+                handleFieldChange(GENERAL_CONFIGURATION.PARAMETERS.TONIFICATION_SET_TIME, ev.target.value)
               }
               type="number"
-              units={EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.SERIES_TIME]}
-              value={generalConfigurationData?.[GENERAL_CONFIGURATION.PARAMETERS.TONIFICATION_SERIES_TIME]}
+              units={EXERCISES.FIELDS_UNITS[EXERCISES.FIELDS.SET_TIME]}
+              value={generalConfigurationData?.[GENERAL_CONFIGURATION.PARAMETERS.TONIFICATION_SET_TIME]}
             />
           </div>
           <div className="la-general-configuration-parameter la-form">
@@ -189,7 +193,7 @@ const ConfiguracionGeneral = props => {
                 handleFieldChange(GENERAL_CONFIGURATION.PARAMETERS.TONIFICATION_REST_TIME, ev.target.value)
               }
               type="number"
-              units={EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.REST]}
+              units={EXERCISES.FIELDS_UNITS[EXERCISES.FIELDS.REST_TIME]}
               value={generalConfigurationData?.[GENERAL_CONFIGURATION.PARAMETERS.TONIFICATION_REST_TIME]}
             />
           </div>

@@ -36,8 +36,6 @@ export function formatWorkoutTime(startTime, finishTime) {
 
 export function formatWeight(weight = 0) {
   return (
-    weight.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") +
-    " " +
-    EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.WEIGHT]
+    weight.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " " + EXERCISES.FIELDS_UNITS[EXERCISES.FIELDS.WEIGHT]
   );
 }

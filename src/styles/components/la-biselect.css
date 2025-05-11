@@ -27,6 +27,7 @@
   --border-radius: 0;
 
   color: var(--ion-color-white);
+  flex-grow: 1;
   font-size: var(--font-size-14);
   margin: 0;
   text-transform: none;

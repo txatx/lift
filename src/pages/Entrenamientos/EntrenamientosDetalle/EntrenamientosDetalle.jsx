@@ -10,7 +10,7 @@ import ConfirmationModal from "components/ConfirmationModal";
 import MuscleGroupIcon from "components/MuscleGroupIcon/MuscleGroupIcon";
 import PageTitle from "components/PageTitle";
 import PageWithHeader from "components/PageWithHeader";
-import { deleteWorkoutHistoryEntry, getExerciseData, getWorkoutHistory } from "utils/filesystem";
+import { deleteWorkoutHistoryEntry, getExercise, getWorkoutHistory } from "utils/filesystem";
 import { formatDate, formatWeight, formatWorkoutTime } from "utils/formatters";
 import { getPageUrl } from "utils/router";
 import { useToast } from "utils/toasts";
@@ -39,19 +39,19 @@ const EntrenamientosDetalle = props => {
         return Promise.all([
           data,
           ...data.exercises.map(exercise => {
-            return getExerciseData(exercise.id);
+            return getExercise(exercise.id);
           })
         ]);
       })
       .then(response => {
-        const [thisWorkout, ...exercisesData] = response;
+        const [thisWorkout, ...exercises] = response;
 
         const exercisesComplete = thisWorkout.exercises.map(exercise => {
-          const exerciseData = exercisesData.find(item => item.id === exercise.id);
+          const thisExercise = exercises.find(item => item.id === exercise.id);
           return {
             ...exercise,
-            name: exerciseData.name,
-            muscleGroup: exerciseData.muscleGroup
+            [EXERCISES.FIELDS.NAME]: thisExercise?.[EXERCISES.FIELDS.NAME],
+            [EXERCISES.FIELDS.MUSCLE_GROUP]: thisExercise?.[EXERCISES.FIELDS.MUSCLE_GROUP]
           };
         });
 
@@ -148,20 +148,18 @@ const EntrenamientosDetalle = props => {
             return (
               <div key={exercise.id} className="la-workout-detail-list-item">
                 <div className="la-item-header">
-                  <MuscleGroupIcon muscleGroup={exercise.muscleGroup} />
-                  <IonText>{exercise.name}</IonText>
+                  <MuscleGroupIcon muscleGroup={exercise[EXERCISES.FIELDS.MUSCLE_GROUP]} />
+                  <IonText>{exercise[EXERCISES.FIELDS.NAME]}</IonText>
                 </div>
                 <div className="la-item-content">
                   <IonLabel>Peso total (Peso x Repeticiones x Lateralidad x Series)</IonLabel>
                   <IonText>
-                    {formatWeight(exercise[EXERCISES.EXERCISE_FIELDS.WEIGHT])} <FontAwesomeIcon icon={faXmark} />
-                    {exercise[EXERCISES.EXERCISE_FIELDS.REPETITIONS]}
+                    {formatWeight(exercise[EXERCISES.FIELDS.WEIGHT])} <FontAwesomeIcon icon={faXmark} />
+                    {exercise[EXERCISES.FIELDS.REPETITIONS]}
                     <FontAwesomeIcon icon={faXmark} />
-                    {exercise[EXERCISES.EXERCISE_FIELDS.LATERALITY] === EXERCISES.EXERCISE_LATERALITY.BILATERAL
-                      ? "1"
-                      : "2"}
+                    {exercise[EXERCISES.FIELDS.LATERALITY] === EXERCISES.LATERALITIES.BILATERAL ? "1" : "2"}
                     <FontAwesomeIcon icon={faXmark} />
-                    {exercise.numberOfSeriesCompleted}
+                    {exercise[EXERCISES.FIELDS.COMPLETED_SETS]}
                     <FontAwesomeIcon icon={faEquals} />
                     {totalExerciseWeight}
                   </IonText>

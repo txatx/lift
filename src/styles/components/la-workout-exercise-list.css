@@ -34,6 +34,7 @@
 }
 
 .la-workout-exercise-list .la-workout-exercise-item-content {
+  align-items: flex-end;
   display: flex;
   flex-flow: row wrap;
   gap: 16px;

@@ -11,7 +11,7 @@ export const INPUT_TYPES = {
 };
 
 const FormInput = props => {
-  const { disabled, label, inputType, wrapperClassName, ...componentProps } = props;
+  const { disabled, label, inputType, wrapperClassName = "", ...componentProps } = props;
 
   let Component,
     hasPasswordToggle = false;

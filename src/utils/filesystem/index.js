@@ -1,5 +1,4 @@
-export * from "./exerciseData";
-export * from "./exerciseHistory";
+export * from "./exercises";
 export * from "./newWorkout";
 export * from "./workoutHistory";
 export * from "./resultsHistory";

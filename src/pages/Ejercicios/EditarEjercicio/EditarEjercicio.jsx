@@ -9,8 +9,7 @@ import {
   useIonRouter,
   useIonViewWillEnter
 } from "@ionic/react";
-import { trashOutline } from "ionicons/icons";
-import _isEqual from "lodash/isEqual";
+import _isEmpty from "lodash/isEmpty";
 import PropTypes from "prop-types";
 import { useRef, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
@@ -22,33 +21,28 @@ import ConfirmationModal from "components/ConfirmationModal";
 import FormInput, { INPUT_TYPES } from "components/FormInput";
 import IconSelector from "components/IconSelector";
 import PageWithHeader from "components/PageWithHeader";
-import {
-  addNewExerciseData,
-  addNewExerciseHistoryEntry,
-  deleteExerciseData,
-  getExerciseData,
-  getExerciseHistoryLastEntry,
-  updateExerciseData
-} from "utils/filesystem";
+import ParamField from "components/ParamField";
+import { getLastExerciseHistoryPointByMode } from "utils/exerciseStats";
+import { addNewExercise, deleteExercise, getExercise, getGeneralConfiguration, updateExercise } from "utils/filesystem";
+import { getDefaultValue } from "utils/generalConfiguration";
 import { getPageUrl } from "utils/router";
 import { useToast } from "utils/toasts";
-
-import ParamField from "./ParamField";
 
 const EditarEjercicio = props => {
   const { match } = props;
   const ionRouter = useIonRouter();
   const { showErrorToast, showSuccessToast } = useToast();
-  const [exerciseData, setExerciseData] = useState({});
-  const [exerciseHistoryLastEntry, setExerciseHistoryLastEntry] = useState({});
-  const [exerciseHistoryEntryData, setExerciseHistoryEntryData] = useState({});
+  const [exercise, setExercise] = useState({});
+  const [defaultValues, setDefaultValues] = useState({});
+  const [hipertrofiaHistoryPoint, setHipertrofiaHistoryPoint] = useState({});
+  const [tonificacionHistoryPoint, setTonificacionHistoryPoint] = useState({});
   const confirmationModalRef = useRef(null);
 
   const exerciseId = match.params[DYNAMIC_PARAMETERS.ID_EJERCICIO];
   const isNewExercise = exerciseId === "new";
 
-  const hipertrofiaData = exerciseHistoryEntryData[EXERCISES.EXERCISE_MODES.HIPERTROFIA] || {};
-  const tonificacionData = exerciseHistoryEntryData[EXERCISES.EXERCISE_MODES.TONIFICACION] || {};
+  const hipertrofiaConfiguration = exercise?.configuration?.[EXERCISES.MODES.HIPERTROFIA] || {};
+  const tonificacionConfiguration = exercise?.configuration?.[EXERCISES.MODES.TONIFICACION] || {};
 
   const muscleGroupOptions = Object.keys(EXERCISES.MUSCLE_GROUPS).map(key => ({
     id: EXERCISES.MUSCLE_GROUPS[key],
@@ -60,20 +54,63 @@ const EditarEjercicio = props => {
   });
 
   function fetchData() {
-    getExerciseData(exerciseId)
-      .then(exercisesData => {
-        setExerciseData(exercisesData);
+    getGeneralConfiguration()
+      .then(generalConfiguration => {
+        const data = {
+          [EXERCISES.MODES.HIPERTROFIA]: {
+            [EXERCISES.FIELDS.REPETITIONS]: getDefaultValue(
+              generalConfiguration,
+              EXERCISES.MODES.HIPERTROFIA,
+              EXERCISES.FIELDS.REPETITIONS
+            ),
+            [EXERCISES.FIELDS.NUMBER_OF_SETS]: getDefaultValue(
+              generalConfiguration,
+              EXERCISES.MODES.HIPERTROFIA,
+              EXERCISES.FIELDS.NUMBER_OF_SETS
+            ),
+            [EXERCISES.FIELDS.SET_TIME]: getDefaultValue(
+              generalConfiguration,
+              EXERCISES.MODES.HIPERTROFIA,
+              EXERCISES.FIELDS.SET_TIME
+            ),
+            [EXERCISES.FIELDS.REST_TIME]: getDefaultValue(
+              generalConfiguration,
+              EXERCISES.MODES.HIPERTROFIA,
+              EXERCISES.FIELDS.REST_TIME
+            )
+          },
+          [EXERCISES.MODES.TONIFICACION]: {
+            [EXERCISES.FIELDS.REPETITIONS]: getDefaultValue(
+              generalConfiguration,
+              EXERCISES.MODES.TONIFICACION,
+              EXERCISES.FIELDS.REPETITIONS
+            ),
+            [EXERCISES.FIELDS.NUMBER_OF_SETS]: getDefaultValue(
+              generalConfiguration,
+              EXERCISES.MODES.TONIFICACION,
+              EXERCISES.FIELDS.NUMBER_OF_SETS
+            ),
+            [EXERCISES.FIELDS.SET_TIME]: getDefaultValue(
+              generalConfiguration,
+              EXERCISES.MODES.TONIFICACION,
+              EXERCISES.FIELDS.SET_TIME
+            ),
+            [EXERCISES.FIELDS.REST_TIME]: getDefaultValue(
+              generalConfiguration,
+              EXERCISES.MODES.TONIFICACION,
+              EXERCISES.FIELDS.REST_TIME
+            )
+          }
+        };
 
-        return getExerciseHistoryLastEntry(exerciseId);
+        setDefaultValues(data);
+
+        return getExercise(exerciseId);
       })
-      .then(exerciseHistoryEntry => {
-        if (isNewExercise) {
-          setExerciseHistoryLastEntry({});
-          setExerciseHistoryEntryData(EXERCISES.EXERCISE_HISTORY_ENTRY_DATA_DEFAULT_VALUES);
-        } else {
-          setExerciseHistoryLastEntry(exerciseHistoryEntry);
-          setExerciseHistoryEntryData(exerciseHistoryEntry.data ?? {});
-        }
+      .then(data => {
+        setExercise(data);
+        setHipertrofiaHistoryPoint(getLastExerciseHistoryPointByMode(data.history, EXERCISES.MODES.HIPERTROFIA));
+        setTonificacionHistoryPoint(getLastExerciseHistoryPointByMode(data.history, EXERCISES.MODES.TONIFICACION));
       })
       .catch(error => {
         console.error("Error al recuperar los datos del ejercicio: ", error);
@@ -83,70 +120,131 @@ const EditarEjercicio = props => {
 
   function handleNameChange(ev) {
     const value = ev.target.value;
-    setExerciseData(prevData => ({
+    setExercise(prevData => ({
       ...prevData,
-      name: value
+      [EXERCISES.FIELDS.NAME]: value
     }));
   }
 
   function handleMuscleGroupChange(option) {
-    setExerciseData(prevData => ({
+    setExercise(prevData => ({
       ...prevData,
-      muscleGroup: option.id
+      [EXERCISES.FIELDS.MUSCLE_GROUP]: option.id
     }));
   }
 
-  function handleDataFieldChange(field, value) {
-    const mode = field.split(".")[0];
-    const fieldName = field.split(".")[1];
+  function handleLateralityChange(value) {
+    setExercise(prevData => ({
+      ...prevData,
+      [EXERCISES.FIELDS.LATERALITY]: value
+    }));
+  }
 
-    const newHistoryEntryData = {
-      ...exerciseHistoryEntryData,
-      [mode]: {
-        ...exerciseHistoryEntryData[mode],
-        [fieldName]: value
+  function handleHistoryPointChange(mode, field, value) {
+    if (mode === EXERCISES.MODES.HIPERTROFIA) {
+      setHipertrofiaHistoryPoint(prevData => ({
+        ...prevData,
+        [field]: value
+      }));
+    } else {
+      setTonificacionHistoryPoint(prevData => ({
+        ...prevData,
+        [field]: value
+      }));
+    }
+  }
+
+  function handleConfigurationParamChange(mode, field, value) {
+    setExercise(prevData => ({
+      ...prevData,
+      configuration: {
+        ...prevData.configuration,
+        [mode]: {
+          ...prevData.configuration?.[mode],
+          [field]: value
+        }
       }
-    };
+    }));
+  }
 
-    setExerciseHistoryEntryData(newHistoryEntryData);
+  function getModifiedExerciseHistory() {
+    const oldHistory = exercise?.history || [];
+    const hipertrofiaLastPoint = getLastExerciseHistoryPointByMode(oldHistory, EXERCISES.MODES.HIPERTROFIA);
+    const tonificacionLastPoint = getLastExerciseHistoryPointByMode(oldHistory, EXERCISES.MODES.TONIFICACION);
+
+    const isHipertrofiaHistoryEmpty = _isEmpty(hipertrofiaLastPoint);
+    const isTonificacionHistoryEmpty = _isEmpty(tonificacionLastPoint);
+
+    const isNewHipertrofiaPointEmpty = _isEmpty(hipertrofiaHistoryPoint);
+    const isNewTonificacionPointEmpty = _isEmpty(tonificacionHistoryPoint);
+
+    const newHistory = [
+      ...oldHistory,
+      ...isHipertrofiaHistoryEmpty && !isNewHipertrofiaPointEmpty
+        ? [
+          {
+            id: uuidv4(),
+            date: new Date().toISOString(),
+            mode: EXERCISES.MODES.HIPERTROFIA,
+            ...hipertrofiaHistoryPoint
+          }
+        ]
+        : [],
+      ...isTonificacionHistoryEmpty && !isNewTonificacionPointEmpty
+        ? [
+          {
+            id: uuidv4(),
+            date: new Date().toISOString(),
+            mode: EXERCISES.MODES.TONIFICACION,
+            ...tonificacionHistoryPoint
+          }
+        ]
+        : []
+    ].map(point => {
+      if (point.id === hipertrofiaLastPoint.id) {
+        return {
+          ...point,
+          ...hipertrofiaHistoryPoint
+        };
+      }
+      if (point.id === tonificacionLastPoint.id) {
+        return {
+          ...point,
+          ...tonificacionHistoryPoint
+        };
+      }
+      return point;
+    });
+
+    return newHistory;
   }
 
   function handleSaveClick() {
     const newExerciseId = isNewExercise ? uuidv4() : exerciseId;
-    const newExerciseData = {
+    const newHistory = getModifiedExerciseHistory();
+    const newExercise = {
       id: newExerciseId,
-      createdDate: isNewExercise ? new Date().toISOString() : exerciseData.createdDate,
+      createdDate: isNewExercise ? new Date().toISOString() : exercise.createdDate,
       modifiedDate: new Date().toISOString(),
-      name: exerciseData.name,
-      muscleGroup: exerciseData.muscleGroup
+      ...exercise,
+      history: newHistory
     };
-
-    const newHistoryEntry = {
-      date: new Date().toISOString(),
-      data: exerciseHistoryEntryData
-    };
-
-    const isHistoryEntryDataChanged = !_isEqual(newHistoryEntry.data, exerciseHistoryLastEntry.data);
-    if (isHistoryEntryDataChanged) {
-      addNewExerciseHistoryEntry(exerciseId, newHistoryEntry);
-    }
 
     let saveExercisePromise;
     if (isNewExercise) {
-      saveExercisePromise = addNewExerciseData(newExerciseData);
+      saveExercisePromise = addNewExercise(newExercise);
     } else {
-      saveExercisePromise = updateExerciseData(exerciseId, newExerciseData);
+      saveExercisePromise = updateExercise(exerciseId, newExercise);
     }
 
     saveExercisePromise
-      .then(() => isHistoryEntryDataChanged && addNewExerciseHistoryEntry(newExerciseId, newHistoryEntry))
       .catch(err => {
         console.error("Error al guardar el ejercicio: ", err);
         showErrorToast("Error al guardar el ejercicio");
       })
       .then(() => {
         showSuccessToast("Ejercicio guardado correctamente");
-        ionRouter.push(getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS));
+        ionRouter.push(getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS), "back", "pop");
       });
   }
 
@@ -156,7 +254,7 @@ const EditarEjercicio = props => {
 
   function handleDeleteConfirmationClick() {
     confirmationModalRef.current.dismiss();
-    deleteExerciseData(exerciseId)
+    deleteExercise(exerciseId)
       .then(() => {
         showSuccessToast("Ejercicio eliminado correctamente");
         ionRouter.push(getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS));
@@ -201,53 +299,44 @@ const EditarEjercicio = props => {
             inputType={INPUT_TYPES.TEXT}
             label="Nombre"
             onIonInput={handleNameChange}
-            value={exerciseData.name}
+            value={exercise?.[EXERCISES.FIELDS.NAME]}
           />
           <IconSelector
             label="Grupo muscular"
             onChange={handleMuscleGroupChange}
             options={muscleGroupOptions}
-            value={exerciseData.muscleGroup}
+            value={exercise?.[EXERCISES.FIELDS.MUSCLE_GROUP]}
+          />
+          <Biselect
+            label={EXERCISES.FIELDS_LABELS[EXERCISES.FIELDS.LATERALITY]}
+            onChange={handleLateralityChange}
+            options={[
+              {
+                value: EXERCISES.LATERALITIES.UNILATERAL,
+                label: EXERCISES.LATERALITIES_LABELS[EXERCISES.LATERALITIES.UNILATERAL]
+              },
+              {
+                value: EXERCISES.LATERALITIES.BILATERAL,
+                label: EXERCISES.LATERALITIES_LABELS[EXERCISES.LATERALITIES.BILATERAL]
+              }
+            ]}
+            value={exercise?.[EXERCISES.FIELDS.LATERALITY]}
           />
 
           <div className="la-exercise-data">
-            <div className="la-exercise-data-label">
-              {EXERCISES.EXERCISE_MODES_LABELS[EXERCISES.EXERCISE_MODES.HIPERTROFIA]}
-            </div>
+            <div className="la-exercise-data-label">{EXERCISES.MODES_LABELS[EXERCISES.MODES.HIPERTROFIA]}</div>
             <div className="la-exercise-data-fields">
               <FormInput
                 inputType={INPUT_TYPES.TEXT}
-                label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
+                label={EXERCISES.FIELDS_LABELS[EXERCISES.FIELDS.WEIGHT]}
                 onIonInput={ev =>
-                  handleDataFieldChange(
-                    `${EXERCISES.EXERCISE_MODES.HIPERTROFIA}.${EXERCISES.EXERCISE_FIELDS.WEIGHT}`,
-                    Number(ev.target.value)
-                  )
+                  handleHistoryPointChange(EXERCISES.MODES.HIPERTROFIA, EXERCISES.FIELDS.WEIGHT, ev.target.value)
                 }
                 placeholder="0"
                 type="number"
-                units={EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
-                value={hipertrofiaData?.[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
-              />
-              <Biselect
-                label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.LATERALITY]}
-                onChange={v =>
-                  handleDataFieldChange(
-                    `${EXERCISES.EXERCISE_MODES.HIPERTROFIA}.${EXERCISES.EXERCISE_FIELDS.LATERALITY}`,
-                    v
-                  )
-                }
-                options={[
-                  {
-                    value: EXERCISES.EXERCISE_LATERALITY.UNILATERAL,
-                    label: EXERCISES.EXERCISE_LATERALITY_LABELS[EXERCISES.EXERCISE_LATERALITY.UNILATERAL]
-                  },
-                  {
-                    value: EXERCISES.EXERCISE_LATERALITY.BILATERAL,
-                    label: EXERCISES.EXERCISE_LATERALITY_LABELS[EXERCISES.EXERCISE_LATERALITY.BILATERAL]
-                  }
-                ]}
-                value={hipertrofiaData?.[EXERCISES.EXERCISE_FIELDS.LATERALITY]}
+                units={EXERCISES.FIELDS_UNITS[EXERCISES.FIELDS.WEIGHT]}
+                value={hipertrofiaHistoryPoint?.[EXERCISES.FIELDS.WEIGHT]}
+                wrapperClassName="w-100"
               />
             </div>
             <hr className="la-hr mt-2" />
@@ -258,65 +347,51 @@ const EditarEjercicio = props => {
                 </IonItem>
                 <div className="mt-1 la-grid-2" slot="content">
                   <ParamField
-                    data={hipertrofiaData}
-                    field={EXERCISES.EXERCISE_FIELDS.REPETITIONS}
-                    mode={EXERCISES.EXERCISE_MODES.HIPERTROFIA}
-                    onChange={handleDataFieldChange}
+                    data={hipertrofiaConfiguration}
+                    defaultValues={defaultValues}
+                    field={EXERCISES.FIELDS.REPETITIONS}
+                    mode={EXERCISES.MODES.HIPERTROFIA}
+                    onChange={handleConfigurationParamChange}
                   />
                   <ParamField
-                    data={hipertrofiaData}
-                    field={EXERCISES.EXERCISE_FIELDS.SERIES_TIME}
-                    mode={EXERCISES.EXERCISE_MODES.HIPERTROFIA}
-                    onChange={handleDataFieldChange}
+                    data={hipertrofiaConfiguration}
+                    defaultValues={defaultValues}
+                    field={EXERCISES.FIELDS.NUMBER_OF_SETS}
+                    mode={EXERCISES.MODES.HIPERTROFIA}
+                    onChange={handleConfigurationParamChange}
                   />
                   <ParamField
-                    data={hipertrofiaData}
-                    field={EXERCISES.EXERCISE_FIELDS.REST}
-                    mode={EXERCISES.EXERCISE_MODES.HIPERTROFIA}
-                    onChange={handleDataFieldChange}
+                    data={hipertrofiaConfiguration}
+                    defaultValues={defaultValues}
+                    field={EXERCISES.FIELDS.SET_TIME}
+                    mode={EXERCISES.MODES.HIPERTROFIA}
+                    onChange={handleConfigurationParamChange}
+                  />
+                  <ParamField
+                    data={hipertrofiaConfiguration}
+                    defaultValues={defaultValues}
+                    field={EXERCISES.FIELDS.REST_TIME}
+                    mode={EXERCISES.MODES.HIPERTROFIA}
+                    onChange={handleConfigurationParamChange}
                   />
                 </div>
               </IonAccordion>
             </IonAccordionGroup>
           </div>
           <div className="la-exercise-data">
-            <div className="la-exercise-data-label">
-              {EXERCISES.EXERCISE_MODES_LABELS[EXERCISES.EXERCISE_MODES.TONIFICACION]}
-            </div>
+            <div className="la-exercise-data-label">{EXERCISES.MODES_LABELS[EXERCISES.MODES.TONIFICACION]}</div>
             <div className="la-exercise-data-fields">
               <FormInput
                 inputType={INPUT_TYPES.TEXT}
-                label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
+                label={EXERCISES.FIELDS_LABELS[EXERCISES.FIELDS.WEIGHT]}
                 onIonInput={ev =>
-                  handleDataFieldChange(
-                    `${EXERCISES.EXERCISE_MODES.TONIFICACION}.${EXERCISES.EXERCISE_FIELDS.WEIGHT}`,
-                    Number(ev.target.value)
-                  )
+                  handleHistoryPointChange(EXERCISES.MODES.TONIFICACION, EXERCISES.FIELDS.WEIGHT, ev.target.value)
                 }
                 placeholder="0"
                 type="number"
-                units={EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
-                value={tonificacionData?.[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
-              />
-              <Biselect
-                label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.LATERALITY]}
-                onChange={v =>
-                  handleDataFieldChange(
-                    `${EXERCISES.EXERCISE_MODES.TONIFICACION}.${EXERCISES.EXERCISE_FIELDS.LATERALITY}`,
-                    v
-                  )
-                }
-                options={[
-                  {
-                    value: EXERCISES.EXERCISE_LATERALITY.UNILATERAL,
-                    label: EXERCISES.EXERCISE_LATERALITY_LABELS[EXERCISES.EXERCISE_LATERALITY.UNILATERAL]
-                  },
-                  {
-                    value: EXERCISES.EXERCISE_LATERALITY.BILATERAL,
-                    label: EXERCISES.EXERCISE_LATERALITY_LABELS[EXERCISES.EXERCISE_LATERALITY.BILATERAL]
-                  }
-                ]}
-                value={tonificacionData?.[EXERCISES.EXERCISE_FIELDS.LATERALITY]}
+                units={EXERCISES.FIELDS_UNITS[EXERCISES.FIELDS.WEIGHT]}
+                value={tonificacionHistoryPoint?.[EXERCISES.FIELDS.WEIGHT]}
+                wrapperClassName="w-100"
               />
             </div>
             <hr className="la-hr mt-2" />
@@ -327,22 +402,32 @@ const EditarEjercicio = props => {
                 </IonItem>
                 <div className="mt-1 la-grid-2" slot="content">
                   <ParamField
-                    data={tonificacionData}
-                    field={EXERCISES.EXERCISE_FIELDS.REPETITIONS}
-                    mode={EXERCISES.EXERCISE_MODES.TONIFICACION}
-                    onChange={handleDataFieldChange}
+                    data={tonificacionConfiguration}
+                    defaultValues={defaultValues}
+                    field={EXERCISES.FIELDS.REPETITIONS}
+                    mode={EXERCISES.MODES.TONIFICACION}
+                    onChange={handleConfigurationParamChange}
                   />
                   <ParamField
-                    data={tonificacionData}
-                    field={EXERCISES.EXERCISE_FIELDS.SERIES_TIME}
-                    mode={EXERCISES.EXERCISE_MODES.TONIFICACION}
-                    onChange={handleDataFieldChange}
+                    data={tonificacionConfiguration}
+                    defaultValues={defaultValues}
+                    field={EXERCISES.FIELDS.NUMBER_OF_SETS}
+                    mode={EXERCISES.MODES.TONIFICACION}
+                    onChange={handleConfigurationParamChange}
                   />
                   <ParamField
-                    data={tonificacionData}
-                    field={EXERCISES.EXERCISE_FIELDS.REST}
-                    mode={EXERCISES.EXERCISE_MODES.TONIFICACION}
-                    onChange={handleDataFieldChange}
+                    data={tonificacionConfiguration}
+                    defaultValues={defaultValues}
+                    field={EXERCISES.FIELDS.SET_TIME}
+                    mode={EXERCISES.MODES.TONIFICACION}
+                    onChange={handleConfigurationParamChange}
+                  />
+                  <ParamField
+                    data={tonificacionConfiguration}
+                    defaultValues={defaultValues}
+                    field={EXERCISES.FIELDS.REST_TIME}
+                    mode={EXERCISES.MODES.TONIFICACION}
+                    onChange={handleConfigurationParamChange}
                   />
                 </div>
               </IonAccordion>

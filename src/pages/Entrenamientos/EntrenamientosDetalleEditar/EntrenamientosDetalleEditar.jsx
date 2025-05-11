@@ -1,16 +1,13 @@
 import { IonButton, IonContent, IonText, useIonRouter, useIonViewWillEnter } from "@ionic/react";
 import PropTypes from "prop-types";
 import { useState } from "react";
-import { generatePath } from "react-router";
 
 import { EXERCISES, ROUTER } from "app_constants";
-import Biselect from "components/Biselect";
-import FormInput, { INPUT_TYPES } from "components/FormInput";
 import MuscleGroupIcon from "components/MuscleGroupIcon/MuscleGroupIcon";
 import PageTitle from "components/PageTitle";
 import PageWithHeader from "components/PageWithHeader";
-import { getExerciseData, getWorkoutHistory, updateWorkoutHistoryEntry } from "utils/filesystem";
-import { getPageUrl } from "utils/router";
+import ParamField from "components/ParamField";
+import { getExercise, getWorkoutHistory, updateWorkoutHistoryEntry } from "utils/filesystem";
 import { useToast } from "utils/toasts";
 
 const EntrenamientosDetalleEditar = props => {
@@ -37,19 +34,19 @@ const EntrenamientosDetalleEditar = props => {
         return Promise.all([
           data,
           ...data.exercises.map(exercise => {
-            return getExerciseData(exercise.id);
+            return getExercise(exercise.id);
           })
         ]);
       })
       .then(response => {
-        const [thisWorkout, ...exercisesData] = response;
+        const [thisWorkout, ...exercises] = response;
 
         const exercisesComplete = thisWorkout.exercises.map(exercise => {
-          const exerciseData = exercisesData.find(item => item.id === exercise.id);
+          const thisExercise = exercises.find(item => item.id === exercise.id);
           return {
             ...exercise,
-            name: exerciseData.name,
-            muscleGroup: exerciseData.muscleGroup
+            [EXERCISES.FIELDS.NAME]: thisExercise[EXERCISES.FIELDS.NAME],
+            [EXERCISES.FIELDS.MUSCLE_GROUP]: thisExercise[EXERCISES.FIELDS.MUSCLE_GROUP]
           };
         });
 
@@ -79,15 +76,7 @@ const EntrenamientosDetalleEditar = props => {
   }
 
   function handleSaveClick() {
-    const cleanedWorkoutData = {
-      ...workoutData,
-      exercises: workoutData.exercises.map(exercise => {
-        const { name, muscleGroup, ...rest } = exercise;
-        return rest;
-      })
-    };
-
-    updateWorkoutHistoryEntry(workoutId, cleanedWorkoutData)
+    updateWorkoutHistoryEntry(workoutId, workoutData)
       .then(() => {
         showSuccessToast("Entrenamiento editado correctamente");
         ionRouter.goBack();
@@ -109,69 +98,42 @@ const EntrenamientosDetalleEditar = props => {
         <div className="la-workout-exercise-list">
           {workoutData?.exercises?.map(exercise => {
             const originalExerciseData = originalWorkoutData.exercises.find(item => item.id === exercise.id);
-            const originalWeight = originalExerciseData?.[EXERCISES.EXERCISE_FIELDS.WEIGHT];
-            const originalRepetitions = originalExerciseData?.[EXERCISES.EXERCISE_FIELDS.REPETITIONS];
-            const originalNumberOfSeriesCompleted = originalExerciseData?.numberOfSeriesCompleted;
-            const originalMode = originalExerciseData?.mode;
+            const originalWeight = originalExerciseData?.[EXERCISES.FIELDS.WEIGHT];
+            const originalRepetitions = originalExerciseData?.[EXERCISES.FIELDS.REPETITIONS];
+            const originalNumberOfSeriesCompleted = originalExerciseData?.[EXERCISES.FIELDS.COMPLETED_SETS];
 
             return (
               <div key={exercise.id} className="la-workout-exercise-item">
                 <div className="la-workout-exercise-item-header">
-                  <MuscleGroupIcon muscleGroup={exercise.muscleGroup} />
-                  <IonText>{exercise.name}</IonText>
+                  <MuscleGroupIcon muscleGroup={exercise[EXERCISES.FIELDS.MUSCLE_GROUP]} />
+                  <IonText>{exercise[EXERCISES.FIELDS.NAME]}</IonText>
                 </div>
                 <div className="la-workout-exercise-item-content la-form">
-                  <FormInput
-                    className={originalWeight !== exercise[EXERCISES.EXERCISE_FIELDS.WEIGHT] ? "la-changed" : ""}
-                    inputType={INPUT_TYPES.TEXT}
-                    label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
-                    onIonInput={ev =>
-                      handleInputChange(exercise.id, EXERCISES.EXERCISE_FIELDS.WEIGHT, Number(ev.target.value))
-                    }
-                    type="number"
-                    units={EXERCISES.EXERCISE_FIELDS_UNITS[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
-                    value={exercise[EXERCISES.EXERCISE_FIELDS.WEIGHT]}
+                  <ParamField
+                    className={originalWeight !== exercise[EXERCISES.FIELDS.WEIGHT] ? "la-changed" : ""}
+                    data={exercise}
+                    field={EXERCISES.FIELDS.WEIGHT}
+                    mode={exercise.mode}
+                    onChange={(mode, field, value) => handleInputChange(exercise.id, field, value)}
                     wrapperClassName="la-flex-evenly"
                   />
-                  <FormInput
+                  <ParamField
+                    className={originalRepetitions !== exercise[EXERCISES.FIELDS.REPETITIONS] ? "la-changed" : ""}
+                    data={exercise}
+                    field={EXERCISES.FIELDS.REPETITIONS}
+                    mode={exercise.mode}
+                    onChange={(mode, field, value) => handleInputChange(exercise.id, field, value)}
+                    wrapperClassName="la-flex-evenly"
+                  />
+                  <ParamField
                     className={
-                      originalRepetitions !== exercise[EXERCISES.EXERCISE_FIELDS.REPETITIONS] ? "la-changed" : ""
+                      originalNumberOfSeriesCompleted !== exercise[EXERCISES.FIELDS.COMPLETED_SETS] ? "la-changed" : ""
                     }
-                    inputType={INPUT_TYPES.TEXT}
-                    label={EXERCISES.EXERCISE_FIELDS_LABELS[EXERCISES.EXERCISE_FIELDS.REPETITIONS]}
-                    onIonInput={ev =>
-                      handleInputChange(exercise.id, EXERCISES.EXERCISE_FIELDS.REPETITIONS, Number(ev.target.value))
-                    }
-                    type="number"
-                    value={exercise[EXERCISES.EXERCISE_FIELDS.REPETITIONS]}
+                    data={exercise}
+                    field={EXERCISES.FIELDS.COMPLETED_SETS}
+                    mode={exercise.mode}
+                    onChange={(mode, field, value) => handleInputChange(exercise.id, field, value)}
                     wrapperClassName="la-flex-evenly"
-                  />
-                  <FormInput
-                    className={originalNumberOfSeriesCompleted !== exercise.numberOfSeriesCompleted ? "la-changed" : ""}
-                    inputType={INPUT_TYPES.TEXT}
-                    label="Series"
-                    onIonInput={ev =>
-                      handleInputChange(exercise.id, "numberOfSeriesCompleted", Number(ev.target.value))
-                    }
-                    type="number"
-                    value={exercise.numberOfSeriesCompleted}
-                    wrapperClassName="la-flex-evenly"
-                  />
-                  <Biselect
-                    className={originalMode !== exercise.mode ? "la-changed" : ""}
-                    label="Modo"
-                    onChange={value => handleInputChange(exercise.id, "mode", value)}
-                    options={[
-                      {
-                        label: EXERCISES.EXERCISE_MODES_LABELS[EXERCISES.EXERCISE_MODES.HIPERTROFIA],
-                        value: EXERCISES.EXERCISE_MODES.HIPERTROFIA
-                      },
-                      {
-                        label: EXERCISES.EXERCISE_MODES_LABELS[EXERCISES.EXERCISE_MODES.TONIFICACION],
-                        value: EXERCISES.EXERCISE_MODES.TONIFICACION
-                      }
-                    ]}
-                    value={exercise.mode}
                   />
                 </div>
               </div>

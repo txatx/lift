@@ -4,47 +4,29 @@ import PropTypes from "prop-types";
 
 import { EXERCISES } from "app_constants";
 import { getHighchartsOptions } from "utils/charts";
+import { getExercisePointsByMode } from "utils/exerciseStats";
 
 const ProgressGraph = props => {
   const { exerciseHistory = [] } = props;
 
-  const [hipertrofiaPoints, tonificacionPoints] = exerciseHistory
-    .sort((a, b) => (new Date(a.date) > new Date(b.date) ? -1 : 1))
-    .filter((entry, index, array) => {
-      const formattedDate = new Date(entry.date).toISOString().split("T")[0];
-      const isDuplicate =
-        array.findIndex(e => new Date(e.date).toISOString().split("T")[0] === formattedDate) !== index;
-      return !isDuplicate;
-    })
-    .sort((a, b) => (new Date(a.date) < new Date(b.date) ? -1 : 1))
-    .reduce(
-      (acc, entry) => {
-        const { date, data } = entry;
-        const formattedDate = new Date(date).toISOString().split("T")[0];
-
-        const lastHipertrofiaPoint = acc[0].at(-1);
-        const lastTonificacionPoint = acc[1].at(-1);
-
-        const hipertrofiaWeight = data[EXERCISES.EXERCISE_MODES.HIPERTROFIA]?.[EXERCISES.EXERCISE_FIELDS.WEIGHT] ?? 0;
-        const tonificacionWeight = data[EXERCISES.EXERCISE_MODES.TONIFICACION]?.[EXERCISES.EXERCISE_FIELDS.WEIGHT] ?? 0;
-
-        const isHipertrofiaPointValid = hipertrofiaWeight > 0 && lastHipertrofiaPoint?.y !== hipertrofiaWeight;
-
-        const isTonificacionPointValid = tonificacionWeight > 0 && lastTonificacionPoint?.y !== tonificacionWeight;
-
-        return [
-          [...acc.at(0), ...isHipertrofiaPointValid ? [{ x: formattedDate, y: hipertrofiaWeight }] : []],
-          [...acc.at(1), ...isTonificacionPointValid ? [{ x: formattedDate, y: tonificacionWeight }] : []]
-        ];
-      },
-      [[], []]
-    );
+  const hipertrofiaPoints = getExercisePointsByMode(exerciseHistory, EXERCISES.MODES.HIPERTROFIA)?.map(point => {
+    return {
+      x: point.date,
+      y: Number(point[EXERCISES.FIELDS.WEIGHT])
+    };
+  });
+  const tonificacionPoints = getExercisePointsByMode(exerciseHistory, EXERCISES.MODES.TONIFICACION)?.map(point => {
+    return {
+      x: point.date,
+      y: Number(point[EXERCISES.FIELDS.WEIGHT])
+    };
+  });
 
   const series = [
     ...hipertrofiaPoints.length > 0
       ? [
         {
-          name: EXERCISES.EXERCISE_MODES_LABELS[EXERCISES.EXERCISE_MODES.HIPERTROFIA],
+          name: EXERCISES.MODES_LABELS[EXERCISES.MODES.HIPERTROFIA],
           data: hipertrofiaPoints
         }
       ]
@@ -53,7 +35,7 @@ const ProgressGraph = props => {
     ...tonificacionPoints.length > 0
       ? [
         {
-          name: EXERCISES.EXERCISE_MODES_LABELS[EXERCISES.EXERCISE_MODES.TONIFICACION],
+          name: EXERCISES.MODES_LABELS[EXERCISES.MODES.TONIFICACION],
           data: tonificacionPoints
         }
       ]

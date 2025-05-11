@@ -31,11 +31,10 @@ export function getWorkoutTotalWeightByExerciseId(workout, exerciseId) {
   const exercise = workout?.exercises?.find(ex => ex.id === exerciseId);
   if (!exercise) return 0;
 
-  const weight = exercise[EXERCISES.EXERCISE_FIELDS.WEIGHT] || 0;
-  const repetitions = exercise[EXERCISES.EXERCISE_FIELDS.REPETITIONS] || 0;
-  const repetitionMultiplier =
-    exercise[EXERCISES.EXERCISE_FIELDS.LATERALITY] === EXERCISES.EXERCISE_LATERALITY.UNILATERAL ? 2 : 1;
-  const series = exercise.numberOfSeriesCompleted || 0;
+  const weight = exercise[EXERCISES.FIELDS.WEIGHT] || 0;
+  const repetitions = exercise[EXERCISES.FIELDS.REPETITIONS] || 0;
+  const repetitionMultiplier = exercise[EXERCISES.FIELDS.LATERALITY] === EXERCISES.LATERALITIES.UNILATERAL ? 2 : 1;
+  const series = exercise[EXERCISES.FIELDS.COMPLETED_SETS] || 0;
   const weightPerExercise = weight * repetitions * repetitionMultiplier * series;
 
   return weightPerExercise;
