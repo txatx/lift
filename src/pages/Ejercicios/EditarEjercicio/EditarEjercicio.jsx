@@ -1,4 +1,3 @@
-import { faTrash } from "@fortawesome/free-solid-svg-icons";
 import {
   IonAccordion,
   IonAccordionGroup,
@@ -11,19 +10,18 @@ import {
 } from "@ionic/react";
 import _isEmpty from "lodash/isEmpty";
 import PropTypes from "prop-types";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 
 import { EXERCISES, ROUTER } from "app_constants";
 import { DYNAMIC_PARAMETERS } from "app_constants/router";
 import Biselect from "components/Biselect";
-import ConfirmationModal from "components/ConfirmationModal";
 import FormInput, { INPUT_TYPES } from "components/FormInput";
 import IconSelector from "components/IconSelector";
 import PageWithHeader from "components/PageWithHeader";
 import ParamField from "components/ParamField";
 import { getLastExerciseHistoryPointByMode } from "utils/exerciseStats";
-import { addNewExercise, deleteExercise, getExercise, getGeneralConfiguration, updateExercise } from "utils/filesystem";
+import { addNewExercise, getExercise, getGeneralConfiguration, updateExercise } from "utils/filesystem";
 import { getDefaultValue } from "utils/generalConfiguration";
 import { getPageUrl } from "utils/router";
 import { useToast } from "utils/toasts";
@@ -36,7 +34,6 @@ const EditarEjercicio = props => {
   const [defaultValues, setDefaultValues] = useState({});
   const [hipertrofiaHistoryPoint, setHipertrofiaHistoryPoint] = useState({});
   const [tonificacionHistoryPoint, setTonificacionHistoryPoint] = useState({});
-  const confirmationModalRef = useRef(null);
 
   const exerciseId = match.params[DYNAMIC_PARAMETERS.ID_EJERCICIO];
   const isNewExercise = exerciseId === "new";
@@ -248,50 +245,8 @@ const EditarEjercicio = props => {
       });
   }
 
-  function handleDeleteClick() {
-    confirmationModalRef.current.present();
-  }
-
-  function handleDeleteConfirmationClick() {
-    confirmationModalRef.current.dismiss();
-    deleteExercise(exerciseId)
-      .then(() => {
-        showSuccessToast("Ejercicio eliminado correctamente");
-        ionRouter.push(getPageUrl(ROUTER.TABS.EJERCICIOS, ROUTER.PAGES_IDS.EJERCICIOS));
-      })
-      .catch(err => {
-        console.error("Error deleting exercise data: ", err);
-        showErrorToast("Error deleting exercise data");
-      });
-  }
-
-  const menuOptions = isNewExercise
-    ? []
-    : [
-      {
-        label: "Eliminar ejercicio",
-        icon: faTrash,
-        color: "danger",
-        onClick: handleDeleteClick
-      }
-    ];
-
-  const confirmationModalOptions = [
-    {
-      label: "Cancelar",
-      onClick: () => {
-        confirmationModalRef.current.dismiss();
-      }
-    },
-    {
-      label: "Eliminar",
-      color: "danger",
-      onClick: handleDeleteConfirmationClick
-    }
-  ];
-
   return (
-    <PageWithHeader options={menuOptions}>
+    <PageWithHeader>
       <IonContent className="ion-padding">
         <h1>{isNewExercise ? "Nuevo ejercicio" : "Editar ejercicio"}</h1>
         <div className="la-form">
@@ -438,11 +393,6 @@ const EditarEjercicio = props => {
           Guardar
         </IonButton>
       </IonContent>
-      <ConfirmationModal
-        ref={confirmationModalRef}
-        options={confirmationModalOptions}
-        title="¿Estás seguro de eliminar el ejercicio?"
-      />
     </PageWithHeader>
   );
 };

@@ -47,6 +47,12 @@ export default [
         date: "2025-04-21T10:46:41.511Z",
         mode: "HIPERTROFIA",
         WEIGHT: "60"
+      },
+      {
+        id: "656a8a62-7113-4ba6-8a2f-a8c418e7c094",
+        date: "2025-05-16T22:00:00.000Z",
+        mode: "HIPERTROFIA",
+        WEIGHT: "65"
       }
     ]
   },

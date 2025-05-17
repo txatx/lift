@@ -73,33 +73,36 @@ export function getLastExerciseHistoryPoint(exerciseId) {
 }
 
 export function addExerciseHistoryPoint(exerciseId, historyPoint) {
-  const exercise = getExercise(exerciseId);
-  const updatedExercise = {
-    ...exercise,
-    history: [...exercise.history, historyPoint]
-  };
-  return updateExercise(exerciseId, updatedExercise);
+  return getExercise(exerciseId).then(exercise => {
+    const updatedExercise = {
+      ...exercise,
+      history: [...exercise.history, historyPoint]
+    };
+    return updateExercise(exerciseId, updatedExercise);
+  });
 }
 
 export function updateExerciseHistoryPoint(exerciseId, historyPointId, updatedHistoryPoint) {
-  const exercise = getExercise(exerciseId);
-  const updatedExercise = {
-    ...exercise,
-    history: exercise.history.map(item => {
-      if (item.id === historyPointId) {
-        return { ...item, ...updatedHistoryPoint };
-      }
-      return item;
-    })
-  };
-  return updateExercise(exerciseId, updatedExercise);
+  return getExercise(exerciseId).then(exercise => {
+    const updatedExercise = {
+      ...exercise,
+      history: exercise.history.map(item => {
+        if (item.id === historyPointId) {
+          return { ...item, ...updatedHistoryPoint };
+        }
+        return item;
+      })
+    };
+    return updateExercise(exerciseId, updatedExercise);
+  });
 }
 
 export function deleteExerciseHistoryPoint(exerciseId, historyPointId) {
-  const exercise = getExercise(exerciseId);
-  const updatedExercise = {
-    ...exercise,
-    history: exercise.history.filter(item => item.id !== historyPointId)
-  };
-  return updateExercise(exerciseId, updatedExercise);
+  return getExercise(exerciseId).then(exercise => {
+    const updatedExercise = {
+      ...exercise,
+      history: exercise.history.filter(item => item.id !== historyPointId)
+    };
+    return updateExercise(exerciseId, updatedExercise);
+  });
 }
