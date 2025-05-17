@@ -57,6 +57,7 @@ import "styles/components/la-info-box.css";
 import "styles/components/la-item.css";
 import "styles/components/la-link.css";
 import "styles/components/la-month-year-picker.css";
+import "styles/components/la-muscle-group-selector.css";
 import "styles/components/la-navigation-box.css";
 import "styles/components/la-navigation-list.css";
 import "styles/components/la-option-menu.css";

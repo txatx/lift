@@ -175,7 +175,7 @@ const Entrenamientos = props => {
       return {
         id: exercise.id,
         label: exercise[EXERCISES.FIELDS.NAME],
-        muscleGroup: exercise[EXERCISES.FIELDS.MUSCLE_GROUP]
+        [EXERCISES.FIELDS.MUSCLE_GROUP]: exercise[EXERCISES.FIELDS.MUSCLE_GROUP]
       };
     })
     .filter(exercise => {

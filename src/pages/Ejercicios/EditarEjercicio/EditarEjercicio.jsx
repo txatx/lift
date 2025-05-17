@@ -17,7 +17,7 @@ import { EXERCISES, ROUTER } from "app_constants";
 import { DYNAMIC_PARAMETERS } from "app_constants/router";
 import Biselect from "components/Biselect";
 import FormInput, { INPUT_TYPES } from "components/FormInput";
-import IconSelector from "components/IconSelector";
+import MuscleGroupSelector from "components/MuscleGroupSelector";
 import PageWithHeader from "components/PageWithHeader";
 import ParamField from "components/ParamField";
 import { getLastExerciseHistoryPointByMode } from "utils/exerciseStats";
@@ -40,11 +40,6 @@ const EditarEjercicio = props => {
 
   const hipertrofiaConfiguration = exercise?.configuration?.[EXERCISES.MODES.HIPERTROFIA] || {};
   const tonificacionConfiguration = exercise?.configuration?.[EXERCISES.MODES.TONIFICACION] || {};
-
-  const muscleGroupOptions = Object.keys(EXERCISES.MUSCLE_GROUPS).map(key => ({
-    id: EXERCISES.MUSCLE_GROUPS[key],
-    icon: EXERCISES.MUSCLE_GROUPS_ICON_PATHS[EXERCISES.MUSCLE_GROUPS[key]]
-  }));
 
   useIonViewWillEnter(() => {
     fetchData();
@@ -123,10 +118,10 @@ const EditarEjercicio = props => {
     }));
   }
 
-  function handleMuscleGroupChange(option) {
+  function handleMuscleGroupChange(value) {
     setExercise(prevData => ({
       ...prevData,
-      [EXERCISES.FIELDS.MUSCLE_GROUP]: option.id
+      [EXERCISES.FIELDS.MUSCLE_GROUP]: value
     }));
   }
 
@@ -256,10 +251,9 @@ const EditarEjercicio = props => {
             onIonInput={handleNameChange}
             value={exercise?.[EXERCISES.FIELDS.NAME]}
           />
-          <IconSelector
+          <MuscleGroupSelector
             label="Grupo muscular"
             onChange={handleMuscleGroupChange}
-            options={muscleGroupOptions}
             value={exercise?.[EXERCISES.FIELDS.MUSCLE_GROUP]}
           />
           <Biselect

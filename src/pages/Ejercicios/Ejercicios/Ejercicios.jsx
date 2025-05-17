@@ -3,11 +3,12 @@ import PropTypes from "prop-types";
 import React, { useEffect, useState } from "react";
 import { generatePath } from "react-router";
 
-import { ROUTER } from "app_constants";
+import { EXERCISES, ROUTER } from "app_constants";
 import { DYNAMIC_PARAMETERS } from "app_constants/router";
 import ExerciseOverviewBox from "components/Boxes/ExerciseOverviewBox";
 import PageTitle from "components/PageTitle";
 import PageWithHeader from "components/PageWithHeader";
+import SectionTitle from "components/SectionTitle";
 import Tabs from "components/Tabs";
 import { getAllExercises, getGeneralConfiguration } from "utils/filesystem";
 import { getPageUrl } from "utils/router";
@@ -44,8 +45,28 @@ const Ejercicios = props => {
   }
 
   function renderExercises() {
-    return allExercises.map(exercise => {
-      return <ExerciseOverviewBox key={exercise.id} exercise={exercise} generalConfiguration={generalConfiguration} />;
+    return Object.values(EXERCISES.MUSCLE_GROUP_CATEGORIES).map(category => {
+      const exercisesInCategory = allExercises
+        .filter(exercise => {
+          return Object.values(EXERCISES.MUSCLE_GROUP_CATEGORIES_VALUES[category]).includes(
+            exercise[EXERCISES.FIELDS.MUSCLE_GROUP]
+          );
+        })
+        .sort((exerciseA, exerciseB) => {
+          return (
+            EXERCISES.MUSCLE_GROUP_CATEGORIES_VALUES[category].indexOf(exerciseA[EXERCISES.FIELDS.MUSCLE_GROUP]) -
+            EXERCISES.MUSCLE_GROUP_CATEGORIES_VALUES[category].indexOf(exerciseB[EXERCISES.FIELDS.MUSCLE_GROUP])
+          );
+        });
+
+      return (
+        <React.Fragment key={category}>
+          <SectionTitle label={EXERCISES.MUSCLE_GROUP_CATEGORIES_LABELS[category]} />
+          {exercisesInCategory.map(exercise => (
+            <ExerciseOverviewBox key={exercise.id} exercise={exercise} generalConfiguration={generalConfiguration} />
+          ))}
+        </React.Fragment>
+      );
     });
   }
 
