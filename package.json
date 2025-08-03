@@ -25,6 +25,7 @@
     "@reduxjs/toolkit": "^2.2.1",
     "@types/react-router": "^5.1.20",
     "@types/react-router-dom": "^5.3.3",
+    "capacitor-health-connect": "file:capacitor-health-connect",
     "highcharts": "^12.1.2",
     "highcharts-react-official": "^3.2.1",
     "howler": "^2.2.4",

@@ -1,0 +1,18 @@
+{
+  "name": "capacitor-health-connect",
+  "version": "0.0.1",
+  "main": "plugin.js",
+  "files": [
+    "plugin.js",
+    "android/"
+  ],
+  "type": "module",
+  "capacitor": {
+    "android": {
+      "src": "android"
+    }
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.2.1"
+  }
+}
