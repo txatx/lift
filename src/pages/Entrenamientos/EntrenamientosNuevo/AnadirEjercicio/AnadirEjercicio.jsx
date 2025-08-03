@@ -1,3 +1,5 @@
+import { faLock } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { IonButton } from "@ionic/react";
 import PropTypes from "prop-types";
 import React, { useEffect, useState } from "react";
@@ -13,7 +15,7 @@ import ExerciseSelector from "./ExerciseSelector/ExerciseSelector";
 import ModeSelector from "./ModeSelector";
 
 const Entrenamientos = props => {
-  const { newWorkoutState, updateNewWorkoutState } = props;
+  const { newWorkoutState, updateNewWorkoutState, setIsGlobalScreenLocked } = props;
   const { showErrorToast } = useToast();
   const [workoutData, setWorkoutData] = useState(null);
   const [exercises, setExercises] = useState([]);
@@ -101,6 +103,10 @@ const Entrenamientos = props => {
   function handleSelectionCancelClick() {
     setSelectedExerciseId(null);
     setSelectedMode(null);
+  }
+
+  function handleLockScreenClick() {
+    setIsGlobalScreenLocked(true);
   }
 
   function handleModeSelected(mode) {
@@ -212,7 +218,12 @@ const Entrenamientos = props => {
             onStart={handleExerciseStart}
             startTime={selectedExerciseStartTime}
           />
-          {!isExerciseStarted && (
+          {isExerciseStarted ? (
+            <IonButton className="la-btn" color="white" fill="clear" onClick={handleLockScreenClick}>
+              <FontAwesomeIcon className="mr-2" icon={faLock} />
+              Bloquear pantalla
+            </IonButton>
+          ) : (
             <IonButton className="la-btn w-100" color="white" fill="clear" onClick={handleSelectionCancelClick}>
               Cancelar
             </IonButton>
@@ -225,6 +236,7 @@ const Entrenamientos = props => {
 
 Entrenamientos.propTypes = {
   newWorkoutState: PropTypes.object.isRequired,
+  setIsGlobalScreenLocked: PropTypes.func.isRequired,
   updateNewWorkoutState: PropTypes.func.isRequired
 };
 

@@ -1,9 +1,10 @@
 import { configureStore } from "@reduxjs/toolkit";
 
+import * as globalScreenLock from "./globalScreenLock";
 import * as newWorkout from "./newWorkout";
 import * as router from "./router";
 
-const reduxCategories = { newWorkout, router };
+const reduxCategories = { globalScreenLock, newWorkout, router };
 
 const actions = {},
   reducers = {},

@@ -9,7 +9,9 @@ const mapStateToProps = state => ({
 });
 
 const mapDispatchToProps = dispatch => ({
-  updateNewWorkoutState: payload => dispatch(actions.newWorkout.updateNewWorkoutState(payload))
+  updateNewWorkoutState: payload => dispatch(actions.newWorkout.updateNewWorkoutState(payload)),
+  setIsGlobalScreenLocked: isGlobalScreenLocked =>
+    dispatch(actions.globalScreenLock.setIsGlobalScreenLocked(isGlobalScreenLocked))
 });
 
 export default connect(mapStateToProps, mapDispatchToProps)(AnadirEjercicio);

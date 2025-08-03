@@ -8,7 +8,7 @@ import { ROUTER } from "app_constants";
 import { getPageUrl, getTabUrl } from "utils/router";
 
 const BackButton = props => {
-  const { history } = props;
+  const { history, isGlobalScreenLocked } = props;
   const lastPressedTimestamp = useRef();
   const [presentIonToast] = useIonToast();
   const ionRouter = useIonRouter();
@@ -40,7 +40,16 @@ const BackButton = props => {
     const isTabInitialPage = getIsTabInitialPage();
     const isInicioPage = getIsInicioPage();
 
-    if (isInicioPage) {
+    console.log("isGlobalScreenLocked: ", isGlobalScreenLocked);
+    if (isGlobalScreenLocked) {
+      presentIonToast({
+        cssClass: "la-toast la-toast-white",
+        message: "Desbloquea la pantalla para volver atrás.",
+        duration: 2000,
+        position: "bottom"
+      });
+      return;
+    } else if (isInicioPage) {
       const DURATION = 3000;
 
       const now = new Date().getTime();
@@ -73,7 +82,8 @@ const BackButton = props => {
 };
 
 BackButton.propTypes = {
-  history: PropTypes.object.isRequired
+  history: PropTypes.object.isRequired,
+  isGlobalScreenLocked: PropTypes.bool.isRequired
 };
 
 export default BackButton;

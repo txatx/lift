@@ -5,6 +5,7 @@ import React, { useEffect } from "react";
 import { Redirect, Route } from "react-router";
 
 import { ROUTER } from "app_constants";
+import GlobalScreenLock from "components/GlobalScreenLock";
 import ConfiguracionGeneral from "pages/ConfiguracionGeneral";
 import Debug from "pages/Debug";
 import { getNewWorkoutData } from "utils/filesystem";
@@ -54,6 +55,7 @@ const Router = props => {
           />
         ]}
       </IonRouterOutlet>
+      <GlobalScreenLock />
     </IonReactRouter>
   );
 };

@@ -1,0 +1,41 @@
+.la-global-screen-lock {
+  backdrop-filter: blur(8px);
+  background-color: rgb(0 0 0 / 0%);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  position: fixed;
+  transition: backdrop-filter 0.3s ease-in-out;
+  z-index: 9999;
+}
+
+.la-global-screen-lock .la-global-screen-lock-content {
+  align-items: center;
+  bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: absolute;
+  text-align: center;
+  width: 80%;
+}
+
+.la-global-screen-lock ion-button {
+  --size: 22px;
+  --border-radius: 50%;
+  --padding-start: calc(var(--size) + 1px);
+  --padding-end: calc(var(--size) + 1px);
+  --padding-top: var(--size);
+  --padding-bottom: var(--size);
+
+  font-size: var(--font-size-18);
+}
+
+.la-global-screen-lock.la-global-screen-lock-animation {
+  backdrop-filter: blur(0);
+}
+
+.la-global-screen-lock.la-global-screen-lock-animation .la-global-screen-lock-content {
+  bottom: -20%;
+  transition: bottom 0.3s ease-in-out;
+}
