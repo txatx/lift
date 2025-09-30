@@ -1,5 +1,4 @@
 import { IonButton, IonContent, useIonViewWillEnter } from "@ionic/react";
-import { HealthConnect } from "capacitor-health-connect";
 import PropTypes from "prop-types";
 import React, { useEffect, useState } from "react";
 import { generatePath } from "react-router";
@@ -23,7 +22,6 @@ const Ejercicios = props => {
 
   useEffect(() => {
     setCurrentPageId(ROUTER.PAGES_IDS.EJERCICIOS);
-    cosa();
   }, []);
 
   useIonViewWillEnter(() => {
@@ -44,16 +42,6 @@ const Ejercicios = props => {
         showErrorToast("Error retrieving exercise data");
         console.error("Error retrieving exercise data:", error);
       });
-  }
-
-  async function cosa() {
-    console.log("EXECUTING COSA");
-    const result = await HealthConnect.getSteps({
-      startTime: "2025-08-01T00:00:00Z",
-      endTime: "2025-08-02T00:00:00Z"
-    });
-
-    console.log(result.steps);
   }
 
   function renderExercises() {
