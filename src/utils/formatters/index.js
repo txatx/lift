@@ -39,3 +39,34 @@ export function formatWeight(weight = 0) {
     weight.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " " + EXERCISES.FIELDS_UNITS[EXERCISES.FIELDS.WEIGHT]
   );
 }
+
+export function formatSwimTime(durationInSeconds) {
+  if (durationInSeconds) {
+    const hours = Math.floor(durationInSeconds / 3600)
+      .toString()
+      .padStart(1, "0");
+    const minutes = Math.floor(durationInSeconds % 3600 / 60)
+      .toString()
+      .padStart(2, "0");
+    const seconds = Math.floor(durationInSeconds % 60)
+      .toString()
+      .padStart(2, "0");
+    return `${hours}:${minutes}:${seconds}`;
+  } else {
+    return "N/A";
+  }
+}
+
+export function formatPace(paceInSeconds) {
+  if (paceInSeconds) {
+    const minutes = Math.floor(paceInSeconds / 60)
+      .toString()
+      .padStart(1, "0");
+    const seconds = Math.floor(paceInSeconds % 60)
+      .toString()
+      .padStart(2, "0");
+    return `${minutes}:${seconds} min/100m`;
+  } else {
+    return "N/A";
+  }
+}
