@@ -95,6 +95,10 @@
   color: var(--ion-color-danger) !important;
 }
 
+.la-text-white {
+  color: var(--ion-color-white) !important;
+}
+
 /* Text Decoration */
 .la-text-underline {
   text-decoration: underline !important;

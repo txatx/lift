@@ -9,7 +9,7 @@ export function getWorkoutHistory() {
     encoding: Encoding.UTF8
   })
     .catch(err => {
-      if (err.message.includes("File does not exist")) {
+      if (err.message.includes("does not exist")) {
         writeWorkoutHistory([]);
         return { data: JSON.stringify([]) };
       } else {

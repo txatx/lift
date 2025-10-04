@@ -9,7 +9,7 @@ export function getGeneralConfiguration() {
     encoding: Encoding.UTF8
   })
     .catch(err => {
-      if (err.message.includes("File does not exist")) {
+      if (err.message.includes("does not exist")) {
         const initialConfiguration = {
           [GENERAL_CONFIGURATION.PARAMETERS.VIBRATION_ENABLED]: true,
           [GENERAL_CONFIGURATION.PARAMETERS.SOUND_ENABLED]: true,

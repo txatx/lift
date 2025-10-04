@@ -7,6 +7,7 @@ import { Redirect, Route } from "react-router";
 import { ROUTER } from "app_constants";
 import GlobalScreenLock from "components/GlobalScreenLock";
 import ConfiguracionGeneral from "pages/ConfiguracionGeneral";
+import DatosSalud from "pages/DatosSalud";
 import Debug from "pages/Debug";
 import { getNewWorkoutData } from "utils/filesystem";
 import { getPageUrl } from "utils/router";
@@ -47,6 +48,7 @@ const Router = props => {
             exact
             path={getPageUrl("", ROUTER.PAGES_IDS.CONFIGURACION_GENERAL)}
           />,
+          <Route key="datos-salud" component={DatosSalud} exact path={getPageUrl("", ROUTER.PAGES_IDS.DATOS_SALUD)} />,
           <Route
             key="redirect"
             exact

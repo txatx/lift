@@ -1,4 +1,7 @@
+import { StatusBar, Style } from "@capacitor/status-bar";
+import { EdgeToEdge } from "@capawesome/capacitor-android-edge-to-edge-support";
 import { IonApp, setupIonicReact } from "@ionic/react";
+import { useEffect } from "react";
 import { Provider } from "react-redux";
 
 import store from "ducks";
@@ -21,6 +24,7 @@ import "@ionic/react/css/flex-utils.css";
 import "@ionic/react/css/display.css";
 
 /* Swiper styles */
+// eslint-disable-next-line import/no-unresolved
 import "swiper/css";
 
 /* LagunAro Styles */
@@ -90,6 +94,15 @@ setupIonicReact({
 });
 
 const Setup = () => {
+  useEffect(() => {
+    async function initializeApp() {
+      await EdgeToEdge.setBackgroundColor({ color: "#1d2135" });
+      await StatusBar.setBackgroundColor({ color: "#1d2135" });
+      await StatusBar.setStyle({ style: Style.Default });
+    }
+    initializeApp();
+  }, []);
+
   return (
     <IonApp>
       <Provider store={store}>

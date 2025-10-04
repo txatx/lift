@@ -6,6 +6,7 @@ import PageWithHeader from "components/PageWithHeader";
 import {
   writeAllExercises,
   writeGeneralConfiguration,
+  writeHealthConnectData,
   writeNewWorkoutData,
   writeResultsHistory,
   writeWorkoutHistory
@@ -14,6 +15,7 @@ import { useToast } from "utils/toasts";
 
 import exercises from "./data/exercises";
 import generalConfiguration from "./data/generalConfiguration";
+import healthConnectData from "./data/healthConnectData";
 import newWorkout from "./data/newWorkout";
 import resultsHistory from "./data/resultsHistory";
 import workoutHistory from "./data/workoutHistory";
@@ -50,6 +52,12 @@ const Debug = props => {
     });
   }
 
+  function handleSetHealthConnectData() {
+    writeHealthConnectData(healthConnectData).then(() => {
+      showSuccessToast("Health Connect data set successfully");
+    });
+  }
+
   return (
     <PageWithHeader>
       <IonContent className="la-inicio ion-padding">
@@ -68,6 +76,9 @@ const Debug = props => {
         </IonButton>
         <IonButton className="la-btn" onClick={handleSetGeneralConfiguration}>
           Set General Configuration
+        </IonButton>
+        <IonButton className="la-btn" onClick={handleSetHealthConnectData}>
+          Set Health Connect Data
         </IonButton>
       </IonContent>
     </PageWithHeader>

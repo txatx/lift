@@ -1,4 +1,4 @@
-import { faBug, faGear } from "@fortawesome/free-solid-svg-icons";
+import { faBug, faGear, faHeartPulse } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { IonButton, IonLabel, IonList, IonPopover, useIonRouter } from "@ionic/react";
 import PropTypes from "prop-types";
@@ -27,6 +27,14 @@ const ConfigurationMenu = props => {
       icon: faGear,
       onClick: () => {
         ionRouter.push(getPageUrl("", ROUTER.PAGES_IDS.CONFIGURACION_GENERAL));
+      }
+    },
+    {
+      label: "Datos de Salud",
+      color: "white",
+      icon: faHeartPulse,
+      onClick: () => {
+        ionRouter.push(getPageUrl("", ROUTER.PAGES_IDS.DATOS_SALUD));
       }
     }
   ];
