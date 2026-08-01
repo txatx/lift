@@ -9,6 +9,8 @@ import { formatDate } from "utils/formatters";
 
 const PERIODS = {
   ALL: "ALL",
+  "2_YEARS": "2_YEARS",
+  "1_YEAR": "1_YEAR",
   "6_MONTHS": "6_MONTHS",
   "3_MONTHS": "3_MONTHS"
 };
@@ -22,6 +24,8 @@ const ResultadosProgressGraph = props => {
   }
 
   const currentDate = new Date();
+  const twoYearsAgo = new Date().setFullYear(currentDate.getFullYear() - 2);
+  const oneYearAgo = new Date().setFullYear(currentDate.getFullYear() - 1);
   const sixMonthsAgo = new Date().setMonth(currentDate.getMonth() - 6);
   const threeMonthsAgo = new Date().setMonth(currentDate.getMonth() - 3);
 
@@ -29,6 +33,10 @@ const ResultadosProgressGraph = props => {
     const entryDate = new Date(entry.date);
     if (selectedPeriod === PERIODS.ALL) {
       return true;
+    } else if (selectedPeriod === PERIODS["2_YEARS"]) {
+      return entryDate >= twoYearsAgo;
+    } else if (selectedPeriod === PERIODS["1_YEAR"]) {
+      return entryDate >= oneYearAgo;
     } else if (selectedPeriod === PERIODS["6_MONTHS"]) {
       return entryDate >= sixMonthsAgo;
     } else if (selectedPeriod === PERIODS["3_MONTHS"]) {
@@ -76,6 +84,24 @@ const ResultadosProgressGraph = props => {
         size="small"
       >
         Todo
+      </IonButton>
+      <IonButton
+        className="la-btn mr-1"
+        color={selectedPeriod === PERIODS["2_YEARS"] ? "primary" : "white"}
+        fill="outline"
+        onClick={() => handlePeriodChange(PERIODS["2_YEARS"])}
+        size="small"
+      >
+        2 años
+      </IonButton>
+      <IonButton
+        className="la-btn mr-1"
+        color={selectedPeriod === PERIODS["1_YEAR"] ? "primary" : "white"}
+        fill="outline"
+        onClick={() => handlePeriodChange(PERIODS["1_YEAR"])}
+        size="small"
+      >
+        1 año
       </IonButton>
       <IonButton
         className="la-btn mr-1"
