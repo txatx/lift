@@ -8,9 +8,10 @@ const cssColors = {
 export function getHighchartsOptions(series) {
   return {
     chart: {
+      animation: false,
       backgroundColor: cssColors.darkTertiary,
       borderRadius: 10,
-      spacing: [25, 25, 25, 25],
+      spacing: [25, 5, 25, 5],
       type: "spline"
     },
     colors: COLORS_PALETTE,
@@ -22,6 +23,7 @@ export function getHighchartsOptions(series) {
     },
     plotOptions: {
       series: {
+        animation: false,
         marker: {
           enabled: true,
           symbol: "circle"

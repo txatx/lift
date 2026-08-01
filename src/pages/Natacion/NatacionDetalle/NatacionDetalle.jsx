@@ -9,6 +9,8 @@ import { getHealthConnectData } from "utils/filesystem";
 import { formatDate, formatPace, formatSwimTime } from "utils/formatters";
 import { getAveragePace, getAverageSwolf, getSwimmingData } from "utils/healthConnectStats";
 
+import HeartRateSection from "./HeartRateSection";
+
 const NatacionDetalle = props => {
   const { match } = props;
   const [swim, setSwim] = useState(null);
@@ -64,6 +66,7 @@ const NatacionDetalle = props => {
             <IonText>{pace}</IonText>
           </div>
         </div>
+        <HeartRateSection swim={swim} />
       </IonContent>
     </PageWithHeader>
   );

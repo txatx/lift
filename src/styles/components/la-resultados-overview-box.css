@@ -32,3 +32,30 @@
   overflow: hidden;
   width: 36px;
 }
+
+.la-resultados-overview-box .la-resultados-overview-fields {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.la-resultados-overview-box .la-resultados-overview-field {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 4px;
+}
+
+.la-resultados-overview-box .la-resultados-overview-field ion-label {
+  color: var(--ion-color-primary);
+  font-size: var(--font-size-9);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+}
+
+.la-resultados-overview-box .la-resultados-overview-field ion-text {
+  color: var(--ion-color-white);
+  font-size: var(--font-size-18);
+  font-weight: var(--font-weight-regular);
+}

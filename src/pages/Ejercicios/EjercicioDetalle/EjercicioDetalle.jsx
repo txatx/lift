@@ -156,7 +156,9 @@ const EjercicioDetalle = props => {
           {exercise[EXERCISES.FIELDS.NAME]}
         </div>
         <Overview exerciseHistory={exercise.history} exerciseId={exerciseId} workoutHistory={workoutHistory} />
-        <ProgressGraph exerciseHistory={exercise.history} />
+        <div className="la-resultados-overview-box">
+          <ProgressGraph exerciseHistory={exercise.history} />
+        </div>
 
         <IonButton className="la-btn" color="primary" onClick={handleAddWeightClick}>
           Añadir peso

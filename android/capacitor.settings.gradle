@@ -24,4 +24,4 @@ include ':capawesome-capacitor-android-edge-to-edge-support'
 project(':capawesome-capacitor-android-edge-to-edge-support').projectDir = new File('../node_modules/@capawesome/capacitor-android-edge-to-edge-support/android')
 
 include ':capacitor-health'
-project(':capacitor-health').projectDir = new File('../../capacitor-health/android')
+project(':capacitor-health').projectDir = new File('../node_modules/capacitor-health/android')
